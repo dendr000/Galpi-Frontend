@@ -1,11 +1,12 @@
 /* 파일 위치: src/pages/WorkDetail/themes/academy-twin.css */
-/* 아카데미 방향 3 — 쌍탑 연합(마법과 기사). 화면이 청록(마법학부)과 장미(기사학부) 두 색 언어로 나뉘고 가운데 마름모에서 만난다.
+/* 아카데미 방향 3 — 쌍탑 연합(마법과 기사). 화면이 청록(마법학부)과 장미(기사학부) 두 색 면으로 딱 나뉜다(그라데이션 없음, 표지 영역의 위아래 두 색 테두리와 같은 방식).
    카드는 홀수/짝수로 두 학부 색을 번갈아 입는다. 라이트·다크 양쪽 대응. */
 
 [data-genre-theme="academy-twin"], [data-footer-theme="academy-twin"] {
   --at-bg: #f3f7f6; --at-panel: #ffffff; --at-ink: #1d2b2e; --at-soft: #4f6266;
   --at-teal: #2f7a75; --at-teal-soft: #dcefec; --at-rose: #b2524f; --at-rose-soft: #f6e1df;
   --at-dark: #264a4c; --at-dark-ink: #ffffff; --at-line: #c7d6d4;
+  --at-tint-l: #e9f2f0; --at-tint-r: #f6eceb;
   --at-font-head: 'Hahmlet', 'Noto Serif KR', serif;
   --at-font-body: 'Gothic A1', 'Noto Sans KR', sans-serif;
 }
@@ -13,30 +14,23 @@
   --at-bg: #121c1d; --at-panel: #1a2a2c; --at-ink: #e6f0ef; --at-soft: #a3b8b8;
   --at-teal: #5fc2ba; --at-teal-soft: #1f3b3b; --at-rose: #e58a86; --at-rose-soft: #3d2526;
   --at-dark: #0f2f31; --at-dark-ink: #ffffff; --at-line: #2f4647;
+  --at-tint-l: #152424; --at-tint-r: #221a1a;
 }
 
-/* 바탕 — 왼쪽은 청록, 오른쪽은 장미 기운. 두 빛이 천천히 가운데로 다가갔다 물러난다. 가운데에 가는 세로선 */
+/* 바탕 — 왼쪽 절반은 청록 기운, 오른쪽 절반은 장미 기운의 납작한 두 면. 번지는 그라데이션 없이 가운데에서 딱 나뉘고 가는 세로선이 지난다 */
 [data-genre-theme="academy-twin"] {
   position: relative;
   background-color: var(--at-bg);
   background-image:
     linear-gradient(90deg, transparent calc(50% - 0.5px), var(--at-line) calc(50% - 0.5px) calc(50% + 0.5px), transparent calc(50% + 0.5px)),
-    linear-gradient(90deg, rgba(47,122,117,0.07), transparent 42%, transparent 58%, rgba(178,82,79,0.07));
+    linear-gradient(90deg, var(--at-tint-l) 50%, var(--at-tint-r) 50%);
   border-radius: 8px; padding: 24px !important; clip-path: inset(0 round 8px);
   overflow: clip;
   font-family: var(--at-font-body); color: var(--at-ink);
 }
-[data-genre-theme="academy-twin"]::before, [data-genre-theme="academy-twin"]::after {
-  content: ""; position: absolute; top: -10%; width: 38%; height: 120%; z-index: 0; pointer-events: none; filter: blur(46px); opacity: 0.35;
-}
-[data-genre-theme="academy-twin"]::before { left: -8%; background: radial-gradient(ellipse at 40% 20%, var(--at-teal), transparent 70%); animation: atDriftL 15s ease-in-out infinite alternate; }
-[data-genre-theme="academy-twin"]::after { right: -8%; background: radial-gradient(ellipse at 60% 20%, var(--at-rose), transparent 70%); animation: atDriftR 15s ease-in-out infinite alternate; }
-@keyframes atDriftL { to { transform: translateX(10%); } }
-@keyframes atDriftR { to { transform: translateX(-10%); } }
 [data-genre-theme="academy-twin"] > * { position: relative; z-index: 1; }
-@media (prefers-reduced-motion: reduce) { [data-genre-theme="academy-twin"]::before, [data-genre-theme="academy-twin"]::after { animation: none; } }
 
-/* 표지 — 제목이 좌우에서 열리며 가운데에서 만난다. 아래에 청록-장미 두 색 선 */
+/* 표지 — 제목이 좌우에서 열리며 가운데에서 만난다. 아래에 청록-장미 두 색 선(딱 반반) */
 [data-genre-theme="academy-twin"] .gt-hero { border: 1px solid var(--at-line) !important; border-radius: 6px !important; box-shadow: 0 6px 18px rgba(20,60,60,0.16) !important; }
 [data-genre-theme="academy-twin"] .gt-hero-title {
   font-family: var(--at-font-head) !important; font-weight: 700;
@@ -62,9 +56,9 @@
 [data-genre-theme="academy-twin"] .gt-tag { background: var(--at-teal-soft) !important; border: 1px solid var(--at-teal); color: var(--at-ink) !important; border-radius: 6px !important; }
 [data-genre-theme="academy-twin"] .gt-tag:nth-child(even) { background: var(--at-rose-soft) !important; border-color: var(--at-rose); }
 
-/* 섹션 제목 — 두 마름모와 청록→장미로 넘어가는 선 */
+/* 섹션 제목 — 아래 선이 가운데에서 청록과 장미로 딱 나뉜다 */
 [data-genre-theme="academy-twin"] .gt-section-header { border-bottom: 0 !important; position: relative; padding-bottom: 8px; }
-[data-genre-theme="academy-twin"] .gt-section-header::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: linear-gradient(90deg, var(--at-teal), var(--at-line) 50%, var(--at-rose)); }
+[data-genre-theme="academy-twin"] .gt-section-header::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: linear-gradient(90deg, var(--at-teal) 50%, var(--at-rose) 50%); }
 [data-genre-theme="academy-twin"] .gt-section-title { font-family: var(--at-font-head) !important; font-weight: 700 !important; color: var(--at-ink) !important; }
 [data-genre-theme="academy-twin"] .gt-section-title::before {
   content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 10px; transform: rotate(45deg);
@@ -92,15 +86,16 @@
 [data-genre-theme="academy-twin"] .gt-card > div:last-child > div span:first-child { color: var(--at-soft) !important; font-size: 11px; }
 [data-genre-theme="academy-twin"] .gt-card > div:last-child > div span:last-child { color: var(--at-c) !important; font-weight: 700 !important; }
 
-/* 정보 상자·표 — 머리글이 청록에서 장미로 이어지는 두 색 */
+/* 정보 상자·표 — 제목 줄은 표지 영역처럼 위 청록·아래 장미 두 줄 테두리, 머리글 칸은 청록·장미가 번갈아(그라데이션 없음) */
 [data-genre-theme="academy-twin"] .gt-infobox { background: var(--at-panel) !important; border-color: var(--at-line) !important; border-radius: 8px !important; }
-[data-genre-theme="academy-twin"] .gt-infobox-title { font-family: var(--at-font-head); font-weight: 700; background: linear-gradient(90deg, var(--at-dark), #7c3a38) !important; color: var(--at-dark-ink) !important; }
+[data-genre-theme="academy-twin"] .gt-infobox-title { font-family: var(--at-font-head); font-weight: 700; background: var(--at-panel) !important; color: var(--at-ink) !important; border-top: 4px solid var(--at-teal) !important; border-bottom: 4px solid var(--at-rose) !important; }
 [data-genre-theme="academy-twin"] .gt-infobox-image { border-bottom-color: var(--at-line) !important; }
-[data-genre-theme="academy-twin"] .gt-infobox-table th, [data-genre-theme="academy-twin"] .gt-table th { background: linear-gradient(90deg, var(--at-teal-soft), var(--at-rose-soft)) !important; color: var(--at-ink) !important; border-color: var(--at-line) !important; font-weight: 700 !important; }
+[data-genre-theme="academy-twin"] .gt-infobox-table th, [data-genre-theme="academy-twin"] .gt-table th { background: var(--at-teal-soft) !important; color: var(--at-ink) !important; border-color: var(--at-line) !important; font-weight: 700 !important; }
+[data-genre-theme="academy-twin"] .gt-infobox-table tr:nth-child(even) > th, [data-genre-theme="academy-twin"] .gt-table th:nth-child(even) { background: var(--at-rose-soft) !important; }
 [data-genre-theme="academy-twin"] .gt-infobox-table td, [data-genre-theme="academy-twin"] .gt-table td { color: var(--at-ink) !important; border-color: var(--at-line) !important; }
 [data-genre-theme="academy-twin"] .gt-infobox-desc { background: var(--at-panel) !important; color: var(--at-soft) !important; border-top-color: var(--at-line) !important; }
 [data-genre-theme="academy-twin"] .gt-table { background: var(--at-panel) !important; box-shadow: 0 0 0 1px var(--at-line) !important; }
-[data-footer-theme="academy-twin"] .gt-footer { background: var(--at-dark) !important; border-top: 3px solid var(--at-teal) !important; border-image: linear-gradient(90deg, var(--at-teal), var(--at-rose)) 1; }
+[data-footer-theme="academy-twin"] .gt-footer { background: var(--at-dark) !important; border-top: 3px solid var(--at-teal) !important; border-image: linear-gradient(90deg, var(--at-teal) 50%, var(--at-rose) 50%) 1; }
 [data-footer-theme="academy-twin"] .gt-footer-btn:hover { color: var(--at-rose) !important; }
 
 /* 버튼 — 청록 면과 장미 테두리 */
