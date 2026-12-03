@@ -62,7 +62,8 @@
 [data-genre-theme="academy-knight"] .gt-section-header { border-bottom: 2px solid var(--ak-navy) !important; }
 [data-genre-theme="academy-knight"] .gt-section-title { font-family: var(--ak-font) !important; font-weight: 700 !important; color: var(--ak-ink) !important; border-left: 6px solid var(--ak-gold); padding-left: 10px; }
 [data-genre-theme="academy-knight"] .gt-relation-group { background: var(--ak-panel) !important; border: 1px solid var(--ak-navy) !important; border-radius: 0 !important; }
-[data-genre-theme="academy-knight"] .gt-relation-header { background: var(--ak-navy) !important; color: var(--ak-navy-ink) !important; font-family: var(--ak-font); }
+[data-genre-theme="academy-knight"] .gt-relation-header { background: var(--ak-navy) !important; color: var(--ak-navy-ink) !important; font-family: var(--ak-font); padding: 10px 18px !important; border-left: 6px solid var(--ak-gold); }
+[data-genre-theme="academy-knight"] .gt-relation-header span { color: var(--ak-navy-ink) !important; opacity: 0.75; }
 
 /* 인물 카드 — 방패형 명패. 왼쪽 위 모서리를 사선으로 자르고 금색 선을 덧댄다. 호버하면 위로 올라가며 금색 밑줄 */
 [data-genre-theme="academy-knight"] .gt-card {
