@@ -3,6 +3,7 @@ import React, { useMemo, useRef } from 'react';
 import { renderMarkdownHtml } from './utils/renderMarkdownHtml';
 import { useFootnoteTooltip } from './hooks/useFootnoteTooltip';
 import { useHeadingFold } from './hooks/useHeadingFold';
+import { useCodeCopyButtons } from './hooks/useCodeCopyButtons';
 
 // workTitle, charExt: 대화 매크로가 캐릭터 이미지를 찾을 때 쓴다(없으면 이미지 없이 그린다).
 const MarkdownRenderer = ({ rawText, onNodeClick, startH1 = 1, workTitle, charExt }) => {
@@ -12,6 +13,7 @@ const MarkdownRenderer = ({ rawText, onNodeClick, startH1 = 1, workTitle, charEx
 
   useFootnoteTooltip();
   useHeadingFold(containerRef, [renderedHtml]);
+  useCodeCopyButtons(containerRef, [renderedHtml]);
 
   if (!rawText) return null;
 
@@ -34,6 +36,18 @@ const MarkdownRenderer = ({ rawText, onNodeClick, startH1 = 1, workTitle, charEx
           transition: opacity 0.2s ease; 
         }
         .wiki-backlink:hover { opacity: 0.6; }
+
+        /* 코드 블록: 오른쪽 위 복사 버튼. 마우스를 올리거나 키보드로 갈 때 또렷해진다 */
+        .markdown-body pre.galpi-code-block { position: relative; padding-right: 76px; overflow-x: auto; }
+        .galpi-code-copy {
+          position: absolute; top: 6px; right: 6px; display: inline-flex; align-items: center; gap: 4px;
+          padding: 3px 9px; font-size: 12px; font-weight: 700; white-space: nowrap; cursor: pointer;
+          color: var(--text-secondary); background: var(--surface-color); border: 1px solid var(--border-color);
+          border-radius: 6px; opacity: 0.75; transition: opacity .15s ease, color .15s ease, border-color .15s ease;
+        }
+        .markdown-body pre.galpi-code-block:hover .galpi-code-copy, .galpi-code-copy:focus-visible { opacity: 1; }
+        .galpi-code-copy:hover { color: var(--primary-color); border-color: var(--primary-color); }
+        .galpi-code-copy.is-copied { color: var(--primary-color); border-color: var(--primary-color); opacity: 1; }
       `}</style>
       <div 
         ref={containerRef}
