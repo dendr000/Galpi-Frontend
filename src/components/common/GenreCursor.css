@@ -272,3 +272,54 @@
 @keyframes gtCampSparkFly { 0% { transform: translate(0,0) scale(1); opacity: .95; } 100% { transform: translate(var(--tx,0),var(--ty,0)) scale(.15); opacity: 0; } }
 .gt-burst-camp-word { position: fixed; pointer-events: none; z-index: 999996; left: 0; top: 0; transform: translate(-50%,-50%); font-family: 'Nanum Myeongjo', serif; font-size: 13px; color: #ffb96a; text-shadow: 0 0 8px rgba(255,154,68,.7); white-space: nowrap; animation: gtCampWordFloat .7s ease-out forwards; }
 @keyframes gtCampWordFloat { 0% { opacity: 0; transform: translate(-50%,-50%) scale(.8); } 25% { opacity: 1; transform: translate(-50%,-50%) scale(1); } 100% { opacity: 0; transform: translate(-50%,-50%) translateY(-20px); } }
+
+/* ============================================================
+   아카데미 계열 5종 — 커서와 클릭 연출. 장식은 모두 CSS 도형(그림 파일 없음)
+   ============================================================ */
+
+/* 마법 · 별빛 서가 — 네 갈래 별(가는 두 획). 호버하면 커지고 보랏빛이 짙어진다 */
+.gt-cursor-starlit { width: 18px; height: 18px; }
+.gt-cursor-starlit::before, .gt-cursor-starlit::after { content: ""; position: absolute; left: 50%; top: 50%; background: linear-gradient(90deg, transparent, #7f6bd0 35%, #fff 50%, #7f6bd0 65%, transparent); }
+.gt-cursor-starlit::before { width: 18px; height: 2px; margin: -1px 0 0 -9px; }
+.gt-cursor-starlit::after { width: 2px; height: 18px; margin: -9px 0 0 -1px; background: linear-gradient(180deg, transparent, #7f6bd0 35%, #fff 50%, #7f6bd0 65%, transparent); }
+.gt-cursor-starlit { filter: drop-shadow(0 0 4px rgba(127,107,208,.7)); transition: width .2s, height .2s; }
+.gt-cursor-starlit.gt-cursor-hover { width: 26px; height: 26px; }
+.gt-cursor-starlit.gt-cursor-hover::before { width: 26px; margin-left: -13px; }
+.gt-cursor-starlit.gt-cursor-hover::after { height: 26px; margin-top: -13px; }
+.gt-burst-star-ring { position: fixed; pointer-events: none; z-index: 999996; left: 0; top: 0; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; border: 1px solid rgba(127,107,208,.75); animation: gtStarRing .75s ease-out forwards; }
+.gt-burst-star-ring::after { content: ""; position: absolute; inset: -7px; border-radius: 50%; border: 1px dotted rgba(127,107,208,.5); }
+@keyframes gtStarRing { 0% { transform: scale(.4); opacity: .9; } 100% { transform: scale(3.8); opacity: 0; } }
+.gt-burst-star-mote { position: fixed; pointer-events: none; z-index: 999996; left: 0; top: 0; border-radius: 50%; background: radial-gradient(circle, #fff, #9b8be0 60%, transparent 80%); animation: gtStarMote .7s ease-out forwards; }
+@keyframes gtStarMote { 0% { transform: translate(0,0) scale(1); opacity: 1; } 100% { transform: translate(var(--tx,0), var(--ty,0)) scale(.2); opacity: 0; } }
+
+/* 기사 · 철익 기사원 — 금테 네모 표식. 마우스를 곧바로 따라와 "정확하다"는 느낌을 준다 */
+.gt-cursor-knightmark { width: 14px; height: 14px; border: 2px solid #c4993f; background: rgba(31,42,74,.85); transform-origin: center; transition: width .12s, height .12s, background .12s; }
+.gt-cursor-knightmark.gt-cursor-hover { width: 20px; height: 20px; background: #c4993f; }
+.gt-burst-knight-stamp { position: fixed; pointer-events: none; z-index: 999996; left: 0; top: 0; width: 26px; height: 26px; margin: -13px 0 0 -13px; border: 2px solid #c4993f; background: rgba(196,153,63,.18); animation: gtKnightStamp .56s cubic-bezier(.2,.9,.3,1) forwards; }
+@keyframes gtKnightStamp { 0% { transform: scale(1.9); opacity: 0; } 30% { transform: scale(1); opacity: 1; } 100% { transform: scale(1); opacity: 0; } }
+.gt-burst-knight-line { position: fixed; pointer-events: none; z-index: 999996; left: 0; top: 0; width: 22px; height: 2px; margin-top: -1px; background: linear-gradient(90deg, transparent, #c4993f); animation: gtKnightLine .48s ease-out forwards; }
+.gt-burst-knight-line.l { margin-left: -44px; }
+.gt-burst-knight-line.r { margin-left: 22px; transform: scaleX(-1); }
+@keyframes gtKnightLine { 0% { opacity: 0; width: 0; } 30% { opacity: 1; } 100% { opacity: 0; width: 26px; } }
+
+/* 마법과 기사 · 쌍탑 연합 — 청록 고리(마법)가 앞서고 장미 고리(기사)가 느리게 따라온다 */
+.gt-cursor-twinring { width: 16px; height: 16px; border-radius: 50%; border: 2px solid #3f8f8a; }
+.gt-cursor-twinring-b { position: absolute; inset: -2px; border-radius: 50%; border: 2px solid #c46a68; opacity: .85; }
+.gt-cursor-twinring.gt-cursor-hover { border-color: #2f7a75; box-shadow: 0 0 10px rgba(63,143,138,.5); }
+.gt-burst-twin-ring { position: fixed; pointer-events: none; z-index: 999996; left: 0; top: 0; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; border: 2px solid; animation: gtTwinRing .65s ease-out forwards; }
+.gt-burst-twin-ring.a { border-color: #3f8f8a; --dx: -16px; }
+.gt-burst-twin-ring.b { border-color: #c46a68; --dx: 16px; animation-delay: .05s; }
+@keyframes gtTwinRing { 0% { transform: translateX(0) scale(.5); opacity: .95; } 100% { transform: translateX(var(--dx)) scale(3.4); opacity: 0; } }
+
+/* 이종족 · 다종 공존 — 새싹 잎 한 장. 마우스 방향으로 기울고 멈추면 곧게 선다 */
+.gt-cursor-sprout { width: 14px; height: 20px; border-radius: 0 100% 0 100%; background: linear-gradient(135deg, #6fae7c, #3f7a50); box-shadow: 0 0 8px rgba(79,138,91,.4); transition: width .2s, height .2s, background .2s; }
+.gt-cursor-sprout.gt-cursor-hover { width: 18px; height: 26px; background: linear-gradient(135deg, #d0b25a, #a98a3a); }
+.gt-burst-leaf { position: fixed; pointer-events: none; z-index: 999996; left: 0; top: 0; width: 9px; height: 13px; margin: -6px 0 0 -4px; border-radius: 0 100% 0 100%; animation: gtLeafFly .8s cubic-bezier(.2,.8,.3,1) forwards; }
+@keyframes gtLeafFly { 0% { transform: translate(0,0) rotate(0deg) scale(.6); opacity: 1; } 100% { transform: translate(var(--tx,0), var(--ty,0)) rotate(var(--rot,0deg)) scale(1); opacity: 0; } }
+
+/* 이능 · 발현 — 여섯 계통 색을 천천히 돌며 바뀌는 점 */
+.gt-cursor-spectrum { width: 14px; height: 14px; border-radius: 50%; background: #e07a6c; box-shadow: 0 0 0 3px rgba(255,255,255,.65), 0 0 10px rgba(154,111,216,.5); animation: gtSpectrumHue 6s steps(1) infinite; transition: width .18s, height .18s; }
+.gt-cursor-spectrum.gt-cursor-hover { width: 22px; height: 22px; }
+@keyframes gtSpectrumHue { 0% { background: #e07a6c; } 16.6% { background: #4cb8b0; } 33.3% { background: #9a6fd8; } 50% { background: #98c93c; } 66.6% { background: #e8b53a; } 83.3% { background: #5a73f0; } 100% { background: #e07a6c; } }
+.gt-burst-spec-dot { position: fixed; pointer-events: none; z-index: 999996; left: 0; top: 0; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; animation: gtSpecDot .65s cubic-bezier(.2,.8,.3,1) forwards; }
+@keyframes gtSpecDot { 0% { transform: translate(0,0) scale(1); opacity: 1; } 100% { transform: translate(var(--tx,0), var(--ty,0)) scale(.3); opacity: 0; } }

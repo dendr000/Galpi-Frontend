@@ -11,8 +11,12 @@ import { useEffect } from 'react';
 
 const BURST_KINDS = new Set([
   'comicstar', 'hudbracket', 'beacon', 'gatering', 'trackcross', 'talisman', 'ribbon', 'lantern', 'rec', 'pricetag', 'thinring',
-  'reticle', 'block', 'chroma', 'brush', 'blade', 'orb', 'geiger', 'crosshair', 'campfire'
+  'reticle', 'block', 'chroma', 'brush', 'blade', 'orb', 'geiger', 'crosshair', 'campfire',
+  'starlit', 'knightmark', 'twinring', 'sprout', 'spectrum'
 ]);
+// 아카데미 · 이종족의 다섯 종족 색, 이능의 여섯 계통 색 (테마 CSS의 토큰과 같은 값)
+const LEAF_COLORS = ['#3f7a4d', '#a0643a', '#8a6c24', '#a85a68', '#2f7f7c'];
+const SPECTRUM_COLORS = ['#e07a6c', '#4cb8b0', '#9a6fd8', '#98c93c', '#e8b53a', '#5a73f0'];
 // ★ 클릭할 때마다 배열에서 하나 뽑아 보여주기만 하므로(Math.random 인덱싱은 배열 길이와
 // 무관하게 O(1)), 목록을 아무리 늘려도 느려지지 않는다 — 다양성을 위해 테마별로 크게 늘렸다.
 const GATE_EXP_WORDS = [
@@ -345,6 +349,77 @@ export function useGenreClickBurst({ kind, zoneId }) {
       setTimeout(() => word.remove(), 700);
     };
 
+    // 흩어지는 알갱이 공통 — 중심에서 (tx, ty) 만큼 날아가며 사라진다
+    const spawnFlyer = (className, x, y, ang, dist, life, style = {}) => {
+      const el = document.createElement('div');
+      el.className = className;
+      el.style.left = `${x}px`; el.style.top = `${y}px`;
+      el.style.setProperty('--tx', `${Math.cos(ang) * dist}px`);
+      el.style.setProperty('--ty', `${Math.sin(ang) * dist}px`);
+      // 사용자 지정 속성(--rot 등)은 style 객체에 대입하면 적용되지 않아 setProperty 로 넣는다
+      Object.entries(style).forEach(([key, value]) => {
+        if (key.startsWith('--')) el.style.setProperty(key, value);
+        else el.style[key] = value;
+      });
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), life);
+    };
+
+    // 아카데미 · 마법 — 가는 동심원이 번지고 작은 별가루가 흩어진다
+    const burstStar = (x, y) => {
+      const ring = document.createElement('div');
+      ring.className = 'gt-burst-star-ring';
+      ring.style.left = `${x}px`; ring.style.top = `${y}px`;
+      document.body.appendChild(ring);
+      setTimeout(() => ring.remove(), 750);
+      for (let i = 0; i < 5; i++) {
+        const size = 3 + Math.random() * 3;
+        spawnFlyer('gt-burst-star-mote', x, y, (Math.PI * 2 * i) / 5 + Math.random() * 0.5, 18 + Math.random() * 22, 700, { width: `${size}px`, height: `${size}px` });
+      }
+    };
+
+    // 아카데미 · 기사 — 금빛 인장이 눌리듯 찍히고 짧은 선이 양옆으로 스친다
+    const burstKnight = (x, y) => {
+      const stamp = document.createElement('div');
+      stamp.className = 'gt-burst-knight-stamp';
+      stamp.style.left = `${x}px`; stamp.style.top = `${y}px`;
+      document.body.appendChild(stamp);
+      setTimeout(() => stamp.remove(), 560);
+      ['l', 'r'].forEach((side) => {
+        const line = document.createElement('div');
+        line.className = `gt-burst-knight-line ${side}`;
+        line.style.left = `${x}px`; line.style.top = `${y}px`;
+        document.body.appendChild(line);
+        setTimeout(() => line.remove(), 480);
+      });
+    };
+
+    // 아카데미 · 쌍탑 — 청록과 장미 두 고리가 서로 반대쪽으로 퍼진다
+    const burstTwin = (x, y) => {
+      ['a', 'b'].forEach((side) => {
+        const ring = document.createElement('div');
+        ring.className = `gt-burst-twin-ring ${side}`;
+        ring.style.left = `${x}px`; ring.style.top = `${y}px`;
+        document.body.appendChild(ring);
+        setTimeout(() => ring.remove(), 650);
+      });
+    };
+
+    // 아카데미 · 이종족 — 다섯 종족 색의 잎이 피어오르듯 퍼진다
+    const burstLeaf = (x, y) => {
+      LEAF_COLORS.forEach((color, i) => {
+        const ang = -Math.PI / 2 + (i - 2) * 0.55 + (Math.random() - 0.5) * 0.25;
+        spawnFlyer('gt-burst-leaf', x, y, ang, 22 + Math.random() * 18, 800, { background: color, '--rot': `${Math.round((i - 2) * 38)}deg` });
+      });
+    };
+
+    // 아카데미 · 이능 — 여섯 계통 색 점이 고르게 번져 나간다
+    const burstSpectrum = (x, y) => {
+      SPECTRUM_COLORS.forEach((color, i) => {
+        spawnFlyer('gt-burst-spec-dot', x, y, (Math.PI * 2 * i) / 6 - Math.PI / 2, 24 + Math.random() * 6, 650, { background: color });
+      });
+    };
+
     const noticeZone = () => {
       zone.classList.remove('gt-zone-notice');
       void zone.offsetWidth;
@@ -372,6 +447,11 @@ export function useGenreClickBurst({ kind, zoneId }) {
       else if (kind === 'geiger') burstGeiger(e.clientX, e.clientY);
       else if (kind === 'crosshair') burstInfect(e.clientX, e.clientY);
       else if (kind === 'campfire') burstCamp(e.clientX, e.clientY);
+      else if (kind === 'starlit') burstStar(e.clientX, e.clientY);
+      else if (kind === 'knightmark') burstKnight(e.clientX, e.clientY);
+      else if (kind === 'twinring') burstTwin(e.clientX, e.clientY);
+      else if (kind === 'sprout') burstLeaf(e.clientX, e.clientY);
+      else if (kind === 'spectrum') burstSpectrum(e.clientX, e.clientY);
     };
 
     zone.addEventListener('click', onClick);

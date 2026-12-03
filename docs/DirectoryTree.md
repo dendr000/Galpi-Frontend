@@ -222,6 +222,7 @@ src/
      │   ├── NovelViewer.module.css             # 소설 독서 뷰어 화면 전용 모듈 CSS 스타일시트
      │   └── NovelViewerPage.jsx                # 작성된 원고 열람 및 뷰어 커스텀 제어 페이지
      └── WorkDetail/
+         ├── themes/                            # 장르 테마 CSS 26개(아카데미 5종 academy-*.css 포함)와 글자 대비 시험
          ├── WorkDetail.module.css              # 작품 상세 정보 화면 전용 모듈 CSS 스타일시트
          ├── WorkDetailPage.jsx                 # 데이터 패치 및 도메인 UI 컴포넌트 총괄 조립 페이지
          ├── WorkDetailPage.delete.test.jsx     # 하위 문서 삭제 버튼 시험(삭제 호출, 취소, 실패)

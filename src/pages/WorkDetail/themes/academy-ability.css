@@ -1,0 +1,152 @@
+/* 파일 위치: src/pages/WorkDetail/themes/academy-ability.css */
+/* 아카데미 방향 5 — 이능 발현(이능). 발현 기록지와 계통 분류표. 여섯 계통 색(조작·변환·발산·감지·강화·특이)을 띠와 막대로 쓰는 색 부호 체계.
+   카드와 섹션 제목 왼쪽의 굵은 색 막대가 6장 주기로 계통 색을 입는다. 라이트·다크 양쪽 대응. */
+
+[data-genre-theme="academy-ability"], [data-footer-theme="academy-ability"] {
+  --ab-bg: #f8f7fb; --ab-panel: #ffffff; --ab-ink: #25223a; --ab-soft: #5f5b7a; --ab-line: #dcd8ea;
+  --ab-accent: #6a4fc0; --ab-accent-ink: #ffffff; --ab-accent-soft: #ebe6f8;
+  --ab-c1: #d4604f; --ab-c2: #2f9a92; --ab-c3: #8a5bd0; --ab-c4: #6e9a1c; --ab-c5: #c78a12; --ab-c6: #4a62e0;
+  --ab-font-head: 'Gothic A1', 'Noto Sans KR', sans-serif;
+  --ab-font-body: 'Gowun Dodum', 'Gothic A1', sans-serif;
+  --ab-font-mono: 'IBM Plex Mono', 'Nanum Gothic Coding', monospace;
+}
+[data-theme="dark"] [data-genre-theme="academy-ability"], [data-theme="dark"][data-footer-theme="academy-ability"] {
+  --ab-bg: #17151f; --ab-panel: #211e2c; --ab-ink: #ece9f7; --ab-soft: #aca7c6; --ab-line: #3a3650;
+  --ab-accent: #b4a1ff; --ab-accent-ink: #17151f; --ab-accent-soft: #2c2745;
+  --ab-c1: #ee8676; --ab-c2: #5cc8c0; --ab-c3: #b48af0; --ab-c4: #a9d44a; --ab-c5: #eeb842; --ab-c6: #8197ff;
+}
+
+/* 바탕 — 맨 위에 여섯 계통 색 띠 한 줄. 색이 서서히 옆으로 흐른다 */
+[data-genre-theme="academy-ability"] {
+  position: relative;
+  background-color: var(--ab-bg);
+  background-image: radial-gradient(var(--ab-line) 1px, transparent 1.2px);
+  background-size: 22px 22px;
+  border-radius: 8px; padding: 28px 24px 24px !important; clip-path: inset(0 round 8px);
+  overflow: clip;
+  font-family: var(--ab-font-body); color: var(--ab-ink);
+}
+[data-genre-theme="academy-ability"]::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 5px; z-index: 2; pointer-events: none;
+  background: linear-gradient(90deg, var(--ab-c1), var(--ab-c2), var(--ab-c3), var(--ab-c4), var(--ab-c5), var(--ab-c6), var(--ab-c1));
+  background-size: 200% 100%; animation: abFlow 18s linear infinite;
+}
+@keyframes abFlow { to { background-position: -200% 0; } }
+[data-genre-theme="academy-ability"] > * { position: relative; z-index: 1; }
+@media (prefers-reduced-motion: reduce) { [data-genre-theme="academy-ability"]::before { animation: none; } }
+
+/* 표지 — 제목 아래 여섯 색 막대가 한 칸씩 채워지며(6단계) 제목이 나타난다 */
+[data-genre-theme="academy-ability"] .gt-hero { border: 1px solid var(--ab-line) !important; border-radius: 8px !important; box-shadow: 0 6px 18px rgba(50,40,100,0.14) !important; }
+[data-genre-theme="academy-ability"] .gt-hero-title {
+  font-family: var(--ab-font-head) !important; font-weight: 700; letter-spacing: -0.01em;
+  animation: abTitleIn .5s ease-out .5s both;
+}
+@keyframes abTitleIn { 0% { opacity: 0; transform: translateY(8px); } 100% { opacity: 1; transform: translateY(0); } }
+[data-genre-theme="academy-ability"] .gt-hero-title::after {
+  content: ""; display: block; height: 5px; width: 7em; margin-top: 10px;
+  background: linear-gradient(90deg, var(--ab-c1) 0 16.66%, var(--ab-c2) 16.66% 33.33%, var(--ab-c3) 33.33% 50%, var(--ab-c4) 50% 66.66%, var(--ab-c5) 66.66% 83.33%, var(--ab-c6) 83.33%);
+  clip-path: inset(0 100% 0 0); animation: abSegments .6s steps(6) forwards;
+}
+@keyframes abSegments { to { clip-path: inset(0 0 0 0); } }
+[data-genre-theme="academy-ability"] .gt-hero-fallback {
+  background: var(--ab-panel) !important; border: 1px solid var(--ab-line) !important; border-left: 8px solid var(--ab-accent) !important;
+  border-radius: 8px !important; padding: 22px 28px !important; box-shadow: 0 4px 14px rgba(50,40,100,0.1);
+}
+[data-genre-theme="academy-ability"] .gt-hero-fallback .wiki-btn { border: 1px solid var(--ab-accent) !important; color: var(--ab-accent) !important; background: transparent !important; border-radius: 6px !important; }
+
+/* 분류·태그 — 계통 색을 6장 주기로 입는 색 칩 */
+[data-genre-theme="academy-ability"] .gt-category { background: var(--ab-panel) !important; border-color: var(--ab-line) !important; border-radius: 8px !important; }
+[data-genre-theme="academy-ability"] .gt-category > :first-child { background: var(--ab-accent-soft) !important; }
+[data-genre-theme="academy-ability"] .gt-section-select { background: var(--ab-panel) !important; border-color: var(--ab-line) !important; color: var(--ab-ink) !important; border-radius: 6px !important; }
+[data-genre-theme="academy-ability"] .gt-tag { --ab-c: var(--ab-c1); background: var(--ab-panel) !important; border: 1px solid var(--ab-c); border-left-width: 4px; color: var(--ab-ink) !important; border-radius: 4px !important; }
+[data-genre-theme="academy-ability"] .gt-tag:nth-child(6n+2) { --ab-c: var(--ab-c2); }
+[data-genre-theme="academy-ability"] .gt-tag:nth-child(6n+3) { --ab-c: var(--ab-c3); }
+[data-genre-theme="academy-ability"] .gt-tag:nth-child(6n+4) { --ab-c: var(--ab-c4); }
+[data-genre-theme="academy-ability"] .gt-tag:nth-child(6n+5) { --ab-c: var(--ab-c5); }
+[data-genre-theme="academy-ability"] .gt-tag:nth-child(6n) { --ab-c: var(--ab-c6); }
+
+/* 섹션 제목 — 왼쪽에 여섯 계통 색이 위에서 아래로 쌓인 굵은 막대 */
+[data-genre-theme="academy-ability"] .gt-section-header { border-bottom: 1px solid var(--ab-line) !important; }
+[data-genre-theme="academy-ability"] .gt-section-title {
+  font-family: var(--ab-font-head) !important; font-weight: 700 !important; color: var(--ab-ink) !important; padding-left: 10px;
+  border-left: 6px solid var(--ab-c1); border-image: linear-gradient(180deg, var(--ab-c1) 0 16.66%, var(--ab-c2) 16.66% 33.33%, var(--ab-c3) 33.33% 50%, var(--ab-c4) 50% 66.66%, var(--ab-c5) 66.66% 83.33%, var(--ab-c6) 83.33%) 1;
+}
+[data-genre-theme="academy-ability"] .gt-relation-group { background: var(--ab-panel) !important; border-color: var(--ab-line) !important; border-radius: 8px !important; }
+[data-genre-theme="academy-ability"] .gt-relation-header { color: var(--ab-accent) !important; font-family: var(--ab-font-head); font-weight: 700; }
+
+/* 인물 카드 — 발현 기록지. 왼쪽 굵은 색 막대가 6장 주기로 계통 색, 호버하면 막대가 두꺼워진다 */
+[data-genre-theme="academy-ability"] .gt-card { --ab-c: var(--ab-c1); }
+[data-genre-theme="academy-ability"] .gt-card:nth-child(6n+2) { --ab-c: var(--ab-c2); }
+[data-genre-theme="academy-ability"] .gt-card:nth-child(6n+3) { --ab-c: var(--ab-c3); }
+[data-genre-theme="academy-ability"] .gt-card:nth-child(6n+4) { --ab-c: var(--ab-c4); }
+[data-genre-theme="academy-ability"] .gt-card:nth-child(6n+5) { --ab-c: var(--ab-c5); }
+[data-genre-theme="academy-ability"] .gt-card:nth-child(6n) { --ab-c: var(--ab-c6); }
+[data-genre-theme="academy-ability"] .gt-card {
+  position: relative; background: var(--ab-panel) !important; border: 1px solid var(--ab-line) !important; border-left: 6px solid var(--ab-c) !important; border-radius: 6px !important;
+  box-shadow: 0 3px 10px rgba(50,40,100,0.08) !important; height: auto !important;
+  transition: transform .2s ease, box-shadow .2s ease, border-left-width .2s ease;
+}
+[data-genre-theme="academy-ability"] .gt-card:hover { transform: translateY(-3px); border-left-width: 12px !important; box-shadow: 0 8px 18px rgba(50,40,100,0.16) !important; }
+[data-genre-theme="academy-ability"] .gt-card-img { border-radius: 0 !important; }
+[data-genre-theme="academy-ability"] .gt-card h4 { font-family: var(--ab-font-head) !important; font-weight: 700 !important; color: var(--ab-ink) !important; }
+[data-genre-theme="academy-ability"] .gt-card h4 span { color: var(--ab-soft) !important; }
+[data-genre-theme="academy-ability"] .gt-card > div:last-child > div span:first-child { color: var(--ab-soft) !important; font-family: var(--ab-font-mono); font-size: 11px; }
+[data-genre-theme="academy-ability"] .gt-card > div:last-child > div span:last-child { color: var(--ab-ink) !important; font-weight: 700 !important; }
+
+/* 정보 상자·표 — 계통 분류표. 연보라 머리글, 가는 격자선 */
+[data-genre-theme="academy-ability"] .gt-infobox { background: var(--ab-panel) !important; border: 1px solid var(--ab-line) !important; border-top: 5px solid var(--ab-accent) !important; border-radius: 6px !important; }
+[data-genre-theme="academy-ability"] .gt-infobox-title { font-family: var(--ab-font-head); font-weight: 700; background: var(--ab-accent) !important; color: var(--ab-accent-ink) !important; }
+[data-genre-theme="academy-ability"] .gt-infobox-image { border-bottom-color: var(--ab-line) !important; }
+[data-genre-theme="academy-ability"] .gt-infobox-table th, [data-genre-theme="academy-ability"] .gt-table th { background: var(--ab-accent-soft) !important; color: var(--ab-ink) !important; border-color: var(--ab-line) !important; font-weight: 700 !important; }
+[data-genre-theme="academy-ability"] .gt-infobox-table td, [data-genre-theme="academy-ability"] .gt-table td { color: var(--ab-ink) !important; border-color: var(--ab-line) !important; }
+[data-genre-theme="academy-ability"] .gt-infobox-desc { background: var(--ab-panel) !important; color: var(--ab-soft) !important; border-top-color: var(--ab-line) !important; }
+[data-genre-theme="academy-ability"] .gt-table { background: var(--ab-panel) !important; box-shadow: 0 0 0 1px var(--ab-line) !important; }
+[data-footer-theme="academy-ability"] .gt-footer { background: var(--ab-panel) !important; border-top: 4px solid var(--ab-accent) !important; }
+[data-footer-theme="academy-ability"] .gt-footer-btn:hover { color: var(--ab-accent) !important; }
+
+/* 버튼 — 약간 둥근 사각, 호버하면 계통 색 밑줄이 들어온다 */
+[data-genre-theme="academy-ability"] .gt-btn-edit { border: 1px solid var(--ab-accent) !important; color: var(--ab-accent-ink) !important; background: var(--ab-accent) !important; border-radius: 6px !important; transition: box-shadow .2s ease; }
+[data-genre-theme="academy-ability"] .gt-btn-edit:hover { box-shadow: 0 3px 0 var(--ab-c3); }
+[data-genre-theme="academy-ability"] .gt-btn-del { border: 1px solid var(--ab-soft) !important; color: var(--ab-soft) !important; background: transparent !important; border-radius: 6px !important; }
+
+/* 본문 */
+[data-genre-theme="academy-ability"] .md-box { background: var(--ab-panel) !important; border-color: var(--ab-line) !important; border-radius: 8px !important; }
+[data-genre-theme="academy-ability"] .markdown-body { color: var(--ab-ink); font-family: var(--ab-font-body); }
+[data-genre-theme="academy-ability"] .markdown-body h1,
+[data-genre-theme="academy-ability"] .markdown-body h2 { font-family: var(--ab-font-head) !important; font-weight: 700 !important; color: var(--ab-accent) !important; border-color: var(--ab-line) !important; }
+[data-genre-theme="academy-ability"] .md-h1 { border-color: var(--ab-c3) !important; color: var(--ab-accent) !important; }
+[data-genre-theme="academy-ability"] .gt-quicknav { background: var(--ab-panel) !important; border-color: var(--ab-line) !important; border-radius: 8px !important; }
+[data-genre-theme="academy-ability"] .gt-quicknav-btn { font-family: var(--ab-font-head); font-weight: 700; border-color: var(--ab-accent) !important; border-radius: 6px !important; }
+
+/* 하위 문서 목록 */
+[data-genre-theme="academy-ability"] .gt-page-count { color: var(--ab-soft) !important; font-family: var(--ab-font-mono); }
+[data-genre-theme="academy-ability"] .gt-page-card { --ab-c: var(--ab-c1); background: var(--ab-panel) !important; border: 1px solid var(--ab-line) !important; border-left: 5px solid var(--ab-c) !important; border-radius: 6px !important; }
+[data-genre-theme="academy-ability"] .gt-page-card:nth-child(6n+2) { --ab-c: var(--ab-c2); }
+[data-genre-theme="academy-ability"] .gt-page-card:nth-child(6n+3) { --ab-c: var(--ab-c3); }
+[data-genre-theme="academy-ability"] .gt-page-card:nth-child(6n+4) { --ab-c: var(--ab-c4); }
+[data-genre-theme="academy-ability"] .gt-page-card:nth-child(6n+5) { --ab-c: var(--ab-c5); }
+[data-genre-theme="academy-ability"] .gt-page-card:nth-child(6n) { --ab-c: var(--ab-c6); }
+[data-genre-theme="academy-ability"] .gt-page-card:hover { box-shadow: 0 5px 14px rgba(50,40,100,0.16) !important; }
+[data-genre-theme="academy-ability"] .gt-page-title { font-family: var(--ab-font-head) !important; font-weight: 700 !important; color: var(--ab-ink) !important; }
+[data-genre-theme="academy-ability"] .gt-page-desc { color: var(--ab-soft) !important; font-family: var(--ab-font-body) !important; }
+[data-genre-theme="academy-ability"] .gt-page-empty { background: var(--ab-panel) !important; border-color: var(--ab-line) !important; color: var(--ab-soft) !important; }
+
+/* 인용 — 큰 왼쪽 막대와 연보라 바탕 */
+[data-genre-theme="academy-ability"] .galpi-ext-quote {
+  border: none !important; border-left: 6px solid var(--ab-c3) !important; background: var(--ab-accent-soft) !important; color: var(--ab-ink) !important;
+  font-family: var(--ab-font-body) !important; box-shadow: none !important; border-radius: 4px !important;
+}
+
+/* 매크로 위젯 */
+[data-genre-theme="academy-ability"] .gt-macro-box { background: var(--ab-panel) !important; border-color: var(--ab-line) !important; fill: var(--ab-panel) !important; }
+[data-genre-theme="academy-ability"] .gt-macro-line { stroke: var(--ab-line) !important; border-color: var(--ab-line) !important; }
+[data-genre-theme="academy-ability"] .gt-macro-ink { color: var(--ab-ink) !important; fill: var(--ab-ink) !important; font-family: var(--ab-font-body); }
+[data-genre-theme="academy-ability"] .gt-macro-ink-soft { color: var(--ab-soft) !important; fill: var(--ab-soft) !important; stroke: var(--ab-soft) !important; }
+[data-genre-theme="academy-ability"] .gt-macro-accent { color: var(--ab-accent) !important; fill: var(--ab-accent) !important; stroke: var(--ab-accent) !important; border-color: var(--ab-accent) !important; }
+[data-genre-theme="academy-ability"] .gt-macro-accent-bg { background: var(--ab-accent) !important; color: var(--ab-accent-ink) !important; }
+[data-genre-theme="academy-ability"] .gt-macro-accent-dot { fill: var(--ab-accent) !important; }
+[data-genre-theme="academy-ability"] .gt-macro-accent-stroke { stroke: var(--ab-accent) !important; }
+[data-genre-theme="academy-ability"] .gt-macro-inksoft-stroke { stroke: var(--ab-soft) !important; }
+[data-genre-theme="academy-ability"] .gt-macro-subheader { background: var(--ab-accent-soft) !important; }
+[data-genre-theme="academy-ability"] .gt-macro-track { background: var(--ab-line) !important; }
+[data-genre-theme="academy-ability"] .tl-dot { border-color: var(--ab-panel) !important; }

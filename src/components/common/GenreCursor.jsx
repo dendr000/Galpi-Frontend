@@ -33,6 +33,11 @@ const CURSOR_KIND = {
   'horror-archive': 'rec',
   'horror-store': 'pricetag',
   'horror-corridor': 'thinring',
+  'academy-magic': 'starlit',
+  'academy-knight': 'knightmark',
+  'academy-twin': 'twinring',
+  'academy-species': 'sprout',
+  'academy-ability': 'spectrum',
 };
 
 const GenreCursor = ({ theme, zoneId }) => {
@@ -185,6 +190,29 @@ const GenreCursor = ({ theme, zoneId }) => {
 
       {kind === 'thinring' && (
         <div ref={refs.cursor} className="gt-cursor gt-cursor-thinring" style={cursorBaseStyle} />
+      )}
+
+      {/* 아카데미 계열 — 별빛 반짝임, 기사 표식, 쌍둥이 고리, 새싹 잎, 여섯 빛깔 점 */}
+      {kind === 'starlit' && (
+        <div ref={refs.cursor} className="gt-cursor gt-cursor-starlit" style={cursorBaseStyle} />
+      )}
+
+      {kind === 'knightmark' && (
+        <div ref={refs.cursor} className="gt-cursor gt-cursor-knightmark" style={cursorBaseStyle} />
+      )}
+
+      {kind === 'twinring' && (
+        <div ref={refs.cursor} className="gt-cursor gt-cursor-twinring" style={cursorBaseStyle}>
+          <div className="gt-cursor-twinring-b" />
+        </div>
+      )}
+
+      {kind === 'sprout' && (
+        <div ref={refs.cursor} className="gt-cursor gt-cursor-sprout" style={cursorBaseStyle} />
+      )}
+
+      {kind === 'spectrum' && (
+        <div ref={refs.cursor} className="gt-cursor gt-cursor-spectrum" style={cursorBaseStyle} />
       )}
     </>
   );

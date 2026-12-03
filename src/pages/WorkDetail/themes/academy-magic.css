@@ -1,0 +1,146 @@
+/* 파일 위치: src/pages/WorkDetail/themes/academy-magic.css */
+/* 아카데미 방향 1 — 별빛 서가(마법). 마도서관의 색인 카드와 "§" 조항 기호가 중심.
+   라이트·다크 양쪽 대응(다크는 깊은 남색 서가). 장식은 전부 CSS 도형(점, 가는 호, 비대칭 모서리). */
+
+[data-genre-theme="academy-magic"], [data-footer-theme="academy-magic"] {
+  --am-bg: #f5f3fb; --am-bg2: #ece8f7; --am-ink: #231f3d; --am-soft: #5d5784;
+  --am-accent: #6b5bb5; --am-accent-ink: #ffffff; --am-line: #cdc6e6; --am-glow: rgba(127,107,208,0.35);
+  --am-font-head: 'Noto Serif KR', serif;
+  --am-font-body: 'Gowun Dodum', 'Gothic A1', sans-serif;
+  --am-font-mono: 'IBM Plex Mono', 'Nanum Gothic Coding', monospace;
+}
+[data-theme="dark"] [data-genre-theme="academy-magic"], [data-theme="dark"][data-footer-theme="academy-magic"] {
+  --am-bg: #16132a; --am-bg2: #201c3a; --am-ink: #ece9fa; --am-soft: #aaa4d0;
+  --am-accent: #a99cff; --am-accent-ink: #16132a; --am-line: #3b3563; --am-glow: rgba(169,156,255,0.4);
+}
+
+/* 바탕 — 점별 두 겹과 오른쪽 위의 가는 동심 호. 점별 층이 천천히 깜빡인다 */
+[data-genre-theme="academy-magic"] {
+  position: relative;
+  background-color: var(--am-bg);
+  background-image:
+    radial-gradient(circle at 94% 4%, transparent 0 110px, var(--am-line) 111px 112px, transparent 113px 160px, var(--am-line) 161px 162px, transparent 163px),
+    radial-gradient(circle, var(--am-glow) 0.8px, transparent 1.4px),
+    radial-gradient(circle, var(--am-glow) 0.6px, transparent 1.2px);
+  background-size: auto, 97px 97px, 61px 61px;
+  background-position: 0 0, 12px 20px, 40px 7px;
+  border-radius: 10px; padding: 24px !important;
+  clip-path: inset(0 round 10px);
+  overflow: clip;
+  font-family: var(--am-font-body); color: var(--am-ink);
+}
+[data-genre-theme="academy-magic"]::before {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background-image: radial-gradient(circle, var(--am-accent) 1px, transparent 1.6px);
+  background-size: 143px 143px; background-position: 30px 50px; opacity: 0.3;
+  animation: amTwinkle 7s ease-in-out infinite alternate;
+}
+@keyframes amTwinkle { 0% { opacity: 0.08; } 100% { opacity: 0.4; } }
+[data-genre-theme="academy-magic"] > * { position: relative; z-index: 1; }
+@media (prefers-reduced-motion: reduce) { [data-genre-theme="academy-magic"]::before { animation: none; } }
+
+/* 표지 — 제목이 번짐에서 선명해지며 가는 호 밑줄이 그어진다 */
+[data-genre-theme="academy-magic"] .gt-hero { border-color: var(--am-line) !important; border-radius: 14px !important; box-shadow: 0 8px 24px rgba(60,45,120,0.16) !important; }
+[data-genre-theme="academy-magic"] .gt-hero-title {
+  font-family: var(--am-font-head) !important; font-weight: 600; letter-spacing: 0.02em;
+  animation: amTitleIn 1.1s cubic-bezier(.2,.7,.3,1) both;
+}
+@keyframes amTitleIn { 0% { opacity: 0; letter-spacing: 0.3em; filter: blur(6px); } 100% { opacity: 1; letter-spacing: 0.02em; filter: blur(0); } }
+[data-genre-theme="academy-magic"] .gt-hero-title::after {
+  content: ""; display: block; height: 1px; width: 0; margin-top: 10px;
+  background: linear-gradient(90deg, var(--am-accent), transparent);
+  animation: amUnderline 1.2s ease-out 0.6s forwards;
+}
+@keyframes amUnderline { to { width: 5.5em; } }
+[data-genre-theme="academy-magic"] .gt-hero-fallback {
+  background: var(--am-bg2) !important; border: 1px solid var(--am-line) !important; border-radius: 14px 4px 14px 4px !important;
+  padding: 22px 28px !important; box-shadow: 0 4px 16px rgba(60,45,120,0.12);
+}
+[data-genre-theme="academy-magic"] .gt-hero-fallback .wiki-btn { border: 1px solid var(--am-accent) !important; color: var(--am-accent) !important; background: transparent !important; border-radius: 999px !important; }
+
+/* 분류·태그 — 둥근 알약, 가는 선 */
+[data-genre-theme="academy-magic"] .gt-category { background: var(--am-bg2) !important; border-color: var(--am-line) !important; border-radius: 12px !important; }
+[data-genre-theme="academy-magic"] .gt-category > :first-child { background: var(--am-bg2) !important; }
+[data-genre-theme="academy-magic"] .gt-section-select { background: var(--am-bg2) !important; border-color: var(--am-line) !important; color: var(--am-ink) !important; border-radius: 999px !important; }
+[data-genre-theme="academy-magic"] .gt-tag { background: transparent !important; border: 1px solid var(--am-line); color: var(--am-soft) !important; border-radius: 999px !important; font-family: var(--am-font-body); }
+
+/* 섹션 제목 — 앞에 조항 기호 "§", 아래에 점선. 제목 글자에 이미 번호("1. ")가 들어 있어서 번호는 따로 세지 않는다 */
+[data-genre-theme="academy-magic"] .gt-section-header { border-bottom: 1px dotted var(--am-line) !important; }
+[data-genre-theme="academy-magic"] .gt-section-title { font-family: var(--am-font-head) !important; font-weight: 600 !important; color: var(--am-ink) !important; }
+[data-genre-theme="academy-magic"] .gt-section-title::before {
+  content: "\00a7\00a0\00a0"; color: var(--am-accent); font-family: var(--am-font-head); font-weight: 400; opacity: 0.85;
+}
+[data-genre-theme="academy-magic"] .gt-relation-group { background: var(--am-bg2) !important; border-color: var(--am-line) !important; border-radius: 12px !important; }
+[data-genre-theme="academy-magic"] .gt-relation-header { color: var(--am-accent) !important; font-family: var(--am-font-head); }
+
+/* 인물 카드 — 색인 카드. 위 오른쪽과 아래 왼쪽만 크게 둥글고, 모서리에 점선 호가 걸쳐 있다 */
+[data-genre-theme="academy-magic"] .gt-card {
+  position: relative; background: var(--am-bg) !important; border: 1px solid var(--am-line) !important; border-radius: 4px 16px 4px 16px !important;
+  box-shadow: 0 4px 14px rgba(60,45,120,0.1) !important; height: auto !important; overflow: hidden;
+  transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+}
+[data-genre-theme="academy-magic"] .gt-card::after {
+  content: ""; position: absolute; right: -20px; top: -20px; width: 60px; height: 60px; border: 1px dotted var(--am-accent); border-radius: 50%; opacity: 0.5; pointer-events: none;
+  transition: transform .5s ease, opacity .3s ease;
+}
+[data-genre-theme="academy-magic"] .gt-card:hover { transform: translateY(-4px); border-color: var(--am-accent) !important; box-shadow: 0 10px 22px rgba(60,45,120,0.2) !important; }
+[data-genre-theme="academy-magic"] .gt-card:hover::after { transform: scale(1.5) rotate(40deg); opacity: 0.9; }
+[data-genre-theme="academy-magic"] .gt-card-img { border-radius: 0 !important; }
+[data-genre-theme="academy-magic"] .gt-card h4 { font-family: var(--am-font-head) !important; font-weight: 600 !important; color: var(--am-ink) !important; }
+[data-genre-theme="academy-magic"] .gt-card h4 span { color: var(--am-soft) !important; }
+[data-genre-theme="academy-magic"] .gt-card > div:last-child > div span:first-child { color: var(--am-soft) !important; font-size: 11px; }
+[data-genre-theme="academy-magic"] .gt-card > div:last-child > div span:last-child { color: var(--am-accent) !important; font-weight: 600 !important; }
+
+/* 정보 상자·표 — 점선 구분, 연보라 머리글 */
+[data-genre-theme="academy-magic"] .gt-infobox { background: var(--am-bg2) !important; border-color: var(--am-line) !important; border-radius: 14px 4px 14px 4px !important; }
+[data-genre-theme="academy-magic"] .gt-infobox-title { font-family: var(--am-font-head); font-weight: 600; background: var(--am-accent) !important; color: var(--am-accent-ink) !important; }
+[data-genre-theme="academy-magic"] .gt-infobox-image { border-bottom-color: var(--am-line) !important; }
+[data-genre-theme="academy-magic"] .gt-infobox-table th, [data-genre-theme="academy-magic"] .gt-table th { background: var(--am-bg2) !important; color: var(--am-soft) !important; border-color: var(--am-line) !important; font-weight: 600 !important; }
+[data-genre-theme="academy-magic"] .gt-infobox-table td, [data-genre-theme="academy-magic"] .gt-table td { color: var(--am-ink) !important; border-color: var(--am-line) !important; border-bottom-style: dotted !important; }
+[data-genre-theme="academy-magic"] .gt-infobox-desc { background: var(--am-bg2) !important; color: var(--am-soft) !important; border-top-color: var(--am-line) !important; }
+[data-genre-theme="academy-magic"] .gt-table { background: var(--am-bg) !important; box-shadow: 0 0 0 1px var(--am-line) !important; }
+[data-footer-theme="academy-magic"] .gt-footer { background: var(--am-bg2) !important; border-top: 1px dotted var(--am-accent) !important; }
+[data-footer-theme="academy-magic"] .gt-footer-btn:hover { color: var(--am-accent) !important; }
+
+/* 버튼 — 둥근 알약, 호버하면 속이 은은히 찬다 */
+[data-genre-theme="academy-magic"] .gt-btn-edit { border: 1px solid var(--am-accent) !important; color: var(--am-accent) !important; background: transparent !important; border-radius: 999px !important; transition: background .25s ease; }
+[data-genre-theme="academy-magic"] .gt-btn-edit:hover { background: var(--am-bg2) !important; }
+[data-genre-theme="academy-magic"] .gt-btn-del { border: 1px solid var(--am-soft) !important; color: var(--am-soft) !important; background: transparent !important; border-radius: 999px !important; }
+
+/* 본문 */
+[data-genre-theme="academy-magic"] .md-box { background: var(--am-bg2) !important; border-color: var(--am-line) !important; border-radius: 12px !important; }
+[data-genre-theme="academy-magic"] .markdown-body { color: var(--am-ink); font-family: var(--am-font-body); }
+[data-genre-theme="academy-magic"] .markdown-body h1,
+[data-genre-theme="academy-magic"] .markdown-body h2 { font-family: var(--am-font-head) !important; font-weight: 600 !important; color: var(--am-accent) !important; border-color: var(--am-line) !important; }
+[data-genre-theme="academy-magic"] .md-h1 { border-color: var(--am-accent) !important; color: var(--am-accent) !important; }
+[data-genre-theme="academy-magic"] .gt-quicknav { background: var(--am-bg2) !important; border-color: var(--am-line) !important; border-radius: 12px !important; }
+[data-genre-theme="academy-magic"] .gt-quicknav-btn { font-family: var(--am-font-body); border-color: var(--am-accent) !important; border-radius: 999px !important; }
+
+/* 하위 문서 목록 */
+[data-genre-theme="academy-magic"] .gt-page-count { color: var(--am-soft) !important; font-family: var(--am-font-mono); }
+[data-genre-theme="academy-magic"] .gt-page-card { background: var(--am-bg) !important; border-color: var(--am-line) !important; border-radius: 4px 14px 4px 14px !important; }
+[data-genre-theme="academy-magic"] .gt-page-card:hover { border-color: var(--am-accent) !important; box-shadow: 0 6px 16px rgba(60,45,120,0.16) !important; }
+[data-genre-theme="academy-magic"] .gt-page-title { font-family: var(--am-font-head) !important; font-weight: 600 !important; color: var(--am-ink) !important; }
+[data-genre-theme="academy-magic"] .gt-page-desc { color: var(--am-soft) !important; font-family: var(--am-font-body) !important; }
+[data-genre-theme="academy-magic"] .gt-page-empty { background: var(--am-bg2) !important; border-color: var(--am-line) !important; color: var(--am-soft) !important; }
+
+/* 인용 — 가운데 정렬, 위아래 가는 호선 */
+[data-genre-theme="academy-magic"] .galpi-ext-quote {
+  border: none !important; border-top: 1px solid var(--am-accent) !important; border-bottom: 1px solid var(--am-accent) !important;
+  background: var(--am-bg2) !important; color: var(--am-ink) !important; font-family: var(--am-font-head) !important;
+  font-style: italic; text-align: center !important; box-shadow: none !important; border-radius: 0 !important;
+}
+
+/* 매크로 위젯(스탯/게이지/타임라인/관계도/대화 로그) */
+[data-genre-theme="academy-magic"] .gt-macro-box { background: var(--am-bg2) !important; border-color: var(--am-line) !important; fill: var(--am-bg2) !important; }
+[data-genre-theme="academy-magic"] .gt-macro-line { stroke: var(--am-line) !important; border-color: var(--am-line) !important; }
+[data-genre-theme="academy-magic"] .gt-macro-ink { color: var(--am-ink) !important; fill: var(--am-ink) !important; font-family: var(--am-font-body); }
+[data-genre-theme="academy-magic"] .gt-macro-ink-soft { color: var(--am-soft) !important; fill: var(--am-soft) !important; stroke: var(--am-soft) !important; }
+[data-genre-theme="academy-magic"] .gt-macro-accent { color: var(--am-accent) !important; fill: var(--am-accent) !important; stroke: var(--am-accent) !important; border-color: var(--am-accent) !important; }
+[data-genre-theme="academy-magic"] .gt-macro-accent-bg { background: var(--am-accent) !important; color: var(--am-accent-ink) !important; }
+[data-genre-theme="academy-magic"] .gt-macro-accent-dot { fill: var(--am-accent) !important; }
+[data-genre-theme="academy-magic"] .gt-macro-accent-stroke { stroke: var(--am-accent) !important; }
+[data-genre-theme="academy-magic"] .gt-macro-inksoft-stroke { stroke: var(--am-soft) !important; }
+[data-genre-theme="academy-magic"] .gt-macro-subheader { background: var(--am-bg) !important; }
+[data-genre-theme="academy-magic"] .gt-macro-track { background: var(--am-line) !important; }
+[data-genre-theme="academy-magic"] .tl-dot { border-color: var(--am-bg2) !important; }

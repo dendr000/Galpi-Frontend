@@ -37,8 +37,20 @@ describe('getThemeCycle', () => {
     expect(getThemeCycle('SF')).toContain('cyberpunk-neon');
   });
 
+  it('아카데미 계열 키워드는 아카데미 테마 5종을 순서대로 돌려준다(마법이 자동 추천)', () => {
+    const academy = ['academy-magic', 'academy-knight', 'academy-twin', 'academy-species', 'academy-ability'];
+    ['아카데미', '마법학원', '마법학교', '학원판타지'].forEach((k) => {
+      expect(getThemeCycle(k)).toEqual(['auto', ...academy]);
+    });
+    expect(detectGenreTheme('아카데미')).toBe('academy-magic');
+  });
+
+  it('아카데미 테마는 이름 변형(부분 문자열)로는 매칭되지 않는다', () => {
+    expect(getThemeCycle('현대아카데미물')).toEqual([]);
+  });
+
   it('순환 후보의 모든 테마에 표시용 라벨이 있다', () => {
-    const keywords = ['무협', '사이버펑크', '아포칼립스', '히어로', '헌터', '요괴', '괴담'];
+    const keywords = ['무협', '사이버펑크', '아포칼립스', '히어로', '헌터', '요괴', '괴담', '아카데미'];
     keywords.forEach((k) => {
       getThemeCycle(k).forEach((theme) => {
         expect(THEME_LABELS[theme], `${theme} 라벨 누락`).toBeTruthy();

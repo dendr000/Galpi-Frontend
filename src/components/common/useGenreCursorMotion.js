@@ -54,7 +54,7 @@ export function useGenreCursorMotion({ kind, zoneId, refs }) {
     const onMove = (e) => {
       mx = e.clientX; my = e.clientY;
 
-      if (kind === 'block' || kind === 'chroma' || kind === 'blade' || kind === 'crosshair' || kind === 'trackcross' || kind === 'rec' || kind === 'pricetag') {
+      if (kind === 'block' || kind === 'chroma' || kind === 'blade' || kind === 'crosshair' || kind === 'trackcross' || kind === 'rec' || kind === 'pricetag' || kind === 'knightmark') {
         const angle = kind === 'blade' ? `rotate(${bladeAngle}deg)` : '';
         cursor.style.transform = `translate(${mx}px, ${my}px) translate(-50%, -50%) ${angle}`;
       }
@@ -71,6 +71,11 @@ export function useGenreCursorMotion({ kind, zoneId, refs }) {
         if (speed > 26) spawnSlash(mx, my, bladeAngle);
       }
       if (kind === 'comicstar') { cxAngleTarget = (Math.random() - 0.5) * 30; }
+      if (kind === 'sprout') {
+        // 새싹 잎은 마우스가 움직인 방향으로 살짝 기울었다가 멈추면 서서히 곧게 선다
+        cxAngleTarget = Math.max(-28, Math.min(28, (e.clientX - lastSwayX) * 1.2));
+        lastSwayX = e.clientX;
+      }
       if (kind === 'talisman' || kind === 'ribbon') {
         // 예전엔 이 둘도 매 이동마다 완전 무작위 각도를 새로 뽑았는데, 위에 매달린 축(top-center)과
         // 만나면서 실제 마우스 이동과 무관하게 끝부분이 좌우로 튀어 "커서 위치가 이상하다"는
@@ -178,6 +183,30 @@ export function useGenreCursorMotion({ kind, zoneId, refs }) {
       } else if (kind === 'thinring') {
         cx += (mx - cx) * 0.12;
         cy += (my - cy) * 0.12;
+        cursor.style.transform = `translate(${cx}px, ${cy}px) translate(-50%, -50%)`;
+      } else if (kind === 'starlit') {
+        // 별빛 — 가볍게 따라오고, 마우스가 멈춰 있어도 아주 천천히 돈다
+        cx += (mx - cx) * 0.2;
+        cy += (my - cy) * 0.2;
+        cursor.style.transform = `translate(${cx}px, ${cy}px) translate(-50%, -50%) rotate(${(t / 40) % 360}deg)`;
+      } else if (kind === 'twinring') {
+        // 쌍둥이 고리 — 앞 고리(청록)는 빠르게, 뒤 고리(장미)는 느리게 따라와서 두 학부가 짝을 이룬 듯 보인다
+        cx += (mx - cx) * 0.3;
+        cy += (my - cy) * 0.3;
+        geigerX += (mx - geigerX) * 0.12;
+        geigerY += (my - geigerY) * 0.12;
+        cursor.style.transform = `translate(${cx}px, ${cy}px) translate(-50%, -50%)`;
+        const back = cursor.lastElementChild;
+        if (back) back.style.transform = `translate(${geigerX - cx}px, ${geigerY - cy}px)`;
+      } else if (kind === 'sprout') {
+        cx += (mx - cx) * 0.14;
+        cy += (my - cy) * 0.14;
+        cxAngle += (cxAngleTarget - cxAngle) * 0.12;
+        cxAngleTarget *= 0.92;
+        cursor.style.transform = `translate(${cx}px, ${cy}px) translate(-50%, -50%) rotate(${cxAngle}deg)`;
+      } else if (kind === 'spectrum') {
+        cx += (mx - cx) * 0.2;
+        cy += (my - cy) * 0.2;
         cursor.style.transform = `translate(${cx}px, ${cy}px) translate(-50%, -50%)`;
       } else if (kind === 'rec') {
         if (t - lastReadoutTick > 480) {
