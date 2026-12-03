@@ -228,9 +228,7 @@ G. 일러스트 조각 목록: 이 테마에서 일러스트가 있으면 좋은
     btn.addEventListener('click', function () {
       var text = document.getElementById(btn.getAttribute('data-target')).textContent;
       var cid = btn.getAttribute('data-common');
-      if (cid) text = document.getElementById(cid).textContent + '
-
-' + text;
+      if (cid) text = document.getElementById(cid).textContent + '\n\n' + text;
       var label = btn.getAttribute('data-label') || btn.textContent;
       btn.setAttribute('data-label', label);
       var done = function (ok) {
