@@ -134,6 +134,7 @@ const WorkDetailPage = () => {
   const selectFromGrid = useGridSelectScroll(data.setActiveCharId);
   // 큰 창: 열 때 그 캐릭터를 선택해 두면 닫은 뒤 아래 본문, 인포박스와 어긋나지 않는다(여기서는 이동하지 않는다)
   const [charModalOpen, setCharModalOpen] = useState(false);
+  const closeInfobox = useCallback(() => data.setActiveCharId(null), [data.setActiveCharId]);
   const openCharModal = useCallback((id) => { data.setActiveCharId(id); setCharModalOpen(true); }, [data.setActiveCharId]);
 
   // GNB 팔레트 버튼이 테마를 순환시키면(별도 API 호출) 여기서도 즉시 반영되도록 이벤트를 듣는다
@@ -230,8 +231,8 @@ const WorkDetailPage = () => {
     modalSeen.add(c.id);
     modalChars.push(c);
   }));
-  const renderInfobox = (char) => (
-    <CharacterInfobox char={char} workId={data.workId} workTitle={data.work.title} charExt={charExt} imgVariants={imgVariants} setCharacters={data.setCharacters} setActiveCharId={data.setActiveCharId} characters={data.characters} cardVariants={data.cardVariants} setCardVariants={data.setCardVariants} formSwaps={data.formSwaps} setFormSwaps={data.setFormSwaps} wikiPages={data.wikiPages} onOpenPage={(id) => data.navigate(`/work/${data.workId}?pageId=${id}`)} ratingAxes={ratingAxes} ratingScale={ratingScale} classified={classified} />
+  const renderInfobox = (char, onClose) => (
+    <CharacterInfobox char={char} workId={data.workId} workTitle={data.work.title} charExt={charExt} imgVariants={imgVariants} setCharacters={data.setCharacters} setActiveCharId={data.setActiveCharId} characters={data.characters} cardVariants={data.cardVariants} setCardVariants={data.setCardVariants} formSwaps={data.formSwaps} setFormSwaps={data.setFormSwaps} wikiPages={data.wikiPages} onOpenPage={(id) => data.navigate(`/work/${data.workId}?pageId=${id}`)} ratingAxes={ratingAxes} ratingScale={ratingScale} classified={classified} onClose={onClose} />
   );
 
   return (
@@ -400,7 +401,7 @@ const WorkDetailPage = () => {
           
           {/* 스마트 정보 박스 배치 구역 */}
           <aside className={styles.wikiAside}>
-            {renderInfobox(activeChar)}
+            {renderInfobox(activeChar, closeInfobox)}
           </aside>
         </div>
       </div>

@@ -222,3 +222,46 @@ describe('CharacterInfobox 기밀 표시', () => {
     expect(screen.queryByRole('link')).toBeNull();
   });
 });
+
+describe('CharacterInfobox 닫기', () => {
+  const renderClosable = (onClose) =>
+    render(
+      <MemoryRouter>
+        <CharacterInfobox
+          char={char} workId={1} workTitle="작품" charExt="png" imgVariants={[]}
+          setCharacters={() => {}} setActiveCharId={() => {}} characters={[char]}
+          cardVariants={{}} setCardVariants={() => {}} formSwaps={{}} setFormSwaps={() => {}}
+          onClose={onClose}
+        />
+      </MemoryRouter>
+    );
+
+  it('닫기 버튼을 누르면 onClose 가 불린다', () => {
+    const onClose = vi.fn();
+    renderClosable(onClose);
+    fireEvent.click(screen.getByLabelText('정보 상자 닫기'));
+    expect(onClose).toHaveBeenCalledTimes(1);
+  });
+
+  it('Esc 키를 누르면 onClose 가 불린다', () => {
+    const onClose = vi.fn();
+    renderClosable(onClose);
+    fireEvent.keyDown(window, { key: 'Escape' });
+    expect(onClose).toHaveBeenCalledTimes(1);
+  });
+
+  it('입력 칸에서 누른 Esc 는 무시한다', () => {
+    const onClose = vi.fn();
+    renderClosable(onClose);
+    const input = document.createElement('input');
+    document.body.appendChild(input);
+    fireEvent.keyDown(input, { key: 'Escape' });
+    input.remove();
+    expect(onClose).not.toHaveBeenCalled();
+  });
+
+  it('onClose 가 없으면 닫기 버튼이 없다', () => {
+    renderBox();
+    expect(screen.queryByLabelText('정보 상자 닫기')).toBeNull();
+  });
+});

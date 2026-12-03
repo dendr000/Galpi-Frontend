@@ -13,8 +13,9 @@ import { getRatings } from './ratings';
 import ClassifiedStamp from './ClassifiedStamp';
 import { NO_CLASSIFIED } from './classified';
 import { resolveFormSwitch } from './characterGroups';
+import Icon from '../../components/common/icons/Icon';
 
-const CharacterInfobox = ({ char, workId, workTitle, charExt, imgVariants = [], setCharacters, setActiveCharId, characters, cardVariants, setCardVariants, formSwaps, setFormSwaps, wikiPages = [], onOpenPage, ratingAxes = [], ratingScale = [], classified = NO_CLASSIFIED }) => {
+const CharacterInfobox = ({ char, workId, workTitle, charExt, imgVariants = [], setCharacters, setActiveCharId, characters, cardVariants, setCardVariants, formSwaps, setFormSwaps, wikiPages = [], onOpenPage, ratingAxes = [], ratingScale = [], classified = NO_CLASSIFIED, onClose }) => {
   const navigate = useNavigate();
   const [variantIdx, setVariantIdx] = useState(0);
   const [existingVariants, setExistingVariants] = useState(null); // null = 아직 확인 전
@@ -50,6 +51,20 @@ const CharacterInfobox = ({ char, workId, workTitle, charExt, imgVariants = [], 
     });
     return () => { cancelled = true; };
   }, [char?.id, char?.name, workTitle, charExt, imgVariants.join(',')]);
+
+  // Esc 로 닫기(입력 칸에 글자를 쓰는 중이거나 다른 창이 열려 있으면 건드리지 않는다)
+  useEffect(() => {
+    if (!onClose) return undefined;
+    const onKey = (e) => {
+      if (e.key !== 'Escape' || e.defaultPrevented) return;
+      const t = e.target;
+      if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+      if (document.querySelector('[role="dialog"], [aria-modal="true"]')) return;
+      onClose();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [onClose]);
 
   if (!char) return null;
 
@@ -176,6 +191,12 @@ const CharacterInfobox = ({ char, workId, workTitle, charExt, imgVariants = [], 
         <div style={{ fontSize: '20px', fontWeight: 900 }}>{char.name}</div>
         {mergedProps["부제목"] && <div style={{ fontSize: '13px', fontWeight: 500, opacity: 0.85, marginTop: '5px' }}>{mergedProps["부제목"]}</div>}
         {isSecret && <ClassifiedStamp style={{ marginTop: '6px' }} />}
+        {onClose && (
+          <button type="button" className="gt-infobox-close" onClick={onClose} title="정보 상자 닫기 (Esc)" aria-label="정보 상자 닫기"
+            style={{ position: 'absolute', top: '8px', right: '8px', width: '28px', height: '28px', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 0, border: 'none', borderRadius: '50%', background: 'rgba(0,0,0,0.25)', color: '#fff', cursor: 'pointer' }}>
+            <Icon name="close" size={14} />
+          </button>
+        )}
       </h3>
       
       <div className={`${styles.infoboxImage} gt-infobox-image`} style={{ overflow: 'hidden' }}>
