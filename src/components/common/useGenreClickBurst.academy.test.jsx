@@ -11,6 +11,7 @@ const EXPECTED = {
   twinring: { selector: '.gt-burst-twin-ring', total: 2 },
   sprout: { selector: '.gt-burst-leaf', total: 5 },
   spectrum: { selector: '.gt-burst-spec-dot', total: 6 },
+  inkbrush: { selector: '.gt-burst-inkblot', total: 1 },
 };
 
 const burstCount = () => document.body.querySelectorAll('[class*="gt-burst"]').length;

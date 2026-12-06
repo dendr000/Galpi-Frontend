@@ -19,6 +19,7 @@ const CURSOR_KIND = {
   'wuxia-ink': 'brush',
   'wuxia-blood': 'blade',
   'wuxia-ascend': 'orb',
+  'wuxia-brush': 'inkbrush',
   'apocalypse-rad': 'geiger',
   'apocalypse-infect': 'crosshair',
   'apocalypse-camp': 'campfire',
@@ -209,6 +210,10 @@ const GenreCursor = ({ theme, zoneId }) => {
 
       {kind === 'sprout' && (
         <div ref={refs.cursor} className="gt-cursor gt-cursor-sprout" style={cursorBaseStyle} />
+      )}
+
+      {kind === 'inkbrush' && (
+        <div ref={refs.cursor} className="gt-cursor gt-cursor-inkbrush" style={cursorBaseStyle} />
       )}
 
       {kind === 'spectrum' && (

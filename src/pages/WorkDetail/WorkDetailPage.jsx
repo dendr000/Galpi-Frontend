@@ -8,6 +8,7 @@ import './themes/wuxia.css';
 import './themes/wuxia-ink.css';
 import './themes/wuxia-blood.css';
 import './themes/wuxia-ascend.css';
+import './themes/wuxia-brush.css';
 import './themes/cyberpunk-neon.css';
 import './themes/cyberpunk-terminal.css';
 import './themes/cyberpunk-graffiti.css';

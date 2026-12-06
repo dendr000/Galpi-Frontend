@@ -323,3 +323,12 @@
 @keyframes gtSpectrumHue { 0% { background: #e07a6c; } 16.6% { background: #4cb8b0; } 33.3% { background: #9a6fd8; } 50% { background: #98c93c; } 66.6% { background: #e8b53a; } 83.3% { background: #5a73f0; } 100% { background: #e07a6c; } }
 .gt-burst-spec-dot { position: fixed; pointer-events: none; z-index: 999996; left: 0; top: 0; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; animation: gtSpecDot .65s cubic-bezier(.2,.8,.3,1) forwards; }
 @keyframes gtSpecDot { 0% { transform: translate(0,0) scale(1); opacity: 1; } 100% { transform: translate(var(--tx,0), var(--ty,0)) scale(.3); opacity: 0; } }
+
+/* 무협 · 먹물 붓그림 — 붓끝이 마우스 자리에 오는 붓 한 자루. 올리면 살짝 기울고, 클릭하면 먹물 얼룩이 번진다 */
+.gt-cursor-inkbrush { width: 30px; height: 34px; margin: -17px 0 0 15px; background: #1b1c1e; transition: transform .1s; -webkit-mask: url("../../assets/genre/wuxia-brush/brush-cursor.png") center / 100% 100% no-repeat; mask: url("../../assets/genre/wuxia-brush/brush-cursor.png") center / 100% 100% no-repeat; filter: drop-shadow(0 0 1px rgba(255,255,255,.85)); }
+.gt-burst-inkblot { position: fixed; pointer-events: none; z-index: 999996; width: 58px; height: 58px; margin: -29px 0 0 -29px; background: #1b1c1e; opacity: 0; animation: gtInkBlot .7s ease-out forwards; }
+.gt-burst-inkblot.v0 { -webkit-mask: url("../../assets/genre/wuxia-brush/blot-a.png") center / contain no-repeat; mask: url("../../assets/genre/wuxia-brush/blot-a.png") center / contain no-repeat; }
+.gt-burst-inkblot.v1 { -webkit-mask: url("../../assets/genre/wuxia-brush/blot-b.png") center / contain no-repeat; mask: url("../../assets/genre/wuxia-brush/blot-b.png") center / contain no-repeat; }
+.gt-burst-inkblot.v2 { -webkit-mask: url("../../assets/genre/wuxia-brush/blot-c.png") center / contain no-repeat; mask: url("../../assets/genre/wuxia-brush/blot-c.png") center / contain no-repeat; }
+[data-theme="dark"] .gt-cursor-inkbrush, [data-theme="dark"] .gt-burst-inkblot { background: #cfd2d4; filter: none; }
+@keyframes gtInkBlot { 0% { transform: rotate(var(--rot,0deg)) scale(.3); opacity: .85; } 60% { opacity: .5; } 100% { transform: rotate(var(--rot,0deg)) scale(1.25); opacity: 0; } }

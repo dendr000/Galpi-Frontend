@@ -15,7 +15,7 @@ describe('getThemeCycle', () => {
   });
 
   it("맨 앞에 'auto'가 오고 그 뒤에 그룹의 테마들이 이어진다", () => {
-    expect(getThemeCycle('무협')).toEqual(['auto', 'wuxia', 'wuxia-ink', 'wuxia-blood', 'wuxia-ascend']);
+    expect(getThemeCycle('무협')).toEqual(['auto', 'wuxia', 'wuxia-ink', 'wuxia-blood', 'wuxia-ascend', 'wuxia-brush']);
   });
 
   it('태그 앞뒤 공백은 무시한다', () => {
@@ -29,8 +29,8 @@ describe('getThemeCycle', () => {
   it('여러 그룹에 걸리면 태그 순서가 아니라 그룹 정의 순서로 이어 붙인다', () => {
     const cycle = getThemeCycle('사이버펑크, 무협');
     expect(cycle[0]).toBe('auto');
-    expect(cycle.slice(1, 5)).toEqual(['wuxia', 'wuxia-ink', 'wuxia-blood', 'wuxia-ascend']);
-    expect(cycle.slice(5)).toEqual(['cyberpunk-neon', 'cyberpunk-terminal', 'cyberpunk-graffiti']);
+    expect(cycle.slice(1, 6)).toEqual(['wuxia', 'wuxia-ink', 'wuxia-blood', 'wuxia-ascend', 'wuxia-brush']);
+    expect(cycle.slice(6)).toEqual(['cyberpunk-neon', 'cyberpunk-terminal', 'cyberpunk-graffiti']);
   });
 
   it('SF는 사이버펑크 그룹에 들어간다', () => {

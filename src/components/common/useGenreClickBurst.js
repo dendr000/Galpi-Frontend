@@ -12,7 +12,7 @@ import { useEffect } from 'react';
 const BURST_KINDS = new Set([
   'comicstar', 'hudbracket', 'beacon', 'gatering', 'trackcross', 'talisman', 'ribbon', 'lantern', 'rec', 'pricetag', 'thinring',
   'reticle', 'block', 'chroma', 'brush', 'blade', 'orb', 'geiger', 'crosshair', 'campfire',
-  'starlit', 'knightmark', 'twinring', 'sprout', 'spectrum'
+  'starlit', 'knightmark', 'twinring', 'sprout', 'spectrum', 'inkbrush'
 ]);
 // 아카데미 · 이종족의 다섯 종족 색, 이능의 여섯 계통 색 (테마 CSS의 토큰과 같은 값)
 const LEAF_COLORS = ['#3f7a4d', '#a0643a', '#8a6c24', '#a85a68', '#2f7f7c'];
@@ -420,6 +420,16 @@ export function useGenreClickBurst({ kind, zoneId }) {
       });
     };
 
+    // 무협 · 먹물 붓그림 — 붓이 닿은 자리에 먹물 얼룩이 번졌다가 옅어지며 사라진다(얼룩 세 모양 중 하나)
+    const burstInkBlot = (x, y) => {
+      const blot = document.createElement('div');
+      blot.className = `gt-burst-inkblot v${Math.floor(Math.random() * 3)}`;
+      blot.style.left = `${x}px`; blot.style.top = `${y}px`;
+      blot.style.setProperty('--rot', `${Math.round(Math.random() * 360)}deg`);
+      document.body.appendChild(blot);
+      setTimeout(() => blot.remove(), 750);
+    };
+
     const noticeZone = () => {
       zone.classList.remove('gt-zone-notice');
       void zone.offsetWidth;
@@ -452,6 +462,7 @@ export function useGenreClickBurst({ kind, zoneId }) {
       else if (kind === 'twinring') burstTwin(e.clientX, e.clientY);
       else if (kind === 'sprout') burstLeaf(e.clientX, e.clientY);
       else if (kind === 'spectrum') burstSpectrum(e.clientX, e.clientY);
+      else if (kind === 'inkbrush') burstInkBlot(e.clientX, e.clientY);
     };
 
     zone.addEventListener('click', onClick);
