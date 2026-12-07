@@ -135,7 +135,7 @@
 .gt-cursor-rec.gt-cursor-hover .gt-cursor-rec-dot { box-shadow: 0 0 14px rgba(255,90,90,1); }
 
 /* 괴담 · 자정의 편의점 — 흔들리는 가격표. 아주 가끔 순간이동하듯 튄다(useGenreCursorMotion.js) */
-.gt-cursor-pricetag { font-family: 'IBM Plex Mono', monospace; font-size: 10px; background: #fff; color: #2e3324; border: 1px dashed #8a9c6e; padding: 2px 6px; box-shadow: 1px 1px 3px rgba(0,0,0,.15); transition: transform .1s; }
+.gt-cursor-pricetag { font-family: 'IBM Plex Mono', monospace; font-size: 10px; background: #fff; color: #2e3324; border: 1px dashed #8a9c6e; padding: 2px 6px; box-shadow: 1px 1px 3px rgba(0,0,0,.15); }
 .gt-cursor-pricetag.gt-cursor-glitch-jump { transform: translate(-50%,-50%) translate(6px,-4px) !important; }
 .gt-cursor-pricetag.gt-cursor-hover { border-color: #c0392b; color: #c0392b; }
 
@@ -325,7 +325,7 @@
 @keyframes gtSpecDot { 0% { transform: translate(0,0) scale(1); opacity: 1; } 100% { transform: translate(var(--tx,0), var(--ty,0)) scale(.3); opacity: 0; } }
 
 /* 무협 · 먹물 붓그림 — 붓끝이 마우스 자리에 오는 붓 한 자루. 올리면 살짝 기울고, 클릭하면 먹물 얼룩이 번진다 */
-.gt-cursor-inkbrush { width: 30px; height: 34px; margin: -17px 0 0 15px; background: #1b1c1e; transition: transform .1s; -webkit-mask: url("../../assets/genre/wuxia-brush/brush-cursor.png") center / 100% 100% no-repeat; mask: url("../../assets/genre/wuxia-brush/brush-cursor.png") center / 100% 100% no-repeat; filter: drop-shadow(0 0 1px rgba(255,255,255,.85)); }
+.gt-cursor-inkbrush { width: 30px; height: 34px; margin: -17px 0 0 15px; background: #1b1c1e; -webkit-mask: url("../../assets/genre/wuxia-brush/brush-cursor.png") center / 100% 100% no-repeat; mask: url("../../assets/genre/wuxia-brush/brush-cursor.png") center / 100% 100% no-repeat; filter: drop-shadow(0 0 1px rgba(255,255,255,.85)); }
 .gt-burst-inkblot { position: fixed; pointer-events: none; z-index: 999996; width: 58px; height: 58px; margin: -29px 0 0 -29px; background: #1b1c1e; opacity: 0; animation: gtInkBlot .7s ease-out forwards; }
 .gt-burst-inkblot.v0 { -webkit-mask: url("../../assets/genre/wuxia-brush/blot-a.png") center / contain no-repeat; mask: url("../../assets/genre/wuxia-brush/blot-a.png") center / contain no-repeat; }
 .gt-burst-inkblot.v1 { -webkit-mask: url("../../assets/genre/wuxia-brush/blot-b.png") center / contain no-repeat; mask: url("../../assets/genre/wuxia-brush/blot-b.png") center / contain no-repeat; }

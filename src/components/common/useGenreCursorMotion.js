@@ -4,6 +4,11 @@
 // GenreCursor.css, DOM 구조 선택은 GenreCursor.jsx에서 관리한다.
 import { useEffect } from 'react';
 
+// 커서 본체는 마우스 위치를 지연 없이 그대로 따라간다(2026-12-07: 천천히 따라오면 포인터 감도가 낮아진 것처럼
+// 불편하다는 지적). 꼬리·잔상·뒤따르는 고리처럼 장식으로 늦게 따라오는 부분에만 아래 snap 을 쓴다.
+// 프레임마다 남은 거리의 k 만큼 따라가는 값(k)을 3프레임 분량으로 키운 값이다. (k=0.12 -> 0.32)
+export const snap = (k) => 1 - Math.pow(1 - k, 3);
+
 const HOVER_SELECTOR = '.gt-card, .gt-hero-title, button, a, select';
 
 export function useGenreCursorMotion({ kind, zoneId, refs }) {
@@ -120,17 +125,17 @@ export function useGenreCursorMotion({ kind, zoneId, refs }) {
 
     const tick = (t) => {
       if (kind === 'reticle') {
-        cx += (mx - cx) * 0.22;
-        cy += (my - cy) * 0.22;
+        cx += (mx - cx) * 1;
+        cy += (my - cy) * 1;
         cursor.style.transform = `translate(${cx}px, ${cy}px) translate(-50%, -50%)`;
       } else if (kind === 'orb') {
-        cx += (mx - cx) * 0.18;
-        cy += (my - cy) * 0.18;
+        cx += (mx - cx) * 1;
+        cy += (my - cy) * 1;
         cursor.style.transform = `translate(${cx}px, ${cy}px) translate(-50%, -50%)`;
         if (t - lastMoteSpawn > 75) { lastMoteSpawn = t; spawnMote(cx, cy); }
       } else if (kind === 'brush') {
-        brushDots[0].x += (mx - brushDots[0].x) * 0.28;
-        brushDots[0].y += (my - brushDots[0].y) * 0.28;
+        brushDots[0].x += (mx - brushDots[0].x) * 1;
+        brushDots[0].y += (my - brushDots[0].y) * 1;
         for (let i = 1; i < 4; i++) {
           brushDots[i].x += (brushDots[i - 1].x - brushDots[i].x) * 0.38;
           brushDots[i].y += (brushDots[i - 1].y - brushDots[i].y) * 0.38;
@@ -142,12 +147,12 @@ export function useGenreCursorMotion({ kind, zoneId, refs }) {
       } else if (kind === 'geiger') {
         // 회전(CSS 애니메이션)과 위치이동(JS)이 같은 transform을 두고 충돌하지 않도록
         // 위치는 이 중간 래퍼(geigerPos)에만 건다 — 실제 회전 링(geigerVisual)은 건드리지 않는다.
-        geigerX += (mx - geigerX) * 0.24;
-        geigerY += (my - geigerY) * 0.24;
+        geigerX += (mx - geigerX) * 1;
+        geigerY += (my - geigerY) * 1;
         if (refs.geigerPos.current) refs.geigerPos.current.style.transform = `translate(${geigerX}px, ${geigerY}px) translate(-50%, -50%)`;
       } else if (kind === 'campfire') {
-        cx += (mx - cx) * 0.22;
-        cy += (my - cy) * 0.22;
+        cx += (mx - cx) * 1;
+        cy += (my - cy) * 1;
         emberFlicker += (Math.random() - 0.5) * 0.35;
         emberFlicker = Math.max(0.55, Math.min(1, emberFlicker));
         if (refs.campfire.current) {
@@ -155,58 +160,58 @@ export function useGenreCursorMotion({ kind, zoneId, refs }) {
           refs.campfire.current.style.opacity = String(0.7 + emberFlicker * 0.3);
         }
       } else if (kind === 'comicstar') {
-        cx += (mx - cx) * 0.35;
-        cy += (my - cy) * 0.35;
+        cx += (mx - cx) * 1;
+        cy += (my - cy) * 1;
         cxAngle += (cxAngleTarget - cxAngle) * 0.2;
         const scale = cxHover ? 1.35 : 1;
         cursor.style.transform = `translate(${cx}px, ${cy}px) translate(-50%, -50%) rotate(${cxAngle}deg) scale(${scale})`;
       } else if (kind === 'beacon') {
-        cx += (mx - cx) * 0.16;
-        cy += (my - cy) * 0.16;
+        cx += (mx - cx) * 1;
+        cy += (my - cy) * 1;
         cursor.style.transform = `translate(${cx}px, ${cy}px) translate(-50%, -50%)`;
       } else if (kind === 'talisman' || kind === 'ribbon') {
         // 위에 매달린 것처럼 상단 중앙을 축으로 살랑거려야 해서 -50%,0으로 정렬한다
         // (다른 커서 대부분이 쓰는 -50%,-50% 중앙 정렬과 다름).
-        cx += (mx - cx) * 0.3;
-        cy += (my - cy) * 0.3;
+        cx += (mx - cx) * 1;
+        cy += (my - cy) * 1;
         cxAngle += (cxAngleTarget - cxAngle) * 0.08;
         cxAngleTarget *= 0.94; // 마우스가 멈추면 목표각도 자체도 서서히 0으로 가라앉아, 매달린 것처럼 제자리로 돌아온다
         cursor.style.transform = `translate(${cx}px, ${cy}px) translate(-50%, 0) rotate(${cxAngle}deg)`;
       } else if (kind === 'lantern') {
         // 마우스를 따라가는 목표점 대신 sin파를 목표로 lerp해서, 마우스가 멈춰 있어도
         // 초롱불이 계속 잔잔히 흔들리게 한다.
-        cx += (mx - cx) * 0.16;
-        cy += (my - cy) * 0.16;
+        cx += (mx - cx) * 1;
+        cy += (my - cy) * 1;
         cxAngle += (Math.sin(t / 900) * 8 - cxAngle) * 0.05;
         const bob = Math.sin(t / 480) * 5;
         cursor.style.transform = `translate(${cx}px, ${cy + bob}px) translate(-50%, 0) rotate(${cxAngle}deg)`;
       } else if (kind === 'thinring') {
-        cx += (mx - cx) * 0.12;
-        cy += (my - cy) * 0.12;
+        cx += (mx - cx) * 1;
+        cy += (my - cy) * 1;
         cursor.style.transform = `translate(${cx}px, ${cy}px) translate(-50%, -50%)`;
       } else if (kind === 'starlit') {
         // 별빛 — 가볍게 따라오고, 마우스가 멈춰 있어도 아주 천천히 돈다
-        cx += (mx - cx) * 0.2;
-        cy += (my - cy) * 0.2;
+        cx += (mx - cx) * 1;
+        cy += (my - cy) * 1;
         cursor.style.transform = `translate(${cx}px, ${cy}px) translate(-50%, -50%) rotate(${(t / 40) % 360}deg)`;
       } else if (kind === 'twinring') {
         // 쌍둥이 고리 — 앞 고리(청록)는 빠르게, 뒤 고리(장미)는 느리게 따라와서 두 학부가 짝을 이룬 듯 보인다
-        cx += (mx - cx) * 0.3;
-        cy += (my - cy) * 0.3;
-        geigerX += (mx - geigerX) * 0.12;
-        geigerY += (my - geigerY) * 0.12;
+        cx += (mx - cx) * 1;
+        cy += (my - cy) * 1;
+        geigerX += (mx - geigerX) * snap(0.12);
+        geigerY += (my - geigerY) * snap(0.12);
         cursor.style.transform = `translate(${cx}px, ${cy}px) translate(-50%, -50%)`;
         const back = cursor.lastElementChild;
         if (back) back.style.transform = `translate(${geigerX - cx}px, ${geigerY - cy}px)`;
       } else if (kind === 'sprout') {
-        cx += (mx - cx) * 0.14;
-        cy += (my - cy) * 0.14;
+        cx += (mx - cx) * 1;
+        cy += (my - cy) * 1;
         cxAngle += (cxAngleTarget - cxAngle) * 0.12;
         cxAngleTarget *= 0.92;
         cursor.style.transform = `translate(${cx}px, ${cy}px) translate(-50%, -50%) rotate(${cxAngle}deg)`;
       } else if (kind === 'spectrum') {
-        cx += (mx - cx) * 0.2;
-        cy += (my - cy) * 0.2;
+        cx += (mx - cx) * 1;
+        cy += (my - cy) * 1;
         cursor.style.transform = `translate(${cx}px, ${cy}px) translate(-50%, -50%)`;
       } else if (kind === 'rec') {
         if (t - lastReadoutTick > 480) {
