@@ -1,0 +1,171 @@
+/* 파일 위치: src/pages/WorkDetail/themes/academy-drill.css */
+/* 아카데미 방향 2-B — 철익 훈련록(기사). 진한 청록 띠 머리글과 둥근 흰 카드의 평면 기록부.
+   ChatGPT 시안(기사/시안) 위에 공유 대화의 조각(교차 검, 깃발, 푸터 문장)을 검정+투명도로 오려 CSS mask 로 색을 입혀 쓴다.
+   조각이 안 불러와져도 글자와 칸은 그대로 읽힌다. 라이트·다크 양쪽 대응(다크는 짙은 청록 야간 기록실). */
+
+[data-genre-theme="academy-drill"], [data-footer-theme="academy-drill"] {
+  --dr-bg: #f2f5f4; --dr-panel: #ffffff; --dr-ink: #17302f; --dr-soft: #4a5f5e;
+  --dr-hero: #143639; --dr-hero-ink: #ffffff; --dr-hero-2: #2b5352; --dr-hero-3: #09272a;
+  --dr-teal: #186872; --dr-teal-ink: #ffffff; --dr-lime: #d7eb9f; --dr-lime-ink: #143639;
+  --dr-line: #cbd7d5; --dr-row: #e8efed; --dr-mark: #186872;
+  --dr-font: 'Gothic A1', 'Noto Sans KR', sans-serif;
+}
+[data-theme="dark"] [data-genre-theme="academy-drill"], [data-theme="dark"][data-footer-theme="academy-drill"] {
+  --dr-bg: #0f1b1c; --dr-panel: #162526; --dr-ink: #e7efee; --dr-soft: #a9bdbb;
+  --dr-hero: #0d3033; --dr-hero-ink: #ffffff; --dr-hero-2: #2b5352; --dr-hero-3: #09272a;
+  --dr-teal: #6cc3cf; --dr-teal-ink: #0f1b1c; --dr-lime: #d7eb9f; --dr-lime-ink: #143639;
+  --dr-line: #2b4243; --dr-row: #1c2f30; --dr-mark: #8fd3c3;
+}
+
+/* 조각을 얹을 요소는 위치 기준과 쌓임 맥락을 갖는다 */
+[data-genre-theme="academy-drill"] .gt-hero-fallback,
+[data-genre-theme="academy-drill"] .gt-card,
+[data-genre-theme="academy-drill"] .gt-infobox,
+[data-genre-theme="academy-drill"] .gt-page-card,
+[data-genre-theme="academy-drill"] .gt-quicknav-btn,
+[data-genre-theme="academy-drill"] .gt-btn-edit,
+[data-genre-theme="academy-drill"] .gt-btn-del { position: relative; isolation: isolate; }
+
+/* ---------- 바탕: 옅은 청회색 한 장 ---------- */
+[data-genre-theme="academy-drill"] {
+  position: relative; background-color: var(--dr-bg);
+  border-radius: 8px; padding: 24px !important; clip-path: inset(0 round 8px);
+  font-family: var(--dr-font); color: var(--dr-ink);
+}
+
+/* ---------- 표지: 청록 띠 머리글. 제목이 아래에서 살짝 올라오며 나타난다 ---------- */
+[data-genre-theme="academy-drill"] .gt-hero { border: 1px solid var(--dr-line) !important; border-radius: 12px !important; box-shadow: none !important; overflow: hidden; }
+[data-genre-theme="academy-drill"] .gt-hero-title {
+  font-family: var(--dr-font) !important; font-weight: 700; letter-spacing: -0.01em;
+  animation: drTitleIn .4s ease-out both;
+}
+@keyframes drTitleIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+[data-genre-theme="academy-drill"] .gt-hero-fallback {
+  background: var(--dr-hero) !important; border: 0 !important; border-radius: 12px !important;
+  padding: 24px 32px !important; overflow: hidden; color: var(--dr-hero-ink) !important;
+}
+[data-genre-theme="academy-drill"] .gt-hero-fallback .gt-hero-title { color: var(--dr-hero-ink) !important; }
+/* 오른쪽 사선 띠 조각(시안의 청록 세 줄과 연두 한 줄). 글자 뒤쪽 가장자리에만 둔다 */
+[data-genre-theme="academy-drill"] .gt-hero-fallback::after {
+  content: ""; position: absolute; right: 0; top: 0; width: 34%; height: 100%; z-index: -1; pointer-events: none;
+  background: url("../../../assets/genre/academy-drill/hero-stripes.png") right center / auto 100% no-repeat; opacity: 0.9;
+}
+[data-genre-theme="academy-drill"] .gt-hero-fallback .wiki-btn { border: 1px solid var(--dr-lime) !important; color: var(--dr-lime) !important; background: transparent !important; border-radius: 8px !important; }
+
+/* ---------- 분류·태그: 둥근 칩 ---------- */
+[data-genre-theme="academy-drill"] .gt-category { background: var(--dr-panel) !important; border: 1px solid var(--dr-line) !important; border-radius: 10px !important; }
+[data-genre-theme="academy-drill"] .gt-category > :first-child { background: var(--dr-row) !important; color: var(--dr-ink) !important; font-weight: 700; }
+[data-genre-theme="academy-drill"] .gt-section-select { background: var(--dr-panel) !important; border: 1px solid var(--dr-line) !important; color: var(--dr-ink) !important; border-radius: 8px !important; }
+[data-genre-theme="academy-drill"] .gt-tag { background: var(--dr-row) !important; border: 0 !important; color: var(--dr-ink) !important; border-radius: 999px !important; font-weight: 600; font-size: 12px; padding: 3px 12px !important; }
+
+/* ---------- 섹션 제목: 교차 검 표식 + 제목 ---------- */
+[data-genre-theme="academy-drill"] .gt-section-header { border-bottom: 1px solid var(--dr-line) !important; padding-bottom: 10px; }
+[data-genre-theme="academy-drill"] .gt-section-title { font-family: var(--dr-font) !important; font-weight: 700 !important; color: var(--dr-ink) !important; display: inline-flex; align-items: center; gap: 10px; }
+[data-genre-theme="academy-drill"] .gt-section-title::before {
+  content: ""; flex: none; width: 24px; height: 26px; background: var(--dr-mark);
+  -webkit-mask: url("../../../assets/genre/academy-drill/section-emblem.png") center / contain no-repeat; mask: url("../../../assets/genre/academy-drill/section-emblem.png") center / contain no-repeat;
+  animation: drMarkIn .4s ease-out both;
+}
+@keyframes drMarkIn { from { opacity: 0; } to { opacity: 1; } }
+[data-genre-theme="academy-drill"] .gt-relation-group { background: var(--dr-panel) !important; border: 1px solid var(--dr-line) !important; border-radius: 12px !important; }
+[data-genre-theme="academy-drill"] .gt-relation-header { background: var(--dr-hero) !important; color: var(--dr-hero-ink) !important; font-family: var(--dr-font); font-weight: 700; padding: 10px 18px !important; }
+[data-genre-theme="academy-drill"] .gt-relation-header span { color: var(--dr-hero-ink) !important; opacity: 0.75; }
+
+/* ---------- 빠른 이동·버튼: 알약 윤곽. 올리면 청록, 누르면 가장 짙은 청록 ---------- */
+[data-genre-theme="academy-drill"] .gt-quicknav { background: transparent !important; border-color: transparent !important; }
+[data-genre-theme="academy-drill"] .gt-quicknav-btn {
+  background: var(--dr-panel) !important; border: 1px solid var(--dr-line) !important; border-radius: 999px !important; color: var(--dr-ink) !important;
+  font-family: var(--dr-font); font-weight: 600; transition: background .15s ease, color .15s ease, border-color .15s ease, transform .16s ease;
+}
+[data-genre-theme="academy-drill"] .gt-btn-edit,
+[data-genre-theme="academy-drill"] .gt-btn-del {
+  background: var(--dr-hero) !important; border: 1px solid var(--dr-hero) !important; border-radius: 8px !important; color: var(--dr-hero-ink) !important;
+  font-family: var(--dr-font); font-weight: 600; transition: background .15s ease, border-color .15s ease, transform .16s ease;
+}
+[data-genre-theme="academy-drill"] .gt-quicknav-btn:hover { background: var(--dr-hero-2) !important; border-color: var(--dr-hero-2) !important; color: var(--dr-hero-ink) !important; }
+[data-genre-theme="academy-drill"] .gt-btn-edit:hover,
+[data-genre-theme="academy-drill"] .gt-btn-del:hover { background: var(--dr-hero-2) !important; border-color: var(--dr-hero-2) !important; }
+[data-genre-theme="academy-drill"] .gt-quicknav-btn:active,
+[data-genre-theme="academy-drill"] .gt-btn-edit:active,
+[data-genre-theme="academy-drill"] .gt-btn-del:active { background: var(--dr-hero-3) !important; border-color: var(--dr-hero-3) !important; color: var(--dr-hero-ink) !important; transform: scale(0.98); }
+[data-genre-theme="academy-drill"] .gt-quicknav-btn:focus-visible,
+[data-genre-theme="academy-drill"] .gt-btn-edit:focus-visible,
+[data-genre-theme="academy-drill"] .gt-btn-del:focus-visible { outline: 2px solid var(--dr-teal); outline-offset: 2px; }
+[data-genre-theme="academy-drill"] .gt-quicknav-btn:disabled,
+[data-genre-theme="academy-drill"] .gt-btn-edit:disabled,
+[data-genre-theme="academy-drill"] .gt-btn-del:disabled { background: var(--dr-row) !important; border-color: var(--dr-line) !important; color: var(--dr-soft) !important; }
+
+/* ---------- 인물 카드·인포박스·문서 카드: 둥근 흰 카드. 올리면 위로 2px, 테두리가 청록으로 ---------- */
+[data-genre-theme="academy-drill"] .gt-card,
+[data-genre-theme="academy-drill"] .gt-page-card,
+[data-genre-theme="academy-drill"] .gt-infobox {
+  background: var(--dr-panel) !important; border: 1px solid var(--dr-line) !important; border-radius: 12px !important; box-shadow: none !important; height: auto !important;
+  transition: transform .18s ease, border-color .18s ease;
+}
+[data-genre-theme="academy-drill"] .gt-card:hover,
+[data-genre-theme="academy-drill"] .gt-page-card:hover { transform: translateY(-2px); border-color: var(--dr-teal) !important; }
+[data-genre-theme="academy-drill"] .gt-card-img { border-radius: 8px !important; }
+[data-genre-theme="academy-drill"] .gt-card h4 { font-family: var(--dr-font) !important; font-weight: 700; color: var(--dr-ink) !important; }
+[data-genre-theme="academy-drill"] .gt-card h4 span { color: var(--dr-soft) !important; }
+[data-genre-theme="academy-drill"] .gt-card > div:last-child > div span:first-child { color: var(--dr-soft) !important; }
+[data-genre-theme="academy-drill"] .gt-card > div:last-child > div span:last-child { color: var(--dr-ink) !important; font-weight: 700 !important; }
+/* 정보 상자 머리글은 청록 띠이고, 오른쪽 위에 연두 깃발이 걸린다 */
+[data-genre-theme="academy-drill"] .gt-infobox { overflow: hidden; }
+[data-genre-theme="academy-drill"] .gt-infobox-title { font-family: var(--dr-font); font-weight: 700; background: var(--dr-hero) !important; color: var(--dr-hero-ink) !important; }
+[data-genre-theme="academy-drill"] .gt-infobox::after {
+  content: ""; position: absolute; top: 0; right: 14px; width: 22px; height: 34px; z-index: 2; pointer-events: none; background: var(--dr-lime);
+  -webkit-mask: url("../../../assets/genre/academy-drill/pennant.png") center / contain no-repeat; mask: url("../../../assets/genre/academy-drill/pennant.png") center / contain no-repeat;
+}
+[data-genre-theme="academy-drill"] .gt-infobox-image { border-bottom-color: var(--dr-line) !important; }
+[data-genre-theme="academy-drill"] .gt-infobox-desc { background: transparent !important; color: var(--dr-soft) !important; border-top-color: var(--dr-line) !important; }
+[data-genre-theme="academy-drill"] .gt-page-count { color: var(--dr-soft) !important; }
+[data-genre-theme="academy-drill"] .gt-page-title { font-family: var(--dr-font) !important; font-weight: 700 !important; color: var(--dr-ink) !important; }
+[data-genre-theme="academy-drill"] .gt-page-desc { color: var(--dr-soft) !important; }
+[data-genre-theme="academy-drill"] .gt-page-empty { background: var(--dr-row) !important; border: 0 !important; color: var(--dr-soft) !important; border-radius: 8px !important; }
+
+/* ---------- 표: 청록 머리글, 한 줄 걸러 옅은 줄무늬 ---------- */
+[data-genre-theme="academy-drill"] .gt-table { background: var(--dr-panel) !important; box-shadow: 0 0 0 1px var(--dr-line) !important; }
+[data-genre-theme="academy-drill"] .gt-table th { background: var(--dr-hero) !important; color: var(--dr-hero-ink) !important; border-color: var(--dr-hero) !important; font-weight: 700 !important; }
+[data-genre-theme="academy-drill"] .gt-table td { color: var(--dr-ink) !important; border-color: var(--dr-line) !important; }
+[data-genre-theme="academy-drill"] .gt-table tr:nth-child(even) td { background: var(--dr-row) !important; }
+[data-genre-theme="academy-drill"] .gt-infobox-table th { background: var(--dr-row) !important; color: var(--dr-ink) !important; border-color: var(--dr-line) !important; font-weight: 700 !important; }
+[data-genre-theme="academy-drill"] .gt-infobox-table td { color: var(--dr-ink) !important; border-color: var(--dr-line) !important; }
+
+/* ---------- 문서 본문·인용 ---------- */
+[data-genre-theme="academy-drill"] .md-box { background: transparent !important; border-color: var(--dr-line) !important; }
+[data-genre-theme="academy-drill"] .markdown-body { color: var(--dr-ink); font-family: var(--dr-font); }
+[data-genre-theme="academy-drill"] .markdown-body h1,
+[data-genre-theme="academy-drill"] .markdown-body h2 { font-family: var(--dr-font) !important; font-weight: 700 !important; color: var(--dr-ink) !important; border-color: var(--dr-line) !important; }
+[data-genre-theme="academy-drill"] .md-h1 { border-color: var(--dr-teal) !important; color: var(--dr-ink) !important; }
+[data-genre-theme="academy-drill"] .galpi-ext-quote {
+  background: var(--dr-row) !important; color: var(--dr-ink) !important; border: 0 !important; border-left: 4px solid var(--dr-teal) !important;
+  border-radius: 0 8px 8px 0 !important; box-shadow: none !important; padding: 12px 18px !important;
+}
+
+/* ---------- 매크로 위젯(스탯, 게이지, 매트릭스, 연표, 관계도) ---------- */
+[data-genre-theme="academy-drill"] .gt-macro-box { background: var(--dr-panel) !important; border-color: var(--dr-line) !important; fill: var(--dr-panel) !important; }
+[data-genre-theme="academy-drill"] .gt-macro-line { stroke: var(--dr-line) !important; border-color: var(--dr-line) !important; }
+[data-genre-theme="academy-drill"] .gt-macro-ink { color: var(--dr-ink) !important; fill: var(--dr-ink) !important; font-family: var(--dr-font); }
+[data-genre-theme="academy-drill"] .gt-macro-ink-soft { color: var(--dr-soft) !important; fill: var(--dr-soft) !important; stroke: var(--dr-soft) !important; }
+[data-genre-theme="academy-drill"] .gt-macro-accent { color: var(--dr-teal) !important; fill: var(--dr-teal) !important; stroke: var(--dr-teal) !important; border-color: var(--dr-teal) !important; }
+[data-genre-theme="academy-drill"] .gt-macro-accent-bg { background: var(--dr-teal) !important; color: var(--dr-teal-ink) !important; }
+[data-genre-theme="academy-drill"] .gt-macro-accent-dot { fill: var(--dr-teal) !important; }
+[data-genre-theme="academy-drill"] .gt-macro-accent-stroke { stroke: var(--dr-teal) !important; }
+[data-genre-theme="academy-drill"] .gt-macro-inksoft-stroke { stroke: var(--dr-soft) !important; }
+[data-genre-theme="academy-drill"] .gt-macro-subheader { background: var(--dr-row) !important; }
+[data-genre-theme="academy-drill"] .gt-macro-track { background: var(--dr-line) !important; }
+[data-genre-theme="academy-drill"] .tl-dot { border-color: var(--dr-panel) !important; background: var(--dr-teal) !important; }
+
+/* ---------- 푸터: 위쪽 가는 선과 가운데 문장 장식 ---------- */
+[data-footer-theme="academy-drill"] .gt-footer { background: var(--dr-bg) !important; border-top: 1px solid var(--dr-line) !important; position: relative; padding-top: 22px; }
+[data-footer-theme="academy-drill"] .gt-footer::before {
+  content: ""; position: absolute; left: 50%; top: -1px; transform: translateX(-50%); width: min(420px, 64%); height: 26px; pointer-events: none;
+  background: var(--dr-mark); opacity: 0.6;
+  -webkit-mask: url("../../../assets/genre/academy-drill/footer-ornament.png") center / 100% 100% no-repeat; mask: url("../../../assets/genre/academy-drill/footer-ornament.png") center / 100% 100% no-repeat;
+}
+[data-footer-theme="academy-drill"] .gt-footer-btn:hover { color: var(--dr-teal) !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-genre-theme="academy-drill"] .gt-hero-title, [data-genre-theme="academy-drill"] .gt-section-title::before { animation: none !important; }
+  [data-genre-theme="academy-drill"] .gt-card:hover, [data-genre-theme="academy-drill"] .gt-page-card:hover { transform: none; }
+}

@@ -31,6 +31,7 @@ import './themes/academy-knight.css';
 import './themes/academy-twin.css';
 import './themes/academy-species.css';
 import './themes/academy-ability.css';
+import './themes/academy-drill.css';
 import { resolveGenreTheme } from '../../domains/work/genreTheme';
 import GenreCursor from '../../components/common/GenreCursor';
 import { extractMeta } from '../../utils/markdownParser';

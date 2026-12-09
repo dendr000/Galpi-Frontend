@@ -9,6 +9,7 @@ src/
  │
  ├── assets/
  │   ├── image.png                              # 시스템 UI 구성용 범용 정적 이미지 파일 리소스
+ │   ├── genre/academy-drill/                   # 아카데미 철익 훈련록 조각 5장(교차 검, 깃발, 푸터 문장, 방패, 표지 사선 띠)
  │   └── genre/wuxia-brush/                     # 무협 먹물 테마의 붓 조각 이미지 23장(검정 먹+투명도 PNG, CSS mask 로 오려 쓴다)
  │
  ├── store/                                     # [전역 상태 관리 스토어]
@@ -223,7 +224,7 @@ src/
      │   ├── NovelViewer.module.css             # 소설 독서 뷰어 화면 전용 모듈 CSS 스타일시트
      │   └── NovelViewerPage.jsx                # 작성된 원고 열람 및 뷰어 커스텀 제어 페이지
      └── WorkDetail/
-         ├── themes/                            # 장르 테마 CSS 27개(아카데미 5종 academy-*.css, 무협 먹물 wuxia-brush.css 포함)와 글자 대비 시험
+         ├── themes/                            # 장르 테마 CSS 28개(아카데미 6종 academy-*.css, 무협 먹물 wuxia-brush.css 포함)와 글자 대비 시험
          ├── WorkDetail.module.css              # 작품 상세 정보 화면 전용 모듈 CSS 스타일시트
          ├── WorkDetailPage.jsx                 # 데이터 패치 및 도메인 UI 컴포넌트 총괄 조립 페이지
          ├── WorkDetailPage.delete.test.jsx     # 하위 문서 삭제 버튼 시험(삭제 호출, 취소, 실패)

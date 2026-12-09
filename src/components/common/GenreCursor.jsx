@@ -36,6 +36,7 @@ const CURSOR_KIND = {
   'horror-corridor': 'thinring',
   'academy-magic': 'starlit',
   'academy-knight': 'knightmark',
+  'academy-drill': 'drillmark',
   'academy-twin': 'twinring',
   'academy-species': 'sprout',
   'academy-ability': 'spectrum',
@@ -200,6 +201,10 @@ const GenreCursor = ({ theme, zoneId }) => {
 
       {kind === 'knightmark' && (
         <div ref={refs.cursor} className="gt-cursor gt-cursor-knightmark" style={cursorBaseStyle} />
+      )}
+
+      {kind === 'drillmark' && (
+        <div ref={refs.cursor} className="gt-cursor gt-cursor-drillmark" style={cursorBaseStyle} />
       )}
 
       {kind === 'twinring' && (

@@ -295,6 +295,10 @@
 /* 기사 · 철익 기사원 — 금테 네모 표식. 마우스를 곧바로 따라와 "정확하다"는 느낌을 준다 */
 .gt-cursor-knightmark { width: 14px; height: 14px; border: 2px solid #c4993f; background: rgba(31,42,74,.85); transform-origin: center; transition: width .12s, height .12s, background .12s; }
 .gt-cursor-knightmark.gt-cursor-hover { width: 20px; height: 20px; background: #c4993f; }
+.gt-cursor-drillmark { width: 14px; height: 14px; border: 2px solid #d7eb9f; background: rgba(20,54,57,.9); transform-origin: center; transition: width .12s, height .12s, background .12s; }
+.gt-cursor-drillmark.gt-cursor-hover { width: 20px; height: 20px; background: #d7eb9f; }
+.gt-burst-knight-stamp.drill { border-color: #186872; background: rgba(215,235,159,.3); }
+.gt-burst-knight-line.drill { background: linear-gradient(90deg, transparent, #186872); }
 .gt-burst-knight-stamp { position: fixed; pointer-events: none; z-index: 999996; left: 0; top: 0; width: 26px; height: 26px; margin: -13px 0 0 -13px; border: 2px solid #c4993f; background: rgba(196,153,63,.18); animation: gtKnightStamp .56s cubic-bezier(.2,.9,.3,1) forwards; }
 @keyframes gtKnightStamp { 0% { transform: scale(1.9); opacity: 0; } 30% { transform: scale(1); opacity: 1; } 100% { transform: scale(1); opacity: 0; } }
 .gt-burst-knight-line { position: fixed; pointer-events: none; z-index: 999996; left: 0; top: 0; width: 22px; height: 2px; margin-top: -1px; background: linear-gradient(90deg, transparent, #c4993f); animation: gtKnightLine .48s ease-out forwards; }

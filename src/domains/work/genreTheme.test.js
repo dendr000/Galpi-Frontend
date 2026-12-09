@@ -38,7 +38,7 @@ describe('getThemeCycle', () => {
   });
 
   it('아카데미 계열 키워드는 아카데미 테마 5종을 순서대로 돌려준다(마법이 자동 추천)', () => {
-    const academy = ['academy-magic', 'academy-knight', 'academy-twin', 'academy-species', 'academy-ability'];
+    const academy = ['academy-magic', 'academy-knight', 'academy-twin', 'academy-species', 'academy-ability', 'academy-drill'];
     ['아카데미', '마법학원', '마법학교', '학원판타지'].forEach((k) => {
       expect(getThemeCycle(k)).toEqual(['auto', ...academy]);
     });

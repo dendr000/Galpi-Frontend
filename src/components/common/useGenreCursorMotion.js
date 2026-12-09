@@ -59,7 +59,7 @@ export function useGenreCursorMotion({ kind, zoneId, refs }) {
     const onMove = (e) => {
       mx = e.clientX; my = e.clientY;
 
-      if (kind === 'block' || kind === 'chroma' || kind === 'blade' || kind === 'crosshair' || kind === 'trackcross' || kind === 'rec' || kind === 'pricetag' || kind === 'knightmark' || kind === 'inkbrush') {
+      if (kind === 'block' || kind === 'chroma' || kind === 'blade' || kind === 'crosshair' || kind === 'trackcross' || kind === 'rec' || kind === 'pricetag' || kind === 'knightmark' || kind === 'inkbrush' || kind === 'drillmark') {
         const angle = kind === 'blade' ? `rotate(${bladeAngle}deg)` : '';
         cursor.style.transform = `translate(${mx}px, ${my}px) translate(-50%, -50%) ${angle}`;
       }

@@ -8,6 +8,7 @@ import { useGenreClickBurst } from './useGenreClickBurst';
 const EXPECTED = {
   starlit: { selector: '.gt-burst-star-ring', total: 6 },
   knightmark: { selector: '.gt-burst-knight-stamp', total: 3 },
+  drillmark: { selector: '.gt-burst-knight-stamp.drill', total: 3 },
   twinring: { selector: '.gt-burst-twin-ring', total: 2 },
   sprout: { selector: '.gt-burst-leaf', total: 5 },
   spectrum: { selector: '.gt-burst-spec-dot', total: 6 },
