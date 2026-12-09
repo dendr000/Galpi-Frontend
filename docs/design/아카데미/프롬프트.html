@@ -47,7 +47,7 @@ code { background:var(--code-bg); padding:1px 6px; border-radius:4px; font-size:
   <div class="guide">
     <h2>쓰는 법 (모두 ChatGPT 에게 보내는 프롬프트)</h2>
     <ol>
-      <li><strong>시안</strong>: ChatGPT 에서 테마마다 새 대화를 열고 [시안 요청 복사]를 붙여 넣어 보냅니다. 이미지 2장과 글 답변이 옵니다.</li>
+      <li><strong>시안</strong>: ChatGPT 에서 테마마다 새 대화를 열고 <strong>[공통 프롬프트 복사]</strong>를 먼저 보냅니다(ChatGPT 가 대기합니다). 이어서 그 테마 카드의 <strong>[테마 요청 복사]</strong>를 보냅니다. 이미지 2장과 글 답변이 옵니다.</li>
       <li><strong>조각</strong>: 시안이 마음에 들면 <strong>같은 대화에서</strong> [조각 요청 복사]를 보냅니다. 앞서 답한 조각 목록 전부가 시트로 한 번에 나옵니다.</li>
       <li>두 요청 모두 결과를 아래 경로에 ChatGPT/Codex 가 직접 저장하도록 시켜 두었습니다(<code>C:\dev\Galpi\Galpi-Frontend\docs\design\아카데미\테마명\</code>). zip 은 쓰지 않습니다.</li>
     </ol>
@@ -102,12 +102,17 @@ code { background:var(--code-bg); padding:1px 6px; border-radius:4px; font-size:
     else done(fallbackCopy(text));
   }
 
+  var c0 = el('section', 'card'); c0.id = 'common';
+  var h0 = el('div', 'head'); h0.appendChild(el('h2', '', '공통 프롬프트')); c0.appendChild(h0);
+  block(c0, '새 대화의 첫 메시지', '테마마다 새 대화를 열고 이것을 먼저 보냅니다. 모든 테마가 같은 문장입니다.', 'common', DATA.common, [{ label: '공통 프롬프트 복사' }]);
+  root.appendChild(c0); link('common', '공통');
+
   DATA.themes.forEach(function (t, i) {
     var c = el('section', 'card'); c.id = t.id;
     var h = el('div', 'head'); h.appendChild(el('h2', '', (i + 1) + '. ' + t.name));
     h.appendChild(el('span', 'badge' + (t.status === '대기' ? '' : ' on'), t.status));
     c.appendChild(h);
-    block(c, '1. 시안 요청 (ChatGPT 새 대화)', '공통 규칙이 앞에 자동으로 붙습니다.', t.id + 'r', t.req, [{ label: '시안 요청 복사', withCommon: true }]);
+    block(c, '1. 테마 요청 (공통 프롬프트 다음 메시지)', null, t.id + 'r', t.req, [{ label: '테마 요청 복사' }]);
     block(c, '2. 일러스트 조각 요청 (같은 대화에서)', '모든 테마가 같은 문장입니다. 시안을 받은 뒤에 보내세요.', t.id + 'p', DATA.pieces, [{ label: '조각 요청 복사' }]);
     root.appendChild(c); link(t.id, t.name);
   });
