@@ -1,0 +1,173 @@
+/* 파일 위치: src/pages/WorkDetail/themes/academy-atlas.css */
+/* 아카데미 방향 1-B — 성도서원(마법). 별자리를 연구하는 학원의 공식 기록집.
+   ChatGPT 답변(마법/답변.md)의 색·글꼴·움직임 명세를 따르고, 천구 관측도, 성도 구분선, 첨탑 삽화, 분류 인장을
+   검정+투명도 PNG 로 두고 CSS mask 로 색을 입혀 쓴다. 조각이 안 불러와져도 글자와 칸은 그대로 읽힌다.
+   라이트(낮의 마도서관)와 다크(밤의 천체 관측실) 양쪽 대응. 금색(accent)은 장식 전용이라 글자에 쓰지 않는다. */
+
+[data-genre-theme="academy-atlas"], [data-footer-theme="academy-atlas"] {
+  --at2-bg: #f7f5ef; --at2-panel: #ffffff; --at2-alt: #efedf5; --at2-ink: #282b42; --at2-soft: #626478;
+  --at2-primary: #57527d; --at2-primary-ink: #ffffff; --at2-accent: #9a896a; --at2-line: #d8d4cc; --at2-focus: #7062a0;
+  --at2-head: 'Noto Serif KR', serif; --at2-body: 'Noto Sans KR', 'Gothic A1', sans-serif;
+}
+[data-theme="dark"] [data-genre-theme="academy-atlas"], [data-theme="dark"][data-footer-theme="academy-atlas"] {
+  --at2-bg: #151725; --at2-panel: #1e2133; --at2-alt: #282b40; --at2-ink: #eceaf3; --at2-soft: #b0b2c5;
+  --at2-primary: #c1b7e2; --at2-primary-ink: #151725; --at2-accent: #bba77e; --at2-line: #3c4057; --at2-focus: #d0c1ff;
+}
+
+/* 조각을 얹을 요소는 위치 기준과 쌓임 맥락을 갖는다 */
+[data-genre-theme="academy-atlas"] .gt-hero-fallback,
+[data-genre-theme="academy-atlas"] .gt-card,
+[data-genre-theme="academy-atlas"] .gt-page-card,
+[data-genre-theme="academy-atlas"] .gt-infobox,
+[data-genre-theme="academy-atlas"] .gt-section-header,
+[data-genre-theme="academy-atlas"] .gt-quicknav-btn,
+[data-genre-theme="academy-atlas"] .gt-btn-edit,
+[data-genre-theme="academy-atlas"] .gt-btn-del { position: relative; isolation: isolate; }
+
+/* ---------- 바탕: 단색 종이, 움직임 없음 ---------- */
+[data-genre-theme="academy-atlas"] {
+  position: relative; background-color: var(--at2-bg); border-radius: 6px; padding: 24px !important; clip-path: inset(0 round 6px);
+  font-family: var(--at2-body); color: var(--at2-ink); line-height: 1.75;
+}
+
+/* ---------- 표지: 제목이 5px 아래에서 올라오고, 제목 밑 장식선이 중앙에서 양쪽으로 펼쳐진다. 오른쪽에 천구 관측도 ---------- */
+[data-genre-theme="academy-atlas"] .gt-hero { border: 1px solid var(--at2-line) !important; border-radius: 4px !important; box-shadow: none !important; overflow: hidden; }
+[data-genre-theme="academy-atlas"] .gt-hero-title {
+  font-family: var(--at2-head) !important; font-weight: 600; letter-spacing: 0.01em;
+  animation: at2TitleIn .36s ease-out both;
+}
+@keyframes at2TitleIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+[data-genre-theme="academy-atlas"] .gt-hero-title::after {
+  content: ""; display: block; height: 1px; width: 7em; max-width: 100%; margin-top: 10px; background: linear-gradient(90deg, transparent, var(--at2-accent), transparent);
+  transform-origin: center; animation: at2LineOpen .4s ease-out both;
+}
+@keyframes at2LineOpen { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+[data-genre-theme="academy-atlas"] .gt-hero-fallback {
+  background: var(--at2-alt) !important; border: 0 !important; border-radius: 4px !important; padding: 24px 32px !important; overflow: hidden;
+}
+[data-genre-theme="academy-atlas"] .gt-hero-fallback::after {
+  content: ""; position: absolute; right: 24px; top: 50%; width: 140px; height: 128px; margin-top: -64px; z-index: -1; pointer-events: none; background: var(--at2-accent); opacity: 0.55;
+  -webkit-mask: url("../../../assets/genre/academy-atlas/orrery.png") center / contain no-repeat; mask: url("../../../assets/genre/academy-atlas/orrery.png") center / contain no-repeat;
+}
+[data-genre-theme="academy-atlas"] .gt-hero-fallback .wiki-btn { border: 1px solid var(--at2-primary) !important; color: var(--at2-primary) !important; background: transparent !important; border-radius: 4px !important; }
+
+/* ---------- 분류·태그 ---------- */
+[data-genre-theme="academy-atlas"] .gt-category { background: var(--at2-panel) !important; border: 1px solid var(--at2-line) !important; border-radius: 4px !important; }
+[data-genre-theme="academy-atlas"] .gt-category > :first-child { background: var(--at2-alt) !important; color: var(--at2-ink) !important; font-weight: 500; }
+[data-genre-theme="academy-atlas"] .gt-section-select { background: var(--at2-panel) !important; border: 1px solid var(--at2-line) !important; color: var(--at2-ink) !important; border-radius: 4px !important; }
+[data-genre-theme="academy-atlas"] .gt-tag { background: var(--at2-alt) !important; border: 1px solid var(--at2-line) !important; color: var(--at2-soft) !important; border-radius: 4px !important; font-weight: 500; }
+
+/* ---------- 섹션 제목: 세리프 제목, 아래에 성도 구분선 ---------- */
+[data-genre-theme="academy-atlas"] .gt-section-header { border-bottom: 1px solid var(--at2-line) !important; padding-bottom: 18px; margin-bottom: 18px; }
+[data-genre-theme="academy-atlas"] .gt-section-title { font-family: var(--at2-head) !important; font-weight: 600 !important; color: var(--at2-ink) !important; }
+[data-genre-theme="academy-atlas"] .gt-section-header::after {
+  content: ""; position: absolute; left: 50%; bottom: -14px; width: 300px; max-width: 80%; height: 28px; transform: translateX(-50%); z-index: 1; pointer-events: none; background: var(--at2-accent);
+  -webkit-mask: url("../../../assets/genre/academy-atlas/divider.png") center / 100% 100% no-repeat; mask: url("../../../assets/genre/academy-atlas/divider.png") center / 100% 100% no-repeat;
+}
+[data-genre-theme="academy-atlas"] .gt-relation-group { background: var(--at2-panel) !important; border: 1px solid var(--at2-line) !important; border-radius: 4px !important; }
+[data-genre-theme="academy-atlas"] .gt-relation-header { background: var(--at2-alt) !important; color: var(--at2-ink) !important; font-family: var(--at2-head); font-weight: 600; }
+[data-genre-theme="academy-atlas"] .gt-relation-header span { color: var(--at2-soft) !important; }
+
+/* ---------- 빠른 이동·버튼: 각진 직사각형. 호버는 배경 농도, 클릭은 0.98배 ---------- */
+[data-genre-theme="academy-atlas"] .gt-quicknav { background: transparent !important; border-color: transparent !important; }
+[data-genre-theme="academy-atlas"] .gt-quicknav-btn {
+  background: var(--at2-panel) !important; border: 1px solid var(--at2-line) !important; border-radius: 4px !important; color: var(--at2-ink) !important;
+  font-family: var(--at2-body); font-weight: 500; transition: background .18s ease-out, border-color .18s ease-out, color .18s ease-out, transform .15s ease-out;
+}
+[data-genre-theme="academy-atlas"] .gt-btn-edit,
+[data-genre-theme="academy-atlas"] .gt-btn-del {
+  background: var(--at2-primary) !important; border: 1px solid var(--at2-primary) !important; border-radius: 4px !important; color: var(--at2-primary-ink) !important;
+  font-family: var(--at2-body); font-weight: 500; transition: background .18s ease-out, border-color .18s ease-out, transform .15s ease-out;
+}
+[data-genre-theme="academy-atlas"] .gt-quicknav-btn:hover { background: var(--at2-alt) !important; border-color: var(--at2-primary) !important; color: var(--at2-primary) !important; }
+[data-genre-theme="academy-atlas"] .gt-btn-edit:hover,
+[data-genre-theme="academy-atlas"] .gt-btn-del:hover { background: var(--at2-ink) !important; border-color: var(--at2-ink) !important; color: var(--at2-bg) !important; }
+[data-genre-theme="academy-atlas"] .gt-quicknav-btn:active,
+[data-genre-theme="academy-atlas"] .gt-btn-edit:active,
+[data-genre-theme="academy-atlas"] .gt-btn-del:active { transform: scale(0.98); }
+[data-genre-theme="academy-atlas"] .gt-quicknav-btn:focus-visible,
+[data-genre-theme="academy-atlas"] .gt-btn-edit:focus-visible,
+[data-genre-theme="academy-atlas"] .gt-btn-del:focus-visible { outline: 2px solid var(--at2-focus); outline-offset: 2px; }
+[data-genre-theme="academy-atlas"] .gt-quicknav-btn:disabled,
+[data-genre-theme="academy-atlas"] .gt-btn-edit:disabled,
+[data-genre-theme="academy-atlas"] .gt-btn-del:disabled { background: var(--at2-alt) !important; border-color: var(--at2-line) !important; color: var(--at2-soft) !important; }
+
+/* ---------- 인물 카드·문서 카드: 거의 둥글지 않은 직사각형, 위쪽에 작은 분류 인장 ---------- */
+[data-genre-theme="academy-atlas"] .gt-card,
+[data-genre-theme="academy-atlas"] .gt-page-card {
+  background: var(--at2-panel) !important; border: 1px solid var(--at2-line) !important; border-radius: 3px !important; box-shadow: none !important; height: auto !important;
+  transition: transform .2s ease-out, border-color .2s ease-out;
+}
+[data-genre-theme="academy-atlas"] .gt-card:hover,
+[data-genre-theme="academy-atlas"] .gt-page-card:hover { transform: translateY(-2px); border-color: var(--at2-primary) !important; }
+[data-genre-theme="academy-atlas"] .gt-card:active,
+[data-genre-theme="academy-atlas"] .gt-page-card:active { transform: scale(0.98); }
+[data-genre-theme="academy-atlas"] .gt-card::before,
+[data-genre-theme="academy-atlas"] .gt-page-card::before {
+  content: ""; position: absolute; right: 8px; top: 8px; width: 22px; height: 22px; z-index: 2; pointer-events: none; background: var(--at2-accent); opacity: 0.85;
+  -webkit-mask: url("../../../assets/genre/academy-atlas/seal-book.png") center / contain no-repeat; mask: url("../../../assets/genre/academy-atlas/seal-book.png") center / contain no-repeat;
+}
+/* 분류 인장 4종: 카드 순서에 따라 마도서, 별, 수정, 첨탑 */
+[data-genre-theme="academy-atlas"] .gt-card:nth-child(4n+2)::before, [data-genre-theme="academy-atlas"] .gt-page-card:nth-child(4n+2)::before { -webkit-mask-image: url("../../../assets/genre/academy-atlas/seal-star.png"); mask-image: url("../../../assets/genre/academy-atlas/seal-star.png"); }
+[data-genre-theme="academy-atlas"] .gt-card:nth-child(4n+3)::before, [data-genre-theme="academy-atlas"] .gt-page-card:nth-child(4n+3)::before { -webkit-mask-image: url("../../../assets/genre/academy-atlas/seal-crystal.png"); mask-image: url("../../../assets/genre/academy-atlas/seal-crystal.png"); }
+[data-genre-theme="academy-atlas"] .gt-card:nth-child(4n)::before, [data-genre-theme="academy-atlas"] .gt-page-card:nth-child(4n)::before { -webkit-mask-image: url("../../../assets/genre/academy-atlas/seal-tower.png"); mask-image: url("../../../assets/genre/academy-atlas/seal-tower.png"); }
+[data-genre-theme="academy-atlas"] .gt-card-img { border-radius: 2px !important; }
+[data-genre-theme="academy-atlas"] .gt-card h4 { font-family: var(--at2-body) !important; font-weight: 600; color: var(--at2-ink) !important; }
+[data-genre-theme="academy-atlas"] .gt-card h4 span { color: var(--at2-soft) !important; }
+[data-genre-theme="academy-atlas"] .gt-card > div:last-child > div span:first-child { color: var(--at2-soft) !important; }
+[data-genre-theme="academy-atlas"] .gt-card > div:last-child > div span:last-child { color: var(--at2-primary) !important; font-weight: 600 !important; }
+[data-genre-theme="academy-atlas"] .gt-page-count { color: var(--at2-soft) !important; }
+[data-genre-theme="academy-atlas"] .gt-page-title { font-family: var(--at2-head) !important; font-weight: 600 !important; color: var(--at2-ink) !important; }
+[data-genre-theme="academy-atlas"] .gt-page-desc { color: var(--at2-soft) !important; }
+[data-genre-theme="academy-atlas"] .gt-page-empty { background: var(--at2-alt) !important; border: 0 !important; color: var(--at2-soft) !important; border-radius: 3px !important; }
+
+/* ---------- 정보 상자·표: 학원이 관리하는 공식 기록 문서 ---------- */
+[data-genre-theme="academy-atlas"] .gt-infobox { background: var(--at2-panel) !important; border: 1px solid var(--at2-line) !important; border-radius: 3px !important; box-shadow: none !important; overflow: hidden; }
+[data-genre-theme="academy-atlas"] .gt-infobox-title { font-family: var(--at2-head); font-weight: 600; background: var(--at2-primary) !important; color: var(--at2-primary-ink) !important; }
+[data-genre-theme="academy-atlas"] .gt-infobox-image { border-bottom-color: var(--at2-line) !important; }
+[data-genre-theme="academy-atlas"] .gt-infobox-desc { background: transparent !important; color: var(--at2-soft) !important; border-top-color: var(--at2-line) !important; }
+[data-genre-theme="academy-atlas"] .gt-infobox-table th { background: var(--at2-alt) !important; color: var(--at2-ink) !important; border-color: var(--at2-line) !important; font-weight: 600 !important; }
+[data-genre-theme="academy-atlas"] .gt-infobox-table td { color: var(--at2-ink) !important; border-color: var(--at2-line) !important; }
+[data-genre-theme="academy-atlas"] .gt-table { background: var(--at2-panel) !important; box-shadow: 0 0 0 1px var(--at2-line) !important; }
+[data-genre-theme="academy-atlas"] .gt-table th { background: var(--at2-alt) !important; color: var(--at2-ink) !important; border-color: var(--at2-line) !important; font-weight: 600 !important; border-bottom: 2px solid var(--at2-primary) !important; }
+[data-genre-theme="academy-atlas"] .gt-table td { color: var(--at2-ink) !important; border-color: var(--at2-line) !important; }
+[data-genre-theme="academy-atlas"] .gt-table tr:nth-child(even) td { background: var(--at2-alt) !important; }
+
+/* ---------- 본문·인용 ---------- */
+[data-genre-theme="academy-atlas"] .md-box { background: transparent !important; border-color: var(--at2-line) !important; border-radius: 3px !important; }
+[data-genre-theme="academy-atlas"] .markdown-body { color: var(--at2-ink); font-family: var(--at2-body); line-height: 1.75; }
+[data-genre-theme="academy-atlas"] .markdown-body h1,
+[data-genre-theme="academy-atlas"] .markdown-body h2 { font-family: var(--at2-head) !important; font-weight: 600 !important; color: var(--at2-ink) !important; border-color: var(--at2-line) !important; }
+[data-genre-theme="academy-atlas"] .md-h1 { border-color: var(--at2-accent) !important; color: var(--at2-ink) !important; }
+[data-genre-theme="academy-atlas"] .galpi-ext-quote {
+  background: var(--at2-alt) !important; color: var(--at2-ink) !important; border: 0 !important; border-top: 1px solid var(--at2-accent) !important; border-bottom: 1px solid var(--at2-accent) !important;
+  border-radius: 0 !important; box-shadow: none !important; font-family: var(--at2-head) !important; text-align: center !important; padding: 16px 24px !important;
+}
+
+/* ---------- 매크로 위젯 ---------- */
+[data-genre-theme="academy-atlas"] .gt-macro-box { background: var(--at2-panel) !important; border-color: var(--at2-line) !important; fill: var(--at2-panel) !important; }
+[data-genre-theme="academy-atlas"] .gt-macro-line { stroke: var(--at2-line) !important; border-color: var(--at2-line) !important; }
+[data-genre-theme="academy-atlas"] .gt-macro-ink { color: var(--at2-ink) !important; fill: var(--at2-ink) !important; font-family: var(--at2-body); }
+[data-genre-theme="academy-atlas"] .gt-macro-ink-soft { color: var(--at2-soft) !important; fill: var(--at2-soft) !important; stroke: var(--at2-soft) !important; }
+[data-genre-theme="academy-atlas"] .gt-macro-accent { color: var(--at2-primary) !important; fill: var(--at2-primary) !important; stroke: var(--at2-primary) !important; border-color: var(--at2-primary) !important; }
+[data-genre-theme="academy-atlas"] .gt-macro-accent-bg { background: var(--at2-primary) !important; color: var(--at2-primary-ink) !important; }
+[data-genre-theme="academy-atlas"] .gt-macro-accent-dot { fill: var(--at2-primary) !important; }
+[data-genre-theme="academy-atlas"] .gt-macro-accent-stroke { stroke: var(--at2-primary) !important; }
+[data-genre-theme="academy-atlas"] .gt-macro-inksoft-stroke { stroke: var(--at2-soft) !important; }
+[data-genre-theme="academy-atlas"] .gt-macro-subheader { background: var(--at2-alt) !important; }
+[data-genre-theme="academy-atlas"] .gt-macro-track { background: var(--at2-line) !important; }
+[data-genre-theme="academy-atlas"] .tl-dot { border-color: var(--at2-panel) !important; background: var(--at2-primary) !important; }
+
+/* ---------- 푸터: 첨탑 건축 삽화 ---------- */
+[data-footer-theme="academy-atlas"] .gt-footer { background: var(--at2-bg) !important; border-top: 1px solid var(--at2-line) !important; position: relative; isolation: isolate; padding-top: 96px; }
+[data-footer-theme="academy-atlas"] .gt-footer::before {
+  content: ""; position: absolute; left: 50%; top: 10px; transform: translateX(-50%); width: min(300px, 70%); height: 84px; z-index: -1; pointer-events: none; background: var(--at2-accent); opacity: 0.55;
+  -webkit-mask: url("../../../assets/genre/academy-atlas/spire.png") center bottom / contain no-repeat; mask: url("../../../assets/genre/academy-atlas/spire.png") center bottom / contain no-repeat;
+}
+[data-footer-theme="academy-atlas"] .gt-footer-btn:hover { color: var(--at2-primary) !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-genre-theme="academy-atlas"] .gt-hero-title, [data-genre-theme="academy-atlas"] .gt-hero-title::after { animation: none !important; }
+  [data-genre-theme="academy-atlas"] .gt-card, [data-genre-theme="academy-atlas"] .gt-page-card, [data-genre-theme="academy-atlas"] .gt-quicknav-btn, [data-genre-theme="academy-atlas"] .gt-btn-edit, [data-genre-theme="academy-atlas"] .gt-btn-del { transition: none !important; }
+  [data-genre-theme="academy-atlas"] .gt-card:hover, [data-genre-theme="academy-atlas"] .gt-page-card:hover { transform: none; }
+}

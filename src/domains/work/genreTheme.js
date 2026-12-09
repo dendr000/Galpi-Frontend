@@ -17,7 +17,7 @@ const GENRE_THEME_GROUPS = [
   { keywords: ['요괴', '주술', '퇴마', '동양판타지', '귀신'], themes: ['joseon-talisman', 'joseon-shrine', 'joseon-lantern'] },
   { keywords: ['괴담', '이상현상', '괴이'], themes: ['horror-archive', 'horror-store', 'horror-corridor'] },
   // 아카데미(학원) 판타지 — 첫 테마(마법)가 자동 추천이다. 기사·쌍탑·이종족·이능은 팔레트 버튼으로 고른다.
-  { keywords: ['아카데미', '마법학원', '마법학교', '학원판타지'], themes: ['academy-magic', 'academy-knight', 'academy-twin', 'academy-species', 'academy-ability', 'academy-drill'] },
+  { keywords: ['아카데미', '마법학원', '마법학교', '학원판타지'], themes: ['academy-magic', 'academy-knight', 'academy-twin', 'academy-species', 'academy-ability', 'academy-drill', 'academy-atlas'] },
 ];
 
 export const THEME_LABELS = {
@@ -50,6 +50,7 @@ export const THEME_LABELS = {
   'academy-species': '아카데미 · 다종 공존',
   'academy-ability': '아카데미 · 이능 발현',
   'academy-drill': '아카데미 · 철익 훈련록',
+  'academy-atlas': '아카데미 · 성도서원',
 };
 
 // 이 작품 분류에서 순환 가능한 테마 값 목록 ('auto' 포함, 매칭 없으면 빈 배열)

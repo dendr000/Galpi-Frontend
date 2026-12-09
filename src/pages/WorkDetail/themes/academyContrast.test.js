@@ -11,6 +11,7 @@ const PAIRS = {
   'academy-twin': ['--at', [['ink', 'bg'], ['ink', 'panel'], ['soft', 'panel'], ['teal', 'panel'], ['rose', 'panel'], ['ink', 'teal-soft'], ['ink', 'rose-soft'], ['dark-ink', 'dark']]],
   'academy-species': ['--as', [['ink', 'bg'], ['ink', 'panel'], ['soft', 'panel'], ['soft', 'sage-soft'], ['sage', 'panel'], ['elf', 'panel'], ['beast', 'panel'], ['dwarf', 'panel'], ['dragon', 'panel'], ['other', 'panel'], ['head-ink', 'sage']]],
   'academy-drill': ['--dr', [['ink', 'bg'], ['ink', 'panel'], ['soft', 'bg'], ['soft', 'panel'], ['teal', 'bg'], ['teal', 'panel'], ['hero-ink', 'hero'], ['lime-ink', 'lime']]],
+  'academy-atlas': ['--at2', [['ink', 'bg'], ['ink', 'panel'], ['ink', 'alt'], ['soft', 'bg'], ['soft', 'panel'], ['soft', 'alt'], ['primary', 'bg'], ['primary', 'panel'], ['primary', 'alt'], ['primary-ink', 'primary']]],
   'academy-ability': ['--ab', [['ink', 'bg'], ['ink', 'panel'], ['soft', 'panel'], ['soft', 'bg'], ['accent', 'panel'], ['ink', 'accent-soft'], ['accent-ink', 'accent']]],
 };
 

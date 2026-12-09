@@ -297,6 +297,10 @@
 .gt-cursor-knightmark.gt-cursor-hover { width: 20px; height: 20px; background: #c4993f; }
 .gt-cursor-drillmark { width: 14px; height: 14px; border: 2px solid #d7eb9f; background: rgba(20,54,57,.9); transform-origin: center; transition: width .12s, height .12s, background .12s; }
 .gt-cursor-drillmark.gt-cursor-hover { width: 20px; height: 20px; background: #d7eb9f; }
+.gt-cursor-atlasmark { width: 12px; height: 12px; background: #57527d; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); transition: width .12s, height .12s; }
+.gt-cursor-atlasmark.gt-cursor-hover { width: 20px; height: 20px; background: #9a896a; }
+.gt-burst-knight-stamp.atlas { border-color: #9a896a; border-radius: 50%; background: rgba(87,82,125,.14); }
+.gt-burst-knight-line.atlas { background: linear-gradient(90deg, transparent, #9a896a); }
 .gt-burst-knight-stamp.drill { border-color: #186872; background: rgba(215,235,159,.3); }
 .gt-burst-knight-line.drill { background: linear-gradient(90deg, transparent, #186872); }
 .gt-burst-knight-stamp { position: fixed; pointer-events: none; z-index: 999996; left: 0; top: 0; width: 26px; height: 26px; margin: -13px 0 0 -13px; border: 2px solid #c4993f; background: rgba(196,153,63,.18); animation: gtKnightStamp .56s cubic-bezier(.2,.9,.3,1) forwards; }
