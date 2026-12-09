@@ -8,7 +8,7 @@ import { extractMeta, buildMetaStr } from '../../utils/markdownParser';
 // 분류 키워드 그룹 → 그 키워드가 하나라도 있으면 순환 후보에 들어가는 테마 값 목록.
 // 새 테마를 실제로 구현하면 여기 themes 배열에 한 줄만 추가하면 팔레트 순환에 자동으로 들어간다.
 const GENRE_THEME_GROUPS = [
-  { keywords: ['무협', '무림', '강호'], themes: ['wuxia', 'wuxia-ink', 'wuxia-blood', 'wuxia-ascend', 'wuxia-brush'] },
+  { keywords: ['무협', '무림', '강호'], themes: ['wuxia-brush', 'wuxia', 'wuxia-ink', 'wuxia-blood', 'wuxia-ascend'] },
   { keywords: ['사이버펑크', '사펑', 'SF'], themes: ['cyberpunk-neon', 'cyberpunk-terminal', 'cyberpunk-graffiti'] },
   { keywords: ['아포칼립스', '포스트아포칼립스', '좀비', '생존'], themes: ['apocalypse-rad', 'apocalypse-infect', 'apocalypse-camp'] },
   { keywords: ['히어로', '영웅'], themes: ['hero-comic', 'hero-hud', 'hero-urban'] },

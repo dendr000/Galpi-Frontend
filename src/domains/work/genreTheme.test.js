@@ -15,7 +15,7 @@ describe('getThemeCycle', () => {
   });
 
   it("맨 앞에 'auto'가 오고 그 뒤에 그룹의 테마들이 이어진다", () => {
-    expect(getThemeCycle('무협')).toEqual(['auto', 'wuxia', 'wuxia-ink', 'wuxia-blood', 'wuxia-ascend', 'wuxia-brush']);
+    expect(getThemeCycle('무협')).toEqual(['auto', 'wuxia-brush', 'wuxia', 'wuxia-ink', 'wuxia-blood', 'wuxia-ascend']);
   });
 
   it('태그 앞뒤 공백은 무시한다', () => {
@@ -29,7 +29,7 @@ describe('getThemeCycle', () => {
   it('여러 그룹에 걸리면 태그 순서가 아니라 그룹 정의 순서로 이어 붙인다', () => {
     const cycle = getThemeCycle('사이버펑크, 무협');
     expect(cycle[0]).toBe('auto');
-    expect(cycle.slice(1, 6)).toEqual(['wuxia', 'wuxia-ink', 'wuxia-blood', 'wuxia-ascend', 'wuxia-brush']);
+    expect(cycle.slice(1, 6)).toEqual(['wuxia-brush', 'wuxia', 'wuxia-ink', 'wuxia-blood', 'wuxia-ascend']);
     expect(cycle.slice(6)).toEqual(['cyberpunk-neon', 'cyberpunk-terminal', 'cyberpunk-graffiti']);
   });
 
@@ -61,7 +61,7 @@ describe('getThemeCycle', () => {
 
 describe('detectGenreTheme', () => {
   it('매칭된 첫 그룹의 첫 번째 테마를 돌려준다', () => {
-    expect(detectGenreTheme('무협')).toBe('wuxia');
+    expect(detectGenreTheme('무협')).toBe('wuxia-brush');
     expect(detectGenreTheme('사이버펑크')).toBe('cyberpunk-neon');
   });
 
@@ -86,9 +86,9 @@ describe('resolveGenreTheme', () => {
   });
 
   it("override가 없거나 'auto'면 장르 추천값을 쓴다", () => {
-    expect(resolveGenreTheme('무협', undefined)).toBe('wuxia');
-    expect(resolveGenreTheme('무협', null)).toBe('wuxia');
-    expect(resolveGenreTheme('무협', 'auto')).toBe('wuxia');
+    expect(resolveGenreTheme('무협', undefined)).toBe('wuxia-brush');
+    expect(resolveGenreTheme('무협', null)).toBe('wuxia-brush');
+    expect(resolveGenreTheme('무협', 'auto')).toBe('wuxia-brush');
   });
 
   it("추천도 없고 override가 'auto'면 null", () => {
