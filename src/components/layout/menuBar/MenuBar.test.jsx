@@ -11,7 +11,7 @@ vi.mock('react-router-dom', () => ({
 }));
 
 const acts = vi.hoisted(() => ({
-  toggleDarkMode: vi.fn(), cycleThemeForWork: vi.fn(), dispatchMenuAction: vi.fn(), openFindBar: vi.fn(),
+  toggleDarkMode: vi.fn(), openThemeGallery: vi.fn(), dispatchMenuAction: vi.fn(), openFindBar: vi.fn(),
 }));
 vi.mock('./menuActions', () => ({
   isDarkMode: () => false,
@@ -225,7 +225,7 @@ describe('MenuBar 기존 기능 연결', () => {
     expect(acts.toggleDarkMode).toHaveBeenCalledTimes(1);
     open('보기');
     fireEvent.click(screen.getByRole('menuitem', { name: /작품 테마/ }));
-    expect(acts.cycleThemeForWork).toHaveBeenCalledWith('91');
+    expect(acts.openThemeGallery).toHaveBeenCalledWith('91');
   });
 
   it('내보내기는 화면에 메뉴 동작 이벤트(export-work)를 보낸다', () => {

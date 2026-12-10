@@ -10,7 +10,7 @@ import { isElectron } from '../../common/FindBar';
 import Icon from '../../common/icons/Icon';
 import { buildMenus } from './menuDefinitions';
 import {
-  isDarkMode, toggleDarkMode, cycleThemeForWork, dispatchMenuAction, openFindBar,
+  isDarkMode, toggleDarkMode, openThemeGallery, dispatchMenuAction, openFindBar,
 } from './menuActions';
 import styles from './MenuBar.module.css';
 
@@ -45,7 +45,7 @@ const MenuBar = ({ setIsSettingOpen }) => {
       navigate,
       openSettings: () => setIsSettingOpen?.(true),
       toggleDark: toggleDarkMode,
-      cycleTheme: cycleThemeForWork,
+      cycleTheme: openThemeGallery,
       openFind: openFindBar,
       exportWork: () => dispatchMenuAction('export-work'),
       setSetting: updateSetting,

@@ -7,7 +7,7 @@ import { extractMeta, buildMetaStr } from '../../utils/markdownParser';
 
 // 분류 키워드 그룹 → 그 키워드가 하나라도 있으면 순환 후보에 들어가는 테마 값 목록.
 // 새 테마를 실제로 구현하면 여기 themes 배열에 한 줄만 추가하면 팔레트 순환에 자동으로 들어간다.
-const GENRE_THEME_GROUPS = [
+export const GENRE_THEME_GROUPS = [
   { keywords: ['무협', '무림', '강호'], themes: ['wuxia-brush', 'wuxia', 'wuxia-ink', 'wuxia-blood', 'wuxia-ascend'] },
   { keywords: ['사이버펑크', '사펑', 'SF'], themes: ['cyberpunk-neon', 'cyberpunk-terminal', 'cyberpunk-graffiti'] },
   { keywords: ['아포칼립스', '포스트아포칼립스', '좀비', '생존'], themes: ['apocalypse-rad', 'apocalypse-infect', 'apocalypse-camp'] },
@@ -77,22 +77,29 @@ export const resolveGenreTheme = (genreString, override) => {
   return detectGenreTheme(genreString);
 };
 
-// GNB 팔레트 버튼용: 현재 work의 분류에서 순환 가능한 다음 테마로 넘기고 서버에 저장까지 한다.
+// 작품의 테마를 지정한 값으로 바꾸고 서버에 저장한다('auto' 면 수동 지정을 지운다).
+export const setWorkTheme = async (work, theme) => {
+  const parsed = extractMeta(work.description || '');
+  const newMeta = { ...parsed.meta };
+  if (!theme || theme === 'auto') delete newMeta.themeOverride;
+  else newMeta.themeOverride = theme;
+  const newDescription = buildMetaStr(parsed.clean, newMeta);
+
+  await api.put(`/api/works/${work.id}`, { ...work, description: newDescription });
+  return { theme: theme || 'auto', description: newDescription };
+};
+
+// 현재 작품에 수동 지정된 테마('auto' 면 지정 없음)
+export const getCurrentThemeOverride = (work) => extractMeta(work.description || '').meta.themeOverride || 'auto';
+
+// 상단 메뉴의 "작품 테마 바꾸기"가 쓰던 순환: 현재 work의 분류에서 순환 가능한 다음 테마로 넘기고 저장한다.
 // 순환 후보가 없으면 null을 반환(호출 측에서 "이 작품엔 테마가 없음" 안내용으로 사용).
 export const cycleWorkTheme = async (work) => {
   const cycle = getThemeCycle(work.genre);
   if (cycle.length === 0) return null;
 
-  const parsed = extractMeta(work.description || '');
-  const current = parsed.meta.themeOverride || 'auto';
+  const current = getCurrentThemeOverride(work);
   const idx = cycle.indexOf(current);
   const next = cycle[(idx === -1 ? 0 : idx + 1) % cycle.length];
-
-  const newMeta = { ...parsed.meta };
-  if (next === 'auto') delete newMeta.themeOverride;
-  else newMeta.themeOverride = next;
-  const newDescription = buildMetaStr(parsed.clean, newMeta);
-
-  await api.put(`/api/works/${work.id}`, { ...work, description: newDescription });
-  return { theme: next, description: newDescription };
+  return setWorkTheme(work, next);
 };

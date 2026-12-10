@@ -3,7 +3,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 vi.mock('../../api/axiosCore', () => ({ default: { put: vi.fn() } }));
 
 import api from '../../api/axiosCore';
-import { getThemeCycle, detectGenreTheme, resolveGenreTheme, cycleWorkTheme, THEME_LABELS } from './genreTheme';
+import { getThemeCycle, detectGenreTheme, resolveGenreTheme, cycleWorkTheme, setWorkTheme, getCurrentThemeOverride, THEME_LABELS } from './genreTheme';
 import { extractMeta } from '../../utils/markdownParser';
 
 describe('getThemeCycle', () => {
@@ -152,5 +152,24 @@ describe('cycleWorkTheme', () => {
       work = { ...work, description: result.description };
     }
     expect(seen).toEqual(['cyberpunk-neon', 'cyberpunk-terminal', 'cyberpunk-graffiti', 'auto']);
+  });
+});
+
+describe('setWorkTheme', () => {
+  beforeEach(() => { api.put.mockReset(); api.put.mockResolvedValue({}); });
+  const work = { id: 7, genre: '무협', description: '본문' };
+
+  it('다른 장르의 테마도 지정할 수 있고 서버에 저장한다', async () => {
+    const r = await setWorkTheme(work, 'academy-atlas');
+    expect(r.theme).toBe('academy-atlas');
+    expect(getCurrentThemeOverride({ description: r.description })).toBe('academy-atlas');
+    expect(api.put).toHaveBeenCalledWith('/api/works/7', expect.objectContaining({ description: r.description }));
+  });
+
+  it("'auto' 를 지정하면 수동 지정을 지우고 본문은 그대로 둔다", async () => {
+    const withTheme = { ...work, description: '[META_DATA:{"themeOverride":"wuxia"}]\n본문' };
+    const r = await setWorkTheme(withTheme, 'auto');
+    expect(getCurrentThemeOverride({ description: r.description })).toBe('auto');
+    expect(extractMeta(r.description).clean).toBe('본문');
   });
 });

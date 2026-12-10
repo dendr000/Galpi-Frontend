@@ -22,6 +22,7 @@ import FindBar from './components/common/FindBar';
 import FabMenu from './components/layout/FabMenu';
 import GlobalContextMenu from './components/layout/GlobalContextMenu';
 import Footer from './components/layout/footer/Footer';
+import ThemeGalleryModal from './components/layout/themeGallery/ThemeGalleryModal';
 import CustomCursor from './components/common/CustomCursor';
 import StarryBackground from './components/common/StarryBackground';
 
@@ -94,6 +95,7 @@ function App() {
       <FindBar /> {/* exe(Electron)에는 기본 찾기 창이 없어 Ctrl+F 를 직접 처리 */}
       <BossBlindLayer />
       <GlobalContextMenu /> 
+      <ThemeGalleryModal />
       
       {chrome.showFab && <FabMenu />}
       {chrome.showMenuBar && <MenuBar setIsSettingOpen={setIsSettingOpen} />}

@@ -1,0 +1,28 @@
+/* Copyright (c) dendr000. MIT License. */
+/* 파일 위치: src/components/layout/themeGallery/ThemeGallery.module.css */
+.previewFrame { position: relative; overflow: hidden; border-radius: 6px; pointer-events: none; flex: none; }
+.previewInner { position: absolute; left: 0; top: 0; transform-origin: top left; box-sizing: border-box; overflow: hidden; }
+
+.toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.chip { padding: 5px 14px; border: 1px solid var(--border-color); border-radius: 999px; background: var(--surface-color); color: var(--text-primary); cursor: pointer; font-size: 14px; white-space: nowrap; }
+.chip:hover { border-color: var(--primary-color); }
+.chipOn { background: var(--primary-color); border-color: var(--primary-color); color: #fff; }
+.spacer { flex: 1; }
+
+.sectionTitle { margin: 6px 0 0; font-size: 15px; font-weight: 700; color: var(--text-primary); white-space: nowrap; }
+.sectionNote { font-size: 13px; color: var(--text-secondary); }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 12px; }
+
+.card { display: flex; flex-direction: column; gap: 8px; padding: 10px; border: 2px solid var(--border-color); border-radius: 10px; background: var(--surface-color); color: var(--text-primary); cursor: pointer; text-align: left; font: inherit; transition: border-color .15s ease, transform .15s ease; }
+.card:hover { border-color: var(--primary-color); transform: translateY(-2px); }
+.card:focus-visible { outline: 2px solid var(--primary-color); outline-offset: 2px; }
+.cardCurrent { border-color: var(--primary-color); }
+.cardHead { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.cardName { font-weight: 700; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.badge { padding: 1px 8px; border-radius: 999px; background: var(--primary-color); color: #fff; font-size: 12px; white-space: nowrap; flex: none; }
+.moods { display: flex; flex-wrap: wrap; gap: 4px; }
+.mood { padding: 1px 8px; border-radius: 4px; background: var(--table-bg-alt); color: var(--text-secondary); font-size: 12px; white-space: nowrap; }
+
+.autoCard { padding: 12px 14px; flex-direction: row; align-items: center; justify-content: space-between; }
+.empty { color: var(--text-secondary); font-size: 14px; padding: 8px 0; }
+.details summary { cursor: pointer; font-weight: 700; padding: 4px 0; color: var(--text-primary); }

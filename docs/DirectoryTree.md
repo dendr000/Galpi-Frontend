@@ -67,6 +67,11 @@ src/
  │       ├── FabMenu.jsx                        # 우측 하단 유틸리티 도구들을 호출하는 플로팅 액션 버튼(FAB) 레이아웃
  │       ├── GlobalContextMenu.jsx              # 마우스 우클릭 기본 동작을 차단하고 커스텀 컨텍스트 메뉴를 표출하는 모듈
  │       ├── Gnb.jsx                            # 최상단 상시 고정형 로고 및 글로벌 네비게이션 바
+ │       ├── themeGallery/                      # 테마 갤러리 창(견본 카드, 분위기 태그 거르기, 무작위 추천)
+ │       │   ├── ThemeGalleryModal.jsx          # 갤러리 창 본체
+ │       │   ├── ThemePreview.jsx               # 테마 견본(축소 작품 화면)
+ │       │   ├── ThemeGallery.module.css        # 갤러리 전용 CSS
+ │       │   └── ThemeGalleryModal.test.jsx     # 열기, 적용, 태그 거르기, 저장 실패 시험
  │       ├── menuBar/                           # 화면 맨 위 메뉴 바(파일, 편집, 보기, 설정) 모음
  │       │   ├── MenuBar.jsx                    # 메뉴 바 화면, 열림 상태, 키보드 조작
  │       │   ├── MenuBar.module.css             # 메뉴 바 전용 CSS 모듈(높이 28px, 열린 목록 겹침 순서 2500)

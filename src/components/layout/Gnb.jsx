@@ -1,7 +1,7 @@
 // 파일 위치: src/components/layout/Gnb.jsx
 import { useNavigate, useLocation } from 'react-router-dom';
 import { IconGear, IconPalette, IconMoon, IconPlus } from '../common/icons/DomainIcons';
-import { toggleDarkMode, cycleThemeForWork } from './menuBar/menuActions';
+import { toggleDarkMode, openThemeGallery } from './menuBar/menuActions';
 import HeaderSearch from './search/HeaderSearch';
 
 // App.jsx에서 setIsSettingOpen 함수를 넘겨받습니다.
@@ -12,10 +12,10 @@ const Gnb = ({ setIsSettingOpen }) => {
 
   const toggleDark = toggleDarkMode;
 
-  // 팔레트 버튼: 이 작품의 분류에 어울리는 테마들을 순서대로 순환시킨다(상단 메뉴의 "작품 테마 바꾸기"와 같은 동작).
+  // 팔레트 버튼: 테마 갤러리 창을 연다(상단 메뉴의 "작품 테마 바꾸기"와 같은 동작).
   const handlePaletteClick = () => {
     if (!isWorkPage) return;
-    cycleThemeForWork(location.pathname.match(/^\/work\/(\d+)/)?.[1]);
+    openThemeGallery(location.pathname.match(/^\/work\/(\d+)/)?.[1]);
   };
 
   return (
@@ -38,7 +38,7 @@ const Gnb = ({ setIsSettingOpen }) => {
         <button
           onClick={handlePaletteClick}
           style={{ ...iconBtnStyle, opacity: isWorkPage ? 1 : 0.35, cursor: isWorkPage ? 'pointer' : 'not-allowed' }}
-          title={isWorkPage ? '이 작품의 테마 변경' : '작품 페이지에서 사용할 수 있습니다'}
+          title={isWorkPage ? '이 작품의 테마 고르기' : '작품 페이지에서 사용할 수 있습니다'}
         >
           <IconPalette size={20} color="var(--text-secondary)" />
         </button>

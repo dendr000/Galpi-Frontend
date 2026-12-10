@@ -10,6 +10,13 @@ export const dispatchMenuAction = (type) => {
   window.dispatchEvent(new CustomEvent(MENU_ACTION_EVENT, { detail: { type } }));
 };
 
+// 테마 갤러리 창을 연다(작품 페이지의 테마를 견본을 보며 고르는 창).
+export const OPEN_THEME_GALLERY_EVENT = 'galpi-open-theme-gallery';
+export const openThemeGallery = (workId) => {
+  if (!workId) return;
+  window.dispatchEvent(new CustomEvent(OPEN_THEME_GALLERY_EVENT, { detail: { workId } }));
+};
+
 export const isDarkMode = () => document.body.getAttribute('data-theme') === 'dark';
 
 // 다크 모드를 바꾸고 이 PC 에 저장한다(저장이 막힌 환경에서도 이번 화면에는 적용한다).
