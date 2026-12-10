@@ -7,7 +7,7 @@ const cycleMock = vi.hoisted(() => vi.fn());
 vi.mock('../../../api/axiosCore', () => ({ default: apiMock }));
 vi.mock('../../../domains/work/genreTheme', () => ({ cycleWorkTheme: cycleMock, THEME_LABELS: { a: '테마 A' } }));
 
-import { isDarkMode, toggleDarkMode, cycleThemeForWork, dispatchMenuAction, MENU_ACTION_EVENT, openFindBar } from './menuActions';
+import { isDarkMode, toggleDarkMode, cycleThemeForWork, openThemeGallery, OPEN_THEME_GALLERY_EVENT, dispatchMenuAction, MENU_ACTION_EVENT, openFindBar } from './menuActions';
 
 beforeEach(() => {
   document.body.removeAttribute('data-theme');
@@ -73,6 +73,18 @@ describe('작품 테마 순환', () => {
     apiMock.get.mockRejectedValue(new Error('fail'));
     vi.spyOn(console, 'error').mockImplementation(() => {});
     await expect(cycleThemeForWork('5')).resolves.toBeUndefined();
+  });
+});
+
+describe('테마 갤러리 열기', () => {
+  it('작품 번호를 담아 열기 이벤트를 보낸다', () => {
+    const got = [];
+    const h = (e) => got.push(e.detail);
+    window.addEventListener(OPEN_THEME_GALLERY_EVENT, h);
+    openThemeGallery('7');
+    openThemeGallery(null);
+    window.removeEventListener(OPEN_THEME_GALLERY_EVENT, h);
+    expect(got).toEqual([{ workId: '7' }]);
   });
 });
 

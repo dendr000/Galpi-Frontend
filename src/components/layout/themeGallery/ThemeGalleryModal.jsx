@@ -29,7 +29,7 @@ const ThemeCard = ({ theme, isCurrent, onPick }) => (
 
 const ThemeGalleryModal = () => {
   const [workId, setWorkId] = useState(null);
-  const [work, setWork] = useState(null);
+  const [loaded, setLoaded] = useState(null);
   const [moods, setMoods] = useState([]);
   const [randoms, setRandoms] = useState([]);
   const [error, setError] = useState('');
@@ -41,10 +41,10 @@ const ThemeGalleryModal = () => {
   }, []);
 
   useEffect(() => {
-    if (!workId) { setWork(null); return undefined; }
+    if (!workId) return undefined;
     let alive = true;
     api.get(`/api/works/${workId}`)
-      .then(({ data }) => { if (alive) setWork(data); })
+      .then(({ data }) => { if (alive) setLoaded(data); })
       .catch(() => { if (alive) setError('작품 정보를 불러오지 못했어요.'); });
     return () => { alive = false; };
   }, [workId]);
@@ -61,7 +61,7 @@ const ThemeGalleryModal = () => {
     if (!work) return;
     try {
       const result = await setWorkTheme(work, theme);
-      setWork((prev) => prev && ({ ...prev, description: result.description }));
+      setLoaded((prev) => prev && ({ ...prev, description: result.description }));
       window.dispatchEvent(new CustomEvent('galpi-theme-cycled', { detail: { workId, ...result } }));
       setError('');
     } catch {
@@ -70,6 +70,8 @@ const ThemeGalleryModal = () => {
   };
 
   if (!workId) return null;
+  // 다른 작품의 정보가 남아 있으면 쓰지 않는다(창을 닫았다가 다른 작품에서 열 때)
+  const work = loaded && String(loaded.id) === String(workId) ? loaded : null;
 
   const current = work ? getCurrentThemeOverride(work) : 'auto';
   const effective = work ? resolveGenreTheme(work.genre, extractMeta(work.description || '').meta.themeOverride) : null;
