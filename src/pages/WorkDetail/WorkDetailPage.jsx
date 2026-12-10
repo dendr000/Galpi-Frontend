@@ -33,6 +33,7 @@ import './themes/academy-species.css';
 import './themes/academy-ability.css';
 import './themes/academy-drill.css';
 import './themes/academy-atlas.css';
+import './themes/ninja-moon.css';
 import { resolveGenreTheme } from '../../domains/work/genreTheme';
 import GenreCursor from '../../components/common/GenreCursor';
 import { extractMeta } from '../../utils/markdownParser';

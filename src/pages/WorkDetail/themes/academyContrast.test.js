@@ -12,6 +12,7 @@ const PAIRS = {
   'academy-species': ['--as', [['ink', 'bg'], ['ink', 'panel'], ['soft', 'panel'], ['soft', 'sage-soft'], ['sage', 'panel'], ['elf', 'panel'], ['beast', 'panel'], ['dwarf', 'panel'], ['dragon', 'panel'], ['other', 'panel'], ['head-ink', 'sage']]],
   'academy-drill': ['--dr', [['ink', 'bg'], ['ink', 'panel'], ['soft', 'bg'], ['soft', 'panel'], ['teal', 'bg'], ['teal', 'panel'], ['hero-ink', 'hero'], ['lime-ink', 'lime']]],
   'academy-atlas': ['--at2', [['ink', 'bg'], ['ink', 'panel'], ['ink', 'alt'], ['soft', 'bg'], ['soft', 'panel'], ['soft', 'alt'], ['primary', 'bg'], ['primary', 'panel'], ['primary', 'alt'], ['primary-ink', 'primary']]],
+  'ninja-moon': ['--nj', [['ink', 'bg'], ['ink', 'surface'], ['ink', 'subtle'], ['ink', 'thead'], ['ink', 'stripe'], ['ink', 'chip'], ['ink', 'btn'], ['ink', 'btn-hover'], ['soft', 'bg'], ['soft', 'surface'], ['soft', 'subtle'], ['muted', 'surface'], ['primary', 'surface'], ['primary', 'subtle'], ['accent', 'surface'], ['header-ink', 'header'], ['primary-ink', 'primary']]],
   'academy-ability': ['--ab', [['ink', 'bg'], ['ink', 'panel'], ['soft', 'panel'], ['soft', 'bg'], ['accent', 'panel'], ['ink', 'accent-soft'], ['accent-ink', 'accent']]],
 };
 

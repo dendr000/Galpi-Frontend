@@ -38,6 +38,7 @@ const CURSOR_KIND = {
   'academy-knight': 'knightmark',
   'academy-drill': 'drillmark',
   'academy-atlas': 'atlasmark',
+  'ninja-moon': 'ninjamark',
   'academy-twin': 'twinring',
   'academy-species': 'sprout',
   'academy-ability': 'spectrum',
@@ -210,6 +211,10 @@ const GenreCursor = ({ theme, zoneId }) => {
 
       {kind === 'atlasmark' && (
         <div ref={refs.cursor} className="gt-cursor gt-cursor-atlasmark" style={cursorBaseStyle} />
+      )}
+
+      {kind === 'ninjamark' && (
+        <div ref={refs.cursor} className="gt-cursor gt-cursor-ninjamark" style={cursorBaseStyle} />
       )}
 
       {kind === 'twinring' && (

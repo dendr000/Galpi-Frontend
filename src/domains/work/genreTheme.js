@@ -18,6 +18,8 @@ export const GENRE_THEME_GROUPS = [
   { keywords: ['괴담', '이상현상', '괴이'], themes: ['horror-archive', 'horror-store', 'horror-corridor'] },
   // 아카데미(학원) 판타지 — 첫 테마(마법)가 자동 추천이다. 기사·쌍탑·이종족·이능은 팔레트 버튼으로 고른다.
   { keywords: ['아카데미', '마법학원', '마법학교', '학원판타지'], themes: ['academy-magic', 'academy-knight', 'academy-twin', 'academy-species', 'academy-ability', 'academy-drill', 'academy-atlas'] },
+  // 닌자(시노비) — 월영 하나로 시작. 분류에 '닌자'가 들어가면 자동 추천된다.
+  { keywords: ['닌자', '시노비', '쿠노이치', '인술'], themes: ['ninja-moon'] },
 ];
 
 export const THEME_LABELS = {
@@ -51,6 +53,7 @@ export const THEME_LABELS = {
   'academy-ability': '아카데미 · 이능 발현',
   'academy-drill': '아카데미 · 철익 훈련록',
   'academy-atlas': '아카데미 · 성도서원',
+  'ninja-moon': '닌자 · 월영',
 };
 
 // 이 작품 분류에서 순환 가능한 테마 값 목록 ('auto' 포함, 매칭 없으면 빈 배열)

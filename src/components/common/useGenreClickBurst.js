@@ -12,7 +12,7 @@ import { useEffect } from 'react';
 const BURST_KINDS = new Set([
   'comicstar', 'hudbracket', 'beacon', 'gatering', 'trackcross', 'talisman', 'ribbon', 'lantern', 'rec', 'pricetag', 'thinring',
   'reticle', 'block', 'chroma', 'brush', 'blade', 'orb', 'geiger', 'crosshair', 'campfire',
-  'starlit', 'knightmark', 'twinring', 'sprout', 'spectrum', 'inkbrush', 'drillmark', 'atlasmark'
+  'starlit', 'knightmark', 'twinring', 'sprout', 'spectrum', 'inkbrush', 'drillmark', 'atlasmark', 'ninjamark'
 ]);
 // 아카데미 · 이종족의 다섯 종족 색, 이능의 여섯 계통 색 (테마 CSS의 토큰과 같은 값)
 const LEAF_COLORS = ['#3f7a4d', '#a0643a', '#8a6c24', '#a85a68', '#2f7f7c'];
@@ -461,6 +461,7 @@ export function useGenreClickBurst({ kind, zoneId }) {
       else if (kind === 'knightmark') burstKnight(e.clientX, e.clientY);
       else if (kind === 'drillmark') burstKnight(e.clientX, e.clientY, 'drill');
       else if (kind === 'atlasmark') burstKnight(e.clientX, e.clientY, 'atlas');
+      else if (kind === 'ninjamark') burstKnight(e.clientX, e.clientY, 'ninja');
       else if (kind === 'twinring') burstTwin(e.clientX, e.clientY);
       else if (kind === 'sprout') burstLeaf(e.clientX, e.clientY);
       else if (kind === 'spectrum') burstSpectrum(e.clientX, e.clientY);

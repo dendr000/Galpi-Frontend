@@ -45,6 +45,14 @@ describe('getThemeCycle', () => {
     expect(detectGenreTheme('아카데미')).toBe('academy-magic');
   });
 
+  it('닌자 계열 키워드는 월영 테마 하나를 돌려주고 자동 추천된다', () => {
+    ['닌자', '시노비', '쿠노이치', '인술'].forEach((k) => {
+      expect(getThemeCycle(k)).toEqual(['auto', 'ninja-moon']);
+    });
+    expect(detectGenreTheme('닌자')).toBe('ninja-moon');
+    expect(THEME_LABELS['ninja-moon']).toBe('닌자 · 월영');
+  });
+
   it('아카데미 테마는 이름 변형(부분 문자열)로는 매칭되지 않는다', () => {
     expect(getThemeCycle('현대아카데미물')).toEqual([]);
   });

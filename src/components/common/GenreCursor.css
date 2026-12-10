@@ -297,6 +297,10 @@
 .gt-cursor-knightmark.gt-cursor-hover { width: 20px; height: 20px; background: #c4993f; }
 .gt-cursor-drillmark { width: 14px; height: 14px; border: 2px solid #d7eb9f; background: rgba(20,54,57,.9); transform-origin: center; transition: width .12s, height .12s, background .12s; }
 .gt-cursor-drillmark.gt-cursor-hover { width: 20px; height: 20px; background: #d7eb9f; }
+.gt-cursor-ninjamark { width: 18px; height: 18px; background: #283957; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); transition: width .12s, height .12s, background .12s; }
+.gt-cursor-ninjamark.gt-cursor-hover { width: 26px; height: 26px; background: #783344; }
+.gt-burst-knight-stamp.ninja { border-color: #929db0; background: rgba(40,57,87,.12); }
+.gt-burst-knight-line.ninja { background: linear-gradient(90deg, transparent, #929db0); }
 .gt-cursor-atlasmark { width: 12px; height: 12px; background: #57527d; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); transition: width .12s, height .12s; }
 .gt-cursor-atlasmark.gt-cursor-hover { width: 20px; height: 20px; background: #9a896a; }
 .gt-burst-knight-stamp.atlas { border-color: #9a896a; border-radius: 50%; background: rgba(87,82,125,.14); }

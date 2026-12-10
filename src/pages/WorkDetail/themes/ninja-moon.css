@@ -1,0 +1,222 @@
+/* 파일 위치: src/pages/WorkDetail/themes/ninja-moon.css */
+/* 닌자 · 월영(月影) — 달 아래의 그림자. 밤의 닌자 마을을 배경으로 본문은 달빛이 비치는 밝은 기록 문서처럼 만든다.
+   ChatGPT 시안(docs/design/닌자)의 색·글꼴·움직임 명세를 따르고, 조각 일러스트(마을 전경, 기와 띠, 안개 선, 수리검, 두루마리 등)는
+   채색 PNG 그대로 쓴다(마스크로 색을 입히지 않는다). 카드와 버튼은 모서리가 사선으로 잘린 절각 금속형.
+   라이트(달빛 기록실)와 다크(한밤의 마을) 양쪽 대응. 조각이 안 불러와져도 글자와 칸은 그대로 읽힌다. */
+
+[data-genre-theme="ninja-moon"], [data-footer-theme="ninja-moon"] {
+  --nj-bg: #f5f4f1; --nj-surface: #ffffff; --nj-subtle: #eeeff3; --nj-ink: #202535; --nj-soft: #4e586a; --nj-muted: #626b7b;
+  --nj-edge: #c8ced8; --nj-edge-strong: #929db0; --nj-primary: #283957; --nj-primary-ink: #ffffff; --nj-accent: #783344; --nj-gold: #8b642d;
+  --nj-header: #202c46; --nj-header-ink: #f5f4f1; --nj-select: #dce3f3; --nj-focus: #365f9b;
+  --nj-thead: #e2e6ef; --nj-stripe: #f0f2f6; --nj-chip: #e3e7ed; --nj-btn: #f5f6f8; --nj-btn-hover: #dbe4f0; --nj-btn-active: #283957; --nj-btn-off: #e2e4e9;
+  --nj-track: #dce1e9; --nj-metal: linear-gradient(135deg, #d4dae5, #8d98ad 50%, #d4dae5);
+  --nj-serif: 'Noto Serif KR', serif; --nj-sans: 'Noto Sans KR', 'Gothic A1', sans-serif;
+  --nj-cut: 10px;
+}
+[data-theme="dark"] [data-genre-theme="ninja-moon"], [data-theme="dark"][data-footer-theme="ninja-moon"] {
+  --nj-bg: #141a25; --nj-surface: #1d2533; --nj-subtle: #252f40; --nj-ink: #e9edf4; --nj-soft: #bec8d8; --nj-muted: #a3afc2;
+  --nj-edge: #3e4b60; --nj-edge-strong: #64738d; --nj-primary: #a3b8db; --nj-primary-ink: #101722; --nj-accent: #d79bab; --nj-gold: #e9c88d;
+  --nj-header: #101827; --nj-header-ink: #f5f4f1; --nj-select: #334561; --nj-focus: #a6c5f4;
+  --nj-thead: #303c50; --nj-stripe: #222c3b; --nj-chip: #354156; --nj-btn: #283344; --nj-btn-hover: #354760; --nj-btn-active: #101722; --nj-btn-off: #252b35;
+  --nj-track: #354155; --nj-metal: linear-gradient(135deg, #8d98ad, #4d5a72 50%, #8d98ad);
+}
+
+/* ---------- 바탕: 단색, 상시 움직임 없음 ---------- */
+[data-genre-theme="ninja-moon"] {
+  position: relative; background-color: var(--nj-bg); border-radius: 6px; padding: 24px !important; clip-path: inset(0 round 6px);
+  font-family: var(--nj-sans); color: var(--nj-ink); line-height: 1.75;
+}
+
+/* ---------- 절각 금속 틀: 모서리가 사선으로 잘린 얇은 테두리. 호스트 배경이 테두리 색, ::before 가 안쪽 면 ---------- */
+[data-genre-theme="ninja-moon"] .gt-card,
+[data-genre-theme="ninja-moon"] .gt-page-card,
+[data-genre-theme="ninja-moon"] .gt-quicknav-btn,
+[data-genre-theme="ninja-moon"] .gt-btn-edit,
+[data-genre-theme="ninja-moon"] .gt-btn-del { position: relative; isolation: isolate; }
+[data-genre-theme="ninja-moon"] .gt-card,
+[data-genre-theme="ninja-moon"] .gt-page-card {
+  background: var(--nj-edge-strong) !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; height: auto !important; overflow: visible;
+  clip-path: polygon(var(--nj-cut) 0, 100% 0, 100% calc(100% - var(--nj-cut)), calc(100% - var(--nj-cut)) 100%, 0 100%, 0 var(--nj-cut));
+  transition: transform .2s ease-out, background-color .2s ease-out;
+}
+[data-genre-theme="ninja-moon"] .gt-card::before,
+[data-genre-theme="ninja-moon"] .gt-page-card::before {
+  content: ""; position: absolute; inset: 1px; z-index: -1; background: var(--nj-surface); pointer-events: none;
+  clip-path: polygon(calc(var(--nj-cut) - 1px) 0, 100% 0, 100% calc(100% - var(--nj-cut) + 1px), calc(100% - var(--nj-cut) + 1px) 100%, 0 100%, 0 calc(var(--nj-cut) - 1px));
+}
+[data-genre-theme="ninja-moon"] .gt-card:hover,
+[data-genre-theme="ninja-moon"] .gt-page-card:hover { transform: translateY(-2px); background: var(--nj-primary) !important; }
+[data-genre-theme="ninja-moon"] .gt-card:active,
+[data-genre-theme="ninja-moon"] .gt-page-card:active { transform: scale(0.98); }
+[data-genre-theme="ninja-moon"] .gt-card-img { border-radius: 2px !important; }
+[data-genre-theme="ninja-moon"] .gt-card h4 { font-family: var(--nj-sans) !important; font-weight: 700; color: var(--nj-ink) !important; }
+[data-genre-theme="ninja-moon"] .gt-card h4 span { color: var(--nj-soft) !important; }
+[data-genre-theme="ninja-moon"] .gt-card > div:last-child > div span:first-child { color: var(--nj-soft) !important; }
+[data-genre-theme="ninja-moon"] .gt-card > div:last-child > div span:last-child { color: var(--nj-accent) !important; font-weight: 700 !important; }
+[data-genre-theme="ninja-moon"] .gt-page-card::after {
+  content: ""; position: absolute; right: 8px; bottom: 6px; width: 46px; height: 22px; pointer-events: none; opacity: 0.9;
+  background: url("../../../assets/genre/ninja-moon/scroll-tied.png") center / contain no-repeat;
+}
+[data-genre-theme="ninja-moon"] .gt-page-count { color: var(--nj-soft) !important; }
+[data-genre-theme="ninja-moon"] .gt-page-title { font-family: var(--nj-serif) !important; font-weight: 600 !important; color: var(--nj-ink) !important; }
+[data-genre-theme="ninja-moon"] .gt-page-desc { color: var(--nj-soft) !important; }
+[data-genre-theme="ninja-moon"] .gt-page-empty { background: var(--nj-subtle) !important; border: 0 !important; color: var(--nj-soft) !important; border-radius: 4px !important; text-align: center; }
+[data-genre-theme="ninja-moon"] .gt-page-empty::before {
+  content: ""; display: block; height: 64px; margin: 0 auto 8px; background: url("../../../assets/genre/ninja-moon/lantern.png") center / contain no-repeat;
+}
+
+/* ---------- 버튼: 절각 금속형. 기본 은회색 이중선, 호버 안개, 눌림 짙은 남색, 포커스 봉인 붉은색, 비활성 흐림 ---------- */
+[data-genre-theme="ninja-moon"] .gt-quicknav-btn,
+[data-genre-theme="ninja-moon"] .gt-btn-edit,
+[data-genre-theme="ninja-moon"] .gt-btn-del {
+  background: var(--nj-metal) !important; border: 0 !important; border-radius: 0 !important; color: var(--nj-ink) !important;
+  font-family: var(--nj-sans); font-weight: 500; box-shadow: none !important;
+  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+  transition: transform .15s ease-out, background .18s ease-out, color .18s ease-out;
+}
+[data-genre-theme="ninja-moon"] .gt-quicknav-btn::before,
+[data-genre-theme="ninja-moon"] .gt-btn-edit::before,
+[data-genre-theme="ninja-moon"] .gt-btn-del::before {
+  content: ""; position: absolute; inset: 2px; z-index: -1; background: var(--nj-btn); pointer-events: none;
+  clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
+  transition: background .18s ease-out, inset .15s ease-out;
+}
+[data-genre-theme="ninja-moon"] .gt-quicknav-btn:hover::before,
+[data-genre-theme="ninja-moon"] .gt-btn-edit:hover::before,
+[data-genre-theme="ninja-moon"] .gt-btn-del:hover::before {
+  background: radial-gradient(ellipse at 50% 120%, rgba(190, 205, 230, 0.55), transparent 70%), var(--nj-btn-hover);
+}
+[data-genre-theme="ninja-moon"] .gt-quicknav-btn:active,
+[data-genre-theme="ninja-moon"] .gt-btn-edit:active,
+[data-genre-theme="ninja-moon"] .gt-btn-del:active { transform: scale(0.98); color: #ffffff !important; }
+[data-genre-theme="ninja-moon"] .gt-quicknav-btn:active::before,
+[data-genre-theme="ninja-moon"] .gt-btn-edit:active::before,
+[data-genre-theme="ninja-moon"] .gt-btn-del:active::before { background: var(--nj-btn-active); inset: 3px; }
+[data-theme="dark"] [data-genre-theme="ninja-moon"] .gt-quicknav-btn:active,
+[data-theme="dark"] [data-genre-theme="ninja-moon"] .gt-btn-edit:active,
+[data-theme="dark"] [data-genre-theme="ninja-moon"] .gt-btn-del:active { color: var(--nj-ink) !important; }
+[data-genre-theme="ninja-moon"] .gt-quicknav-btn:focus-visible,
+[data-genre-theme="ninja-moon"] .gt-btn-edit:focus-visible,
+[data-genre-theme="ninja-moon"] .gt-btn-del:focus-visible { outline: none; background: var(--nj-accent) !important; }
+[data-genre-theme="ninja-moon"] .gt-quicknav-btn:disabled,
+[data-genre-theme="ninja-moon"] .gt-btn-edit:disabled,
+[data-genre-theme="ninja-moon"] .gt-btn-del:disabled { opacity: 0.55; filter: saturate(0.4); }
+[data-genre-theme="ninja-moon"] .gt-quicknav-btn:disabled::before,
+[data-genre-theme="ninja-moon"] .gt-btn-edit:disabled::before,
+[data-genre-theme="ninja-moon"] .gt-btn-del:disabled::before { background: var(--nj-btn-off); }
+[data-genre-theme="ninja-moon"] .gt-quicknav { background: transparent !important; border-color: transparent !important; }
+
+/* ---------- 표지: 커버 없는 제목 패널은 달 뜬 산속 마을 전경. 제목이 흐림에서 선명해지며 나타난다 ---------- */
+[data-genre-theme="ninja-moon"] .gt-hero { border: 1px solid var(--nj-edge) !important; border-radius: 4px !important; box-shadow: none !important; overflow: hidden; }
+[data-genre-theme="ninja-moon"] .gt-hero-title {
+  font-family: var(--nj-serif) !important; font-weight: 700; letter-spacing: 0.01em;
+  animation: njTitleIn .36s ease-out both;
+}
+@keyframes njTitleIn { from { opacity: 0; filter: blur(3px); } to { opacity: 1; filter: blur(0); } }
+[data-genre-theme="ninja-moon"] .gt-hero-fallback {
+  position: relative; isolation: isolate; border: 0 !important; border-radius: 4px !important; padding: 28px 36px !important; overflow: hidden; color: var(--nj-header-ink) !important;
+  background:
+    linear-gradient(90deg, var(--nj-header) 0%, var(--nj-header) 34%, rgba(32, 44, 70, 0.55) 62%, rgba(32, 44, 70, 0.1) 100%),
+    url("../../../assets/genre/ninja-moon/hero-village.png") 78% 40% / auto 150% no-repeat,
+    var(--nj-header) !important;
+}
+[data-genre-theme="ninja-moon"] .gt-hero-fallback .gt-hero-title { color: var(--nj-header-ink) !important; }
+[data-genre-theme="ninja-moon"] .gt-hero-fallback::after {
+  content: ""; position: absolute; right: 0; bottom: 0; width: 160px; height: 98px; z-index: -1; pointer-events: none;
+  background: url("../../../assets/genre/ninja-moon/pine.png") right bottom / contain no-repeat; opacity: 0.9;
+  animation: njFogIn .4s ease-out both;
+}
+@keyframes njFogIn { from { opacity: 0; transform: translateX(8px); } to { opacity: 0.9; transform: none; } }
+[data-genre-theme="ninja-moon"] .gt-hero-fallback .wiki-btn { border: 1px solid var(--nj-header-ink) !important; color: var(--nj-header-ink) !important; background: transparent !important; border-radius: 0 !important; }
+
+/* ---------- 분류, 태그 ---------- */
+[data-genre-theme="ninja-moon"] .gt-category { background: var(--nj-surface) !important; border: 1px solid var(--nj-edge) !important; border-radius: 4px !important; }
+[data-genre-theme="ninja-moon"] .gt-category > :first-child { background: var(--nj-subtle) !important; color: var(--nj-ink) !important; font-weight: 600; }
+[data-genre-theme="ninja-moon"] .gt-section-select { background: var(--nj-surface) !important; border: 1px solid var(--nj-edge) !important; color: var(--nj-ink) !important; border-radius: 4px !important; }
+[data-genre-theme="ninja-moon"] .gt-tag { background: var(--nj-chip) !important; border: 1px solid var(--nj-edge) !important; color: var(--nj-ink) !important; border-radius: 3px !important; font-weight: 500; }
+
+/* ---------- 섹션 제목: 짧은 자주색 세로선, 오른쪽 끝에 안개 장식(왼쪽에서 오른쪽으로 드러남) ---------- */
+[data-genre-theme="ninja-moon"] .gt-section-header { position: relative; border-bottom: 1px solid var(--nj-edge) !important; padding-bottom: 10px; }
+[data-genre-theme="ninja-moon"] .gt-section-title {
+  font-family: var(--nj-serif) !important; font-weight: 600 !important; color: var(--nj-ink) !important;
+  border-left: 4px solid var(--nj-accent); padding-left: 12px; display: inline-flex; align-items: center; gap: 10px;
+}
+[data-genre-theme="ninja-moon"] .gt-section-title::before {
+  content: ""; flex: none; width: 24px; height: 21px; background: url("../../../assets/genre/ninja-moon/shuriken.png") center / contain no-repeat;
+}
+[data-genre-theme="ninja-moon"] .gt-section-header::after {
+  content: ""; position: absolute; right: 0; bottom: 2px; width: 230px; height: 30px; pointer-events: none; opacity: 0.85;
+  background: url("../../../assets/genre/ninja-moon/fog-line.png") right center / contain no-repeat;
+  animation: njReveal .28s ease-out both;
+}
+@keyframes njReveal { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+[data-genre-theme="ninja-moon"] .gt-relation-group { background: var(--nj-surface) !important; border: 1px solid var(--nj-edge) !important; border-radius: 4px !important; }
+[data-genre-theme="ninja-moon"] .gt-relation-header { background: var(--nj-header) !important; color: var(--nj-header-ink) !important; font-family: var(--nj-serif); font-weight: 600; }
+[data-genre-theme="ninja-moon"] .gt-relation-header span { color: var(--nj-header-ink) !important; opacity: 0.75; }
+
+/* ---------- 정보 상자: 얇은 이중 테두리, 남색 제목줄, 오른쪽 위에 매화 가지 ---------- */
+[data-genre-theme="ninja-moon"] .gt-infobox {
+  position: relative; background: var(--nj-surface) !important; border: 1px solid var(--nj-edge-strong) !important; border-radius: 2px !important; overflow: hidden;
+  box-shadow: inset 0 0 0 3px var(--nj-surface), inset 0 0 0 4px var(--nj-edge) !important;
+}
+[data-genre-theme="ninja-moon"] .gt-infobox-title { font-family: var(--nj-serif); font-weight: 600; background: var(--nj-header) !important; color: var(--nj-header-ink) !important; }
+[data-genre-theme="ninja-moon"] .gt-infobox::after {
+  content: ""; position: absolute; top: 0; right: 0; width: 64px; height: 48px; z-index: 2; pointer-events: none;
+  background: url("../../../assets/genre/ninja-moon/plum.png") right top / contain no-repeat;
+}
+[data-genre-theme="ninja-moon"] .gt-infobox-image { border-bottom-color: var(--nj-edge) !important; }
+[data-genre-theme="ninja-moon"] .gt-infobox-desc { background: transparent !important; color: var(--nj-soft) !important; border-top-color: var(--nj-edge) !important; }
+[data-genre-theme="ninja-moon"] .gt-infobox-table th { background: var(--nj-subtle) !important; color: var(--nj-ink) !important; border-color: var(--nj-edge) !important; font-weight: 600 !important; }
+[data-genre-theme="ninja-moon"] .gt-infobox-table td { color: var(--nj-ink) !important; border-color: var(--nj-edge) !important; }
+
+/* ---------- 표: 청회색 머리글, 밝은 줄무늬 ---------- */
+[data-genre-theme="ninja-moon"] .gt-table { background: var(--nj-surface) !important; box-shadow: 0 0 0 1px var(--nj-edge) !important; }
+[data-genre-theme="ninja-moon"] .gt-table th { background: var(--nj-thead) !important; color: var(--nj-ink) !important; border-color: var(--nj-edge) !important; font-weight: 600 !important; }
+[data-genre-theme="ninja-moon"] .gt-table td { color: var(--nj-ink) !important; border-color: var(--nj-edge) !important; }
+[data-genre-theme="ninja-moon"] .gt-table tr:nth-child(even) td { background: var(--nj-stripe) !important; }
+
+/* ---------- 본문, 인용(두루마리 틀) ---------- */
+[data-genre-theme="ninja-moon"] .md-box { background: transparent !important; border-color: var(--nj-edge) !important; border-radius: 3px !important; }
+[data-genre-theme="ninja-moon"] .markdown-body { color: var(--nj-ink); font-family: var(--nj-sans); line-height: 1.75; }
+[data-genre-theme="ninja-moon"] .markdown-body h1,
+[data-genre-theme="ninja-moon"] .markdown-body h2 { font-family: var(--nj-serif) !important; font-weight: 600 !important; color: var(--nj-ink) !important; border-color: var(--nj-edge) !important; }
+[data-genre-theme="ninja-moon"] .md-h1 { border-color: var(--nj-accent) !important; color: var(--nj-ink) !important; }
+[data-genre-theme="ninja-moon"] .galpi-ext-quote {
+  background: transparent !important; color: #2f2a1f !important; font-family: var(--nj-serif) !important; font-weight: 500; text-align: center !important; box-shadow: none !important; border-radius: 0 !important;
+  border-style: solid !important; border-color: transparent !important; border-width: 0 24px !important;
+  border-image: url("../../../assets/genre/ninja-moon/scroll-frame.png") 0 30 fill / 0 24px stretch !important; padding: 20px 14px !important;
+}
+
+/* ---------- 매크로 위젯(레이더, 게이지, 매트릭스, 연표, 관계도) ---------- */
+[data-genre-theme="ninja-moon"] .gt-macro-box { background: var(--nj-surface) !important; border-color: var(--nj-edge) !important; fill: var(--nj-surface) !important; }
+[data-genre-theme="ninja-moon"] .gt-macro-line { stroke: var(--nj-edge) !important; border-color: var(--nj-edge) !important; }
+[data-genre-theme="ninja-moon"] .gt-macro-ink { color: var(--nj-ink) !important; fill: var(--nj-ink) !important; font-family: var(--nj-sans); }
+[data-genre-theme="ninja-moon"] .gt-macro-ink-soft { color: var(--nj-soft) !important; fill: var(--nj-soft) !important; stroke: var(--nj-soft) !important; }
+[data-genre-theme="ninja-moon"] .gt-macro-accent { color: var(--nj-primary) !important; fill: var(--nj-primary) !important; stroke: var(--nj-primary) !important; border-color: var(--nj-primary) !important; }
+[data-genre-theme="ninja-moon"] .gt-macro-accent-bg { background: var(--nj-primary) !important; color: var(--nj-primary-ink) !important; }
+[data-genre-theme="ninja-moon"] .gt-macro-accent-dot { fill: var(--nj-primary) !important; }
+[data-genre-theme="ninja-moon"] .gt-macro-accent-stroke { stroke: var(--nj-primary) !important; }
+[data-genre-theme="ninja-moon"] .gt-macro-inksoft-stroke { stroke: var(--nj-soft) !important; }
+[data-genre-theme="ninja-moon"] .gt-macro-subheader { background: var(--nj-subtle) !important; }
+[data-genre-theme="ninja-moon"] .gt-macro-track { background: var(--nj-track) !important; }
+[data-genre-theme="ninja-moon"] .tl-dot { border-color: var(--nj-surface) !important; background: var(--nj-accent) !important; }
+
+/* ---------- 푸터: 안개 낀 산속 마을 전경, 맨 위에 기와 띠 ---------- */
+[data-footer-theme="ninja-moon"] .gt-footer {
+  position: relative; isolation: isolate; padding-top: 44px; color: var(--nj-header-ink) !important; border-top: 0 !important;
+  background: linear-gradient(rgba(16, 24, 39, 0.25), rgba(16, 24, 39, 0.78)), url("../../../assets/genre/ninja-moon/footer-village.png") center bottom / cover no-repeat, var(--nj-header) !important;
+}
+[data-footer-theme="ninja-moon"] .gt-footer::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 22px; z-index: -1; pointer-events: none;
+  background: url("../../../assets/genre/ninja-moon/roof-band.png") center top / auto 100% repeat-x;
+}
+[data-footer-theme="ninja-moon"] .gt-footer .gt-footer-btn,
+[data-footer-theme="ninja-moon"] .gt-footer a,
+[data-footer-theme="ninja-moon"] .gt-footer span { color: var(--nj-header-ink) !important; }
+[data-footer-theme="ninja-moon"] .gt-footer-btn:hover { color: var(--nj-gold) !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-genre-theme="ninja-moon"] .gt-hero-title, [data-genre-theme="ninja-moon"] .gt-hero-fallback::after, [data-genre-theme="ninja-moon"] .gt-section-header::after { animation: none !important; }
+  [data-genre-theme="ninja-moon"] .gt-card, [data-genre-theme="ninja-moon"] .gt-page-card, [data-genre-theme="ninja-moon"] .gt-quicknav-btn, [data-genre-theme="ninja-moon"] .gt-btn-edit, [data-genre-theme="ninja-moon"] .gt-btn-del { transition: none !important; }
+  [data-genre-theme="ninja-moon"] .gt-card:hover, [data-genre-theme="ninja-moon"] .gt-page-card:hover { transform: none; }
+}
