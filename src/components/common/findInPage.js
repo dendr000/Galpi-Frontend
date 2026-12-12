@@ -3,6 +3,8 @@
 // 걸리지 않게 창을 숨기면 입력칸이 포커스를 잃어 한글 조합이 끊겼다. 그래서 문서의 글자 노드를 직접 훑어
 // 일치하는 범위(Range)를 모으고, 선택이나 포커스를 건드리지 않는 CSS Highlight 로 표시한다.
 
+import { openFoldAncestors } from '../../domains/macro/utils/openFoldAncestors';
+
 export const HIGHLIGHT_ALL = 'galpi-find';
 export const HIGHLIGHT_CURRENT = 'galpi-find-current';
 
@@ -64,5 +66,6 @@ export const applyHighlights = (ranges, currentIndex) => {
 // 현재 일치가 화면 가운데쯤 오도록 스크롤한다.
 export const scrollToMatch = (range) => {
   const el = range && range.startContainer && range.startContainer.parentElement;
+  if (el) openFoldAncestors(el);
   if (el && typeof el.scrollIntoView === 'function') el.scrollIntoView({ block: 'center', inline: 'nearest' });
 };

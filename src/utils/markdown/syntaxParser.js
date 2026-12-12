@@ -71,7 +71,8 @@ const gfmToWiki = (text) => {
         const isHeader = GFM_ROW.test(lines[i]) && !lines[i].trim().startsWith('||')
             && i + 1 < lines.length && GFM_SEP.test(lines[i + 1]) && lines[i + 1].includes('|');
         if (!isHeader) { out.push(lines[i]); continue; }
-        const toRow = (l) => `||${l.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map((c) => c.trim()).join('||')}||`;
+        // [[이름|표시글]] 백링크의 | 는 칸 구분이 아니므로 잠시 다른 글자로 바꿔 두고 칸을 나눈 뒤 되돌린다.
+        const toRow = (l) => `||${l.trim().replace(/\[\[[^\]\n]*\]\]/g, (m) => m.replace(/\|/g, '\uE050')).replace(/^\|/, '').replace(/\|$/, '').split('|').map((c) => c.trim().replace(/\uE050/g, '|')).join('||')}||`;
         out.push(toRow(lines[i]));
         i += 1; // 구분선은 버린다
         while (i + 1 < lines.length && GFM_ROW.test(lines[i + 1]) && !lines[i + 1].trim().startsWith('||')) {
@@ -215,8 +216,10 @@ export const parseWikiText = (text) => {
 
     // ★ 각주 [* 내용] 파서 강화 (멀티라인 감지 및 br 태그 치환으로 팝오버 줄바꿈 허용)
     let fnCount = 1;
-    preText = preText.replace(/\[\*([\s\S]*?)\]/g, (match, content) => {
+    // 내용 안의 [3] 같은 대괄호 한 겹은 허용한다. 앞 단계에서 만든 백링크, 색, 서식 태그는 말풍선에서 글자로 보이면 안 되므로 태그만 벗기고 글자는 남긴다.
+    preText = preText.replace(/\[\*((?:[^[\]]|\[[^[\]]*\])*)\]/g, (match, rawContent) => {
         const num = fnCount++;
+        const content = rawContent.replace(/<\/?(?:span|strong|em|del)\b[^>]*>/g, '');
         const escaped = content.trim().replace(/"/g, '&quot;').replace(/'/g, '&#39;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\n/g, '<br>');
         return `<sup class="wiki-footnote" data-content="${escaped}" style="cursor:help; color:var(--primary-color); font-weight:bold;">[${num}]</sup>`;
     });

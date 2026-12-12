@@ -26,6 +26,8 @@ const LOGTAB_CLOSE = '\uE011';
 const FOLD_OPEN = '\uE040';
 const FOLD_CLOSE = '\uE041';
 const FOLD_RE = new RegExp(`(?:<p>)?${FOLD_OPEN}(\\d+)${FOLD_CLOSE}(?:<\\/p>)?`, 'g');
+// 안쪽에 다른 [접기:] 가 없는 접기 하나(바깥 접기가 안쪽 접기의 닫는 표시를 가로채지 않게)
+const FOLD_INNER_RE = /\[접기:([^\]\n]*)\]((?:(?!\[접기:)[\s\S])*?)\[\/접기\]/g;
 const REL_OPEN = '\uE020';
 const REL_CLOSE = '\uE021';
 const REL_RE = new RegExp(`(?:<p>)?${REL_OPEN}(\\d+)${REL_CLOSE}(?:<\\/p>)?`, 'g');
@@ -102,28 +104,41 @@ ${REL_OPEN}${relations.length - 1}${REL_CLOSE}
   const logTabs = [];
   const folds = [];
   const wiki = shieldCode(parseWikiText(source), MD_CODE_RE);
-  const parsedText = wiki.restore(wiki.shielded
-    .replace(/\[로그탭:([^\]\n]*)\]([\s\S]*?)\[\/로그탭\]/g, (m, name, body) => {
-      logTabs.push({ name: name.trim(), body: wiki.restore(body) });
-      return `\n\n${LOGTAB_OPEN}${logTabs.length - 1}${LOGTAB_CLOSE}\n\n`;
-    })
-    .replace(/\[접기:([^\]\n]*)\]([\s\S]*?)\[\/접기\]/g, (m, head, body) => {
-      folds.push({ ...parseFoldHead(head), body: wiki.restore(body) });
-      return `\n\n${FOLD_OPEN}${folds.length - 1}${FOLD_CLOSE}\n\n`;
-    }));
+  // 접기는 안쪽 것부터 자리표시자로 바꿔 가며 겹쳐 쓴 접기도 풀리게 한다(코드 보호 상태의 글에서 처리).
+  const extractFolds = (text) => {
+    let cur = text;
+    for (let guard = 0; guard < 20; guard++) {
+      const next = cur.replace(FOLD_INNER_RE, (m, head, body) => {
+        folds.push({ ...parseFoldHead(head), body });
+        return `\n\n${FOLD_OPEN}${folds.length - 1}${FOLD_CLOSE}\n\n`;
+      });
+      if (next === cur) break;
+      cur = next;
+    }
+    return cur;
+  };
+  const withoutLogTabs = wiki.shielded.replace(/\[로그탭:([^\]\n]*)\]([\s\S]*?)\[\/로그탭\]/g, (m, name, body) => {
+    logTabs.push({ name: name.trim(), body: extractFolds(body) });
+    return `\n\n${LOGTAB_OPEN}${logTabs.length - 1}${LOGTAB_CLOSE}\n\n`;
+  });
+  const parsedText = wiki.restore(extractFolds(withoutLogTabs));
+  folds.forEach((f) => { f.body = wiki.restore(f.body); });
+  logTabs.forEach((t) => { t.body = wiki.restore(t.body); });
 
   let rawHtml = applyMacros(md.parse(parsedText), options);
   // 접기 블록은 로그탭 자리표시자를 품을 수 있으므로 로그탭보다 먼저 풀어 준다.
   const foldEnabled = options.foldEnabled !== false;
   const foldDefaultOpen = options.foldDefault === 'open';
-  rawHtml = rawHtml.replace(FOLD_RE, (m, i) => {
+  // 겹친 접기는 안쪽 것의 번호가 더 작으므로 바깥 본문을 그린 뒤 다시 풀면 순환 없이 끝난다.
+  const expandFolds = (html) => html.replace(FOLD_RE, (m, i) => {
     const f = folds[Number(i)];
     const open = f.mode === 'auto' ? foldDefaultOpen : f.mode === 'open';
-    return createFoldHtml(f.title, applyMacros(md.parse(f.body.trim()), options), { open, enabled: foldEnabled });
+    return createFoldHtml(f.title, expandFolds(applyMacros(md.parse(f.body.trim()), options)), { open, enabled: foldEnabled });
   });
+  rawHtml = expandFolds(rawHtml);
   rawHtml = rawHtml.replace(LOGTAB_RE, (m, i) => {
     const tab = logTabs[Number(i)];
-    return createLogTabHtml(tab.name, applyMacros(md.parse(tab.body.trim()), options), true);
+    return createLogTabHtml(tab.name, expandFolds(applyMacros(md.parse(tab.body.trim()), options)), true);
   });
 
   rawHtml = rawHtml.replace(REL_RE, (m, i) => createRelationGraphHtml(relations[Number(i)].trim()));

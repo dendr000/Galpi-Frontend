@@ -6,6 +6,7 @@ import { Menu, Edit3 } from 'lucide-react';
 import styles from '../../pages/WorkDetail/WorkDetail.module.css';
 import Icon from '../../components/common/icons/Icon';
 import { requestFoldAll } from '../macro/hooks/foldEvents';
+import { openFoldAncestors } from '../macro/utils/openFoldAncestors';
 
 const foldBtnStyle = { padding: '3px 8px', fontSize: '11px', fontWeight: 900, whiteSpace: 'nowrap', background: 'var(--table-bg-alt)', color: 'var(--text-secondary)', border: '1px solid var(--border-color)', borderRadius: '4px', cursor: 'pointer' };
 
@@ -76,6 +77,7 @@ const FloatingToc = ({ workId, pageId, activePage, tocList = [], docked = false,
                       e.preventDefault();
                       const targetEl = document.getElementById(t.targetId);
                       if (targetEl) {
+                        openFoldAncestors(targetEl);
                         targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
                       } else {
                         console.error("DOM 타겟을 찾을 수 없습니다: " + t.targetId);
