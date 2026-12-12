@@ -129,6 +129,18 @@ export const createSpoilerHtml = (content) => {
   return `<span class="galpi-spoiler" style="background:#111111; color:#111111; cursor:pointer; padding:2px 6px; border-radius:4px; font-weight:bold; transition:color 0.3s ease;" tabindex="0" role="button" title="마우스를 올리거나 눌러서 스포일러 확인">${content}</span>`;
 };
 
+const escapeText = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+// 접기 블록. enabled 가 false 면 접지 않고 제목과 내용을 항상 펼쳐 둔다(설정에서 접기 기능을 끈 경우).
+// 켜져 있으면 브라우저 기본 details 로 만들어 JS 없이도(공개용 내보내기 파일에서도) 접고 펼 수 있다.
+export const createFoldHtml = (title, innerHtml, { open = false, enabled = true } = {}) => {
+  const safeTitle = escapeText(title || '접기');
+  if (!enabled) {
+    return `<div class="galpi-fold galpi-fold-flat gt-macro-box"><div class="galpi-fold-title gt-macro-ink"><span>${safeTitle}</span></div><div class="galpi-fold-body">${innerHtml}</div></div>`;
+  }
+  return `<details class="galpi-fold gt-macro-box"${open ? ' open' : ''}><summary class="galpi-fold-title gt-macro-ink">${iconHtml('chevron-right', 'galpi-fold-arrow')}<span>${safeTitle}</span></summary><div class="galpi-fold-body">${innerHtml}</div></details>`;
+};
+
 export const createTabHtml = (innerText) => {
   return `<div class="galpi-ext-placeholder gt-macro-box gt-macro-accent" style="padding:15px; background:var(--surface-color); border:1px solid var(--primary-color); border-radius:8px; color:var(--primary-color); font-weight:bold; font-size:13px; text-align:center; margin:15px 0;">${iconHtml('list', 'gi-lead')}인라인 탭 컨테이너는 React Viewer 전용 모드에서 렌더링됩니다.</div>`;
 };

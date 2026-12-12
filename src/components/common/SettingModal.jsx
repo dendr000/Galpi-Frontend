@@ -7,7 +7,7 @@ import { AUTO_SAVE_OPTIONS } from '../../pages/Editor/hooks/autoSaveDelay';
 
 const SettingModal = ({ isOpen, onClose }) => {
   const [activeTab, setActiveTab] = useState('appearance');
-  const { fontSize, lineHeight, fontFamily, layoutWidth, isCustomCursor, cursorColor, isStarryBackground, autoSaveInterval, bossKey, blindTheme, updateSetting } = useSettingStore();
+  const { fontSize, lineHeight, fontFamily, layoutWidth, isCustomCursor, cursorColor, isStarryBackground, foldEnabled, foldDefault, autoSaveInterval, bossKey, blindTheme, updateSetting } = useSettingStore();
 
   if (!isOpen) return null;
 
@@ -147,6 +147,37 @@ const SettingModal = ({ isOpen, onClose }) => {
                   </label>
                   <div style={{ fontSize: '12.5px', color: 'var(--text-secondary)', marginTop: '10px', marginLeft: '26px', lineHeight: '1.5' }}>
                     작품 분류와 상관없이 사이트 전체 배경에 별이 위로 떠오르며 반짝입니다.
+                  </div>
+                </div>
+
+                {/* 본문 [접기:제목] 블록 설정 */}
+                <div style={{ padding: '18px', background: 'var(--bg-color)', borderRadius: '8px', border: '1px solid var(--border-color)' }}>
+                  <label style={{ display: 'flex', alignItems: 'center', gap: '10px', fontWeight: 'bold', fontSize: '14px', color: 'var(--text-primary)', cursor: 'pointer' }}>
+                    <input
+                      type="checkbox"
+                      checked={foldEnabled}
+                      onChange={e => updateSetting('foldEnabled', e.target.checked)}
+                      style={{ accentColor: 'var(--primary-color)', width: '16px', height: '16px', cursor: 'pointer', margin: 0 }}
+                    />
+                    본문 접기 블록 사용
+                  </label>
+                  <div style={{ fontSize: '12.5px', color: 'var(--text-secondary)', marginTop: '10px', marginLeft: '26px', lineHeight: '1.5' }}>
+                    끄면 [접기:제목] 블록이 접히지 않고 내용이 항상 펼쳐서 보입니다.
+                  </div>
+                  <label style={{ display: 'flex', alignItems: 'center', gap: '10px', marginTop: '14px', marginLeft: '26px', fontWeight: 'bold', fontSize: '13px', color: foldEnabled ? 'var(--text-primary)' : 'var(--text-secondary)' }}>
+                    처음 상태
+                    <select
+                      style={{ ...inputStyle, padding: '6px 10px', width: 'auto' }}
+                      value={foldDefault}
+                      disabled={!foldEnabled}
+                      onChange={e => updateSetting('foldDefault', e.target.value)}
+                    >
+                      <option value="closed">접힌 채로</option>
+                      <option value="open">펼친 채로</option>
+                    </select>
+                  </label>
+                  <div style={{ fontSize: '12.5px', color: 'var(--text-secondary)', marginTop: '8px', marginLeft: '26px', lineHeight: '1.5' }}>
+                    글에서 [접기:제목:펼침] 처럼 따로 정한 블록은 이 설정과 상관없이 글대로 보입니다.
                   </div>
                 </div>
               </div>

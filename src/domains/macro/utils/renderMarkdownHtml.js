@@ -14,6 +14,7 @@ import {
   createSpoilerHtml,
   createAlignmentChartHtml,
   createLogTabHtml,
+  createFoldHtml,
 } from './macroGenerators';
 import { processMarkdownHtml } from './htmlProcessor';
 
@@ -22,6 +23,9 @@ const md = new Marked({ breaks: true, tokenizer: { del() { return undefined; } }
 
 const LOGTAB_OPEN = '\uE010';
 const LOGTAB_CLOSE = '\uE011';
+const FOLD_OPEN = '\uE040';
+const FOLD_CLOSE = '\uE041';
+const FOLD_RE = new RegExp(`(?:<p>)?${FOLD_OPEN}(\\d+)${FOLD_CLOSE}(?:<\\/p>)?`, 'g');
 const REL_OPEN = '\uE020';
 const REL_CLOSE = '\uE021';
 const REL_RE = new RegExp(`(?:<p>)?${REL_OPEN}(\\d+)${REL_CLOSE}(?:<\\/p>)?`, 'g');
@@ -71,7 +75,15 @@ const buildFootnoteList = (html) => {
   return `<div class="galpi-footnote-list"><div class="galpi-footnote-title">각주</div><ol>${items.join('')}</ol></div>`;
 };
 
+// [접기:제목] 또는 [접기:제목:펼침] / [접기:제목:접힘]. 마지막 칸이 펼침/접힘이면 그 블록만 기본 상태를 직접 정한다.
+const parseFoldHead = (head) => {
+  const m = head.match(/^(.*):\s*(펼침|접힘)\s*$/);
+  if (m) return { title: m[1].trim(), mode: m[2] === '펼침' ? 'open' : 'closed' };
+  return { title: head.trim(), mode: 'auto' };
+};
+
 // options: { workTitle, charExt } 대화 매크로의 아바타 이미지 주소를 만들 때 쓴다.
+// options.foldEnabled(기본 true): false 면 접기 블록을 접지 않고 펼쳐 둔다. options.foldDefault('closed'|'open', 기본 'closed'): 글에서 따로 정하지 않은 블록의 처음 상태.
 export const renderMarkdownHtml = (rawText, startH1 = 1, options = {}) => {
   if (!rawText) return '';
 
@@ -88,13 +100,27 @@ ${REL_OPEN}${relations.length - 1}${REL_CLOSE}
 
   // 로그탭은 본문을 따로 마크다운으로 바꿔서(굵게, 색, 링크, 표, 줄바꿈 유지) 끼워 넣는다.
   const logTabs = [];
+  const folds = [];
   const wiki = shieldCode(parseWikiText(source), MD_CODE_RE);
-  const parsedText = wiki.restore(wiki.shielded.replace(/\[로그탭:([^\]\n]*)\]([\s\S]*?)\[\/로그탭\]/g, (m, name, body) => {
-    logTabs.push({ name: name.trim(), body: wiki.restore(body) });
-    return `\n\n${LOGTAB_OPEN}${logTabs.length - 1}${LOGTAB_CLOSE}\n\n`;
-  }));
+  const parsedText = wiki.restore(wiki.shielded
+    .replace(/\[로그탭:([^\]\n]*)\]([\s\S]*?)\[\/로그탭\]/g, (m, name, body) => {
+      logTabs.push({ name: name.trim(), body: wiki.restore(body) });
+      return `\n\n${LOGTAB_OPEN}${logTabs.length - 1}${LOGTAB_CLOSE}\n\n`;
+    })
+    .replace(/\[접기:([^\]\n]*)\]([\s\S]*?)\[\/접기\]/g, (m, head, body) => {
+      folds.push({ ...parseFoldHead(head), body: wiki.restore(body) });
+      return `\n\n${FOLD_OPEN}${folds.length - 1}${FOLD_CLOSE}\n\n`;
+    }));
 
   let rawHtml = applyMacros(md.parse(parsedText), options);
+  // 접기 블록은 로그탭 자리표시자를 품을 수 있으므로 로그탭보다 먼저 풀어 준다.
+  const foldEnabled = options.foldEnabled !== false;
+  const foldDefaultOpen = options.foldDefault === 'open';
+  rawHtml = rawHtml.replace(FOLD_RE, (m, i) => {
+    const f = folds[Number(i)];
+    const open = f.mode === 'auto' ? foldDefaultOpen : f.mode === 'open';
+    return createFoldHtml(f.title, applyMacros(md.parse(f.body.trim()), options), { open, enabled: foldEnabled });
+  });
   rawHtml = rawHtml.replace(LOGTAB_RE, (m, i) => {
     const tab = logTabs[Number(i)];
     return createLogTabHtml(tab.name, applyMacros(md.parse(tab.body.trim()), options), true);

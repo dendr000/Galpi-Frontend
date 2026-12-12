@@ -3,6 +3,14 @@ export const MACRO_STYLE_CSS = `
         .galpi-footnote-list { margin: 28px 0 8px; padding-top: 12px; border-top: 1px solid var(--border-color); font-size: 13px; color: var(--text-secondary); }
         .galpi-footnote-title { font-weight: 900; margin-bottom: 6px; color: var(--text-primary); }
         .galpi-footnote-list ol { margin: 0; padding-left: 1.6em; line-height: 1.7; }
+        .galpi-fold { margin: 14px 0; border: 1px solid var(--border-color); border-radius: 8px; background: var(--surface-color); overflow: hidden; }
+        .galpi-fold-title { display: flex; align-items: center; gap: 6px; padding: 9px 14px; font-weight: 900; font-size: 14px; color: var(--text-primary); background: var(--table-bg-alt); cursor: pointer; list-style: none; user-select: none; }
+        .galpi-fold-title::-webkit-details-marker { display: none; }
+        .galpi-fold-flat > .galpi-fold-title { cursor: default; }
+        .galpi-fold-arrow { display: inline-flex; transition: transform .15s ease; }
+        .galpi-fold[open] > .galpi-fold-title .galpi-fold-arrow { transform: rotate(90deg); }
+        .galpi-fold[open] > .galpi-fold-title { border-bottom: 1px solid var(--border-color); }
+        .galpi-fold-body { padding: 4px 16px 10px; }
         .gt-table-long { max-height: 70vh; overflow: auto !important; }
         .gt-table-long tr:first-child > th { position: sticky; top: 0; z-index: 1; }
         .wiki-footnote { position: relative; display: inline-block; transition: background-color 0.2s; cursor: help; color: var(--primary-color); font-weight: bold; }

@@ -5,6 +5,7 @@ import { isColorKey } from './syntaxParser';
 
 const PAIRS = [
   { open: /\[로그탭:/g, close: /\[\/로그탭\]/g, openLabel: '[로그탭:이름]', closeLabel: '[/로그탭]' },
+  { open: /\[접기:/g, close: /\[\/접기\]/g, openLabel: '[접기:제목]', closeLabel: '[/접기]' },
   { open: /\[스포일러\]/g, close: /\[\/스포일러\]/g, openLabel: '[스포일러]', closeLabel: '[/스포일러]' },
   { open: /\[대화:/g, close: /\[\/대화\]/g, openLabel: '[대화: 이름:]', closeLabel: '[/대화]' },
   { open: /\[우대화:/g, close: /\[\/우대화\]/g, openLabel: '[우대화: 이름:]', closeLabel: '[/우대화]' },

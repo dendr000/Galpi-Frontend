@@ -1,5 +1,6 @@
 // src/domains/macro/MarkdownRenderer.jsx
 import React, { useMemo, useRef } from 'react';
+import useSettingStore from '../../store/useSettingStore';
 import { renderMarkdownHtml } from './utils/renderMarkdownHtml';
 import { useFootnoteTooltip } from './hooks/useFootnoteTooltip';
 import { useHeadingFold } from './hooks/useHeadingFold';
@@ -9,7 +10,13 @@ import { useCodeCopyButtons } from './hooks/useCodeCopyButtons';
 const MarkdownRenderer = ({ rawText, onNodeClick, startH1 = 1, workTitle, charExt }) => {
   const containerRef = useRef(null);
 
-  const renderedHtml = useMemo(() => renderMarkdownHtml(rawText, startH1, { workTitle, charExt }), [rawText, startH1, workTitle, charExt]);
+  const foldEnabled = useSettingStore((s) => s.foldEnabled);
+  const foldDefault = useSettingStore((s) => s.foldDefault);
+
+  const renderedHtml = useMemo(
+    () => renderMarkdownHtml(rawText, startH1, { workTitle, charExt, foldEnabled, foldDefault }),
+    [rawText, startH1, workTitle, charExt, foldEnabled, foldDefault]
+  );
 
   useFootnoteTooltip();
   useHeadingFold(containerRef, [renderedHtml]);
