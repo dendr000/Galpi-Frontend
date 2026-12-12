@@ -20,6 +20,8 @@ export const GENRE_THEME_GROUPS = [
   { keywords: ['아카데미', '마법학원', '마법학교', '학원판타지'], themes: ['academy-magic', 'academy-knight', 'academy-twin', 'academy-species', 'academy-ability', 'academy-drill', 'academy-atlas'] },
   // 닌자(시노비) — 월영 하나로 시작. 분류에 '닌자'가 들어가면 자동 추천된다.
   { keywords: ['닌자', '시노비', '쿠노이치', '인술'], themes: ['ninja-moon'] },
+  // 미션·퀘스트 — 눈앞에 뜨는 시스템창. 분류에 '미션'이나 '퀘스트' 등이 들어가면 자동 추천된다.
+  { keywords: ['미션', '퀘스트', '의뢰', '업적', '시스템', '시스템물'], themes: ['mission-system'] },
 ];
 
 export const THEME_LABELS = {
@@ -54,6 +56,7 @@ export const THEME_LABELS = {
   'academy-drill': '아카데미 · 철익 훈련록',
   'academy-atlas': '아카데미 · 성도서원',
   'ninja-moon': '닌자 · 월영',
+  'mission-system': '미션 · 시스템창',
 };
 
 // 이 작품 분류에서 순환 가능한 테마 값 목록 ('auto' 포함, 매칭 없으면 빈 배열)

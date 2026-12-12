@@ -1,0 +1,240 @@
+/* Copyright (c) dendr000. MIT License. */
+/* 파일 위치: src/pages/WorkDetail/themes/mission-system.css */
+/* 미션·퀘스트 — 시스템창. 웹툰·웹소설 주인공 눈앞에 뜨는 푸른 시스템창을 어두운 반투명 유리판으로 옮겼다.
+   ChatGPT 시안(미션/답변.md)의 색 토큰·움직임 명세를 따르고, 조각(모서리 브래킷, 마름모 문양, 사선, 랭크 프레임, 창 컨트롤, 픽셀 파편)은
+   공유 대화의 SVG 를 그대로 src/assets/genre/mission-system/ 에 옮겨 CSS 배경으로 쓴다. 조각이 안 불러와져도 글자와 칸은 그대로 읽힌다.
+   이 테마는 항상 어두운 시스템창 하나로 고정 — 라이트/다크 토글과 무관하게 동일하다(헌터 · 게이트 시스템과 같은 방식). */
+
+[data-genre-theme="mission-system"], [data-footer-theme="mission-system"] {
+  --sy-bg: #0b111c; --sy-shell: #101927; --sy-surface: #142133; --sy-raised: #1b2c42;
+  --sy-border: #405874; --sy-divider: #2a3c53;
+  --sy-ink: #e8f1fc; --sy-soft: #a5b9d0;
+  --sy-accent: #83ddf4; --sy-accent2: #a9b9ff; --sy-success: #82e6b2; --sy-failure: #ffa5af; --sy-warning: #f5d28d;
+  --sy-focus: #d3edff; --sy-on-accent: #102332;
+  --sy-btn: #1a2a3d; --sy-btn-edge: #536d89; --sy-btn-hover: #254862; --sy-btn-press: #0b1725;
+  --sy-dis-bg: #142030; --sy-dis-ink: #9cafc4; --sy-quote-bg: #18223d;
+  --sy-font: 'Noto Sans KR', 'Gothic A1', sans-serif;
+}
+
+/* 조각을 얹을 요소는 위치 기준과 쌓임 맥락을 갖는다 */
+[data-genre-theme="mission-system"] .gt-hero,
+[data-genre-theme="mission-system"] .gt-card,
+[data-genre-theme="mission-system"] .gt-infobox,
+[data-genre-theme="mission-system"] .gt-page-card,
+[data-genre-theme="mission-system"] .gt-section-header,
+[data-genre-theme="mission-system"] .gt-quicknav-btn,
+[data-genre-theme="mission-system"] .gt-btn-edit,
+[data-genre-theme="mission-system"] .gt-btn-del { position: relative; isolation: isolate; }
+
+/* ---------- 바탕: 어두운 공간에 옅은 기하 격자. 네 모서리를 비스듬히 절삭한다 ---------- */
+[data-genre-theme="mission-system"] {
+  position: relative; color: var(--sy-ink); font-family: var(--sy-font);
+  background-color: var(--sy-bg) !important;
+  background-image:
+    linear-gradient(rgba(131, 221, 244, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(131, 221, 244, 0.045) 1px, transparent 1px) !important;
+  background-size: 32px 32px;
+  padding: 24px !important;
+  /* overflow:hidden 대신 clip-path — sticky 자손(우측 인포박스)의 스크롤 컨테이닝 블록이 되는 걸 막는다 */
+  clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
+}
+
+/* ---------- 표지: 시스템창 한 장. 머리 띠에 [ 시스템 ] 표식과 창 컨트롤, 네 모서리 브래킷 ---------- */
+[data-genre-theme="mission-system"] .gt-hero {
+  border: 1px solid var(--sy-border) !important; border-radius: 3px !important; box-shadow: none !important; overflow: hidden;
+}
+/* 모서리 브래킷은 표지(사진 있음·없음 모두)에 같은 모습으로 얹는다 */
+[data-genre-theme="mission-system"] .gt-hero::after {
+  content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none;
+  background:
+    url("../../../assets/genre/mission-system/corner-tl.svg") left top / 22px 22px no-repeat,
+    url("../../../assets/genre/mission-system/corner-tr.svg") right top / 22px 22px no-repeat,
+    url("../../../assets/genre/mission-system/corner-bl.svg") left bottom / 22px 22px no-repeat,
+    url("../../../assets/genre/mission-system/corner-br.svg") right bottom / 22px 22px no-repeat;
+}
+[data-genre-theme="mission-system"] .gt-hero-title {
+  font-family: var(--sy-font) !important; font-weight: 700; letter-spacing: -0.01em;
+  animation: syTitleIn .28s ease-out both;
+}
+@keyframes syTitleIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+/* 사진이 있는 표지: 제목은 밝게, 사진 위가 어두워지도록 한 겹 */
+[data-genre-theme="mission-system"] .gt-hero:not(.gt-hero-fallback) .gt-hero-title { color: var(--sy-ink) !important; text-shadow: 0 1px 8px rgba(11, 17, 28, 0.85); }
+
+/* 사진이 없는 표지: 시스템창. 중앙에서 위아래로 펼쳐지며 나타난다(320ms) */
+[data-genre-theme="mission-system"] .gt-hero-fallback {
+  background: linear-gradient(180deg, var(--sy-raised) 0%, var(--sy-surface) 100%) !important;
+  padding: 52px 32px 24px !important; color: var(--sy-ink) !important;
+  animation: syOpen .32s ease-out both;
+}
+@keyframes syOpen { from { opacity: 0; clip-path: inset(50% 0 50% 0); } to { opacity: 1; clip-path: inset(0 0 0 0); } }
+[data-genre-theme="mission-system"] .gt-hero-fallback .gt-hero-title { color: var(--sy-ink) !important; }
+[data-genre-theme="mission-system"] .gt-hero-fallback::before {
+  content: "[ 시스템 ]"; position: absolute; left: 0; right: 0; top: 0; height: 30px; z-index: 2; pointer-events: none;
+  display: flex; align-items: center; padding: 0 16px; box-sizing: border-box;
+  font: 600 13px/1 var(--sy-font); letter-spacing: 0.14em; color: var(--sy-accent);
+  background:
+    url("../../../assets/genre/mission-system/window-controls.svg") right 30px center / 54px 14px no-repeat,
+    rgba(131, 221, 244, 0.08);
+  border-bottom: 1px solid var(--sy-divider);
+}
+/* 가장자리가 디지털로 부서지는 픽셀 파편과 사선 무늬는 글자 뒤쪽 오른쪽 아래에만 둔다 */
+[data-genre-theme="mission-system"] .gt-hero-fallback::after {
+  content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; /* 테마 갤러리 견본처럼 .gt-hero 없이 쓰여도 보이게 */
+  background:
+    url("../../../assets/genre/mission-system/corner-tl.svg") left top / 22px 22px no-repeat,
+    url("../../../assets/genre/mission-system/corner-tr.svg") right top / 22px 22px no-repeat,
+    url("../../../assets/genre/mission-system/corner-bl.svg") left bottom / 22px 22px no-repeat,
+    url("../../../assets/genre/mission-system/corner-br.svg") right bottom / 22px 22px no-repeat,
+    url("../../../assets/genre/mission-system/fragments.svg") right 30px bottom 14px / 64px 64px no-repeat,
+    url("../../../assets/genre/mission-system/diagonal.svg") right 108px bottom 0 / 96px 96px no-repeat;
+}
+[data-genre-theme="mission-system"] .gt-hero-fallback .wiki-btn {
+  border: 1px solid var(--sy-btn-edge) !important; color: var(--sy-ink) !important; background: var(--sy-btn) !important; border-radius: 3px !important;
+}
+
+/* ---------- 분류·태그: 가는 청색 윤곽의 작은 칩 ---------- */
+[data-genre-theme="mission-system"] .gt-category { background: var(--sy-surface) !important; border: 1px solid var(--sy-border) !important; border-radius: 3px !important; }
+[data-genre-theme="mission-system"] .gt-category > :first-child { background: var(--sy-raised) !important; color: var(--sy-accent) !important; font-weight: 700; }
+[data-genre-theme="mission-system"] .gt-section-select { background: var(--sy-surface) !important; border: 1px solid var(--sy-border) !important; color: var(--sy-ink) !important; border-radius: 3px !important; }
+[data-genre-theme="mission-system"] .gt-tag {
+  background: rgba(131, 221, 244, 0.1) !important; border: 1px solid rgba(131, 221, 244, 0.45) !important; color: var(--sy-accent) !important;
+  border-radius: 2px !important; font-weight: 600; font-size: 12px; padding: 3px 10px !important; letter-spacing: 0.02em;
+}
+
+/* ---------- 섹션 제목: 마름모 표식 + 제목, 오른쪽 끝에 사선 무늬 ---------- */
+[data-genre-theme="mission-system"] .gt-section-header { border-bottom: 1px solid var(--sy-divider) !important; padding-bottom: 10px; }
+[data-genre-theme="mission-system"] .gt-section-header::after {
+  content: ""; position: absolute; right: 0; bottom: 0; width: 72px; height: 22px; z-index: -1; pointer-events: none; opacity: 0.8;
+  background: url("../../../assets/genre/mission-system/diagonal.svg") right bottom / auto 100% no-repeat;
+}
+[data-genre-theme="mission-system"] .gt-section-title { font-family: var(--sy-font) !important; font-weight: 700 !important; color: var(--sy-ink) !important; display: inline-flex; align-items: center; gap: 10px; }
+[data-genre-theme="mission-system"] .gt-section-title::before {
+  content: ""; flex: none; width: 22px; height: 22px;
+  background: url("../../../assets/genre/mission-system/marker.svg") center / contain no-repeat;
+  animation: syMarkIn .28s ease-out both;
+}
+@keyframes syMarkIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+[data-genre-theme="mission-system"] .gt-relation-group { background: var(--sy-surface) !important; border: 1px solid var(--sy-border) !important; border-radius: 3px !important; }
+[data-genre-theme="mission-system"] .gt-relation-header { background: var(--sy-raised) !important; color: var(--sy-accent) !important; font-family: var(--sy-font); font-weight: 700; padding: 10px 18px !important; border-bottom: 1px solid var(--sy-divider); }
+[data-genre-theme="mission-system"] .gt-relation-header span { color: var(--sy-soft) !important; }
+
+/* ---------- 빠른 이동·버튼: 기본 / 호버 / 눌림 / 포커스 / 비활성의 다섯 상태(시안 SVG 값 그대로) ---------- */
+[data-genre-theme="mission-system"] .gt-quicknav { background: transparent !important; border-color: transparent !important; }
+[data-genre-theme="mission-system"] .gt-quicknav-btn {
+  background: var(--sy-btn) !important; border: 1px solid var(--sy-btn-edge) !important; border-radius: 3px !important; color: var(--sy-ink) !important;
+  font-family: var(--sy-font); font-weight: 600; transition: background .15s ease, border-color .15s ease, color .15s ease, transform .15s ease;
+}
+[data-genre-theme="mission-system"] .gt-btn-edit {
+  background: var(--sy-accent) !important; border: 1px solid var(--sy-accent) !important; border-radius: 3px !important; color: var(--sy-on-accent) !important;
+  font-family: var(--sy-font); font-weight: 700; transition: background .15s ease, border-color .15s ease, color .15s ease, transform .15s ease;
+}
+[data-genre-theme="mission-system"] .gt-btn-del {
+  background: transparent !important; border: 1px solid var(--sy-failure) !important; border-radius: 3px !important; color: var(--sy-failure) !important;
+  font-family: var(--sy-font); font-weight: 600; transition: background .15s ease, border-color .15s ease, color .15s ease, transform .15s ease;
+}
+[data-genre-theme="mission-system"] .gt-quicknav-btn:hover { background: var(--sy-btn-hover) !important; border-color: var(--sy-accent) !important; color: var(--sy-ink) !important; }
+[data-genre-theme="mission-system"] .gt-btn-edit:hover { background: var(--sy-focus) !important; border-color: var(--sy-focus) !important; }
+[data-genre-theme="mission-system"] .gt-btn-del:hover { background: rgba(255, 165, 175, 0.12) !important; }
+[data-genre-theme="mission-system"] .gt-quicknav-btn:active,
+[data-genre-theme="mission-system"] .gt-btn-edit:active,
+[data-genre-theme="mission-system"] .gt-btn-del:active { background: var(--sy-btn-press) !important; border-color: var(--sy-accent) !important; color: var(--sy-accent) !important; transform: translateY(1px) scale(0.98); }
+[data-genre-theme="mission-system"] .gt-quicknav-btn:focus-visible,
+[data-genre-theme="mission-system"] .gt-btn-edit:focus-visible,
+[data-genre-theme="mission-system"] .gt-btn-del:focus-visible { outline: 2px solid var(--sy-focus); outline-offset: 2px; }
+[data-genre-theme="mission-system"] .gt-quicknav-btn:disabled,
+[data-genre-theme="mission-system"] .gt-btn-edit:disabled,
+[data-genre-theme="mission-system"] .gt-btn-del:disabled { background: var(--sy-dis-bg) !important; border-color: var(--sy-border) !important; color: var(--sy-dis-ink) !important; }
+
+/* ---------- 인물 카드·인포박스·문서 카드: 어두운 유리 카드. 위쪽 강조선, 올리면 테두리와 선이 밝아진다(180ms) ---------- */
+[data-genre-theme="mission-system"] .gt-card,
+[data-genre-theme="mission-system"] .gt-page-card,
+[data-genre-theme="mission-system"] .gt-infobox {
+  background: var(--sy-surface) !important; border: 1px solid var(--sy-border) !important; border-radius: 3px !important; box-shadow: none !important; height: auto !important;
+  transition: background .18s ease, border-color .18s ease;
+}
+[data-genre-theme="mission-system"] .gt-card::before,
+[data-genre-theme="mission-system"] .gt-page-card::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; z-index: 2; pointer-events: none;
+  background: linear-gradient(90deg, var(--sy-accent), transparent 70%); opacity: 0.45; transition: opacity .18s ease;
+}
+[data-genre-theme="mission-system"] .gt-card:hover,
+[data-genre-theme="mission-system"] .gt-page-card:hover { background: var(--sy-raised) !important; border-color: var(--sy-accent) !important; }
+[data-genre-theme="mission-system"] .gt-card:hover::before,
+[data-genre-theme="mission-system"] .gt-page-card:hover::before { opacity: 1; }
+/* 인물 카드 오른쪽 위: 랭크 프레임(양쪽 모서리를 절삭한 틀) */
+[data-genre-theme="mission-system"] .gt-card::after {
+  content: ""; position: absolute; top: 6px; right: 6px; width: 24px; height: 24px; z-index: 2; pointer-events: none;
+  background: url("../../../assets/genre/mission-system/rank-frame.svg") center / contain no-repeat;
+}
+[data-genre-theme="mission-system"] .gt-card-img { border-radius: 2px !important; }
+[data-genre-theme="mission-system"] .gt-card h4 { font-family: var(--sy-font) !important; font-weight: 700; color: var(--sy-ink) !important; }
+[data-genre-theme="mission-system"] .gt-card h4 span { color: var(--sy-warning) !important; }
+[data-genre-theme="mission-system"] .gt-card > div:last-child > div span:first-child { color: var(--sy-soft) !important; }
+[data-genre-theme="mission-system"] .gt-card > div:last-child > div span:last-child { color: var(--sy-ink) !important; font-weight: 700 !important; }
+/* 정보 상자 머리글은 한 단계 밝은 유리 띠, 오른쪽 위에 마름모 문양 */
+[data-genre-theme="mission-system"] .gt-infobox { overflow: hidden; }
+[data-genre-theme="mission-system"] .gt-infobox-title {
+  font-family: var(--sy-font); font-weight: 700; background: var(--sy-raised) !important; color: var(--sy-accent) !important; border-bottom: 1px solid var(--sy-divider);
+}
+[data-genre-theme="mission-system"] .gt-infobox::after {
+  content: ""; position: absolute; top: 4px; right: 6px; width: 26px; height: 26px; z-index: 2; pointer-events: none; opacity: 0.8;
+  background: url("../../../assets/genre/mission-system/sigil.svg") center / contain no-repeat;
+}
+[data-genre-theme="mission-system"] .gt-infobox-image { border-bottom-color: var(--sy-divider) !important; }
+[data-genre-theme="mission-system"] .gt-infobox-desc { background: transparent !important; color: var(--sy-soft) !important; border-top-color: var(--sy-divider) !important; }
+[data-genre-theme="mission-system"] .gt-page-count { color: var(--sy-soft) !important; }
+[data-genre-theme="mission-system"] .gt-page-title { font-family: var(--sy-font) !important; font-weight: 700 !important; color: var(--sy-ink) !important; }
+[data-genre-theme="mission-system"] .gt-page-desc { color: var(--sy-soft) !important; }
+[data-genre-theme="mission-system"] .gt-page-empty { background: var(--sy-shell) !important; border: 1px dashed var(--sy-border) !important; color: var(--sy-soft) !important; border-radius: 3px !important; }
+
+/* ---------- 표: 머리글은 한 단계 밝은 유리에 청색 글자, 한 줄 걸러 어두운 줄무늬 ---------- */
+[data-genre-theme="mission-system"] .gt-table { background: var(--sy-surface) !important; box-shadow: 0 0 0 1px var(--sy-border) !important; }
+[data-genre-theme="mission-system"] .gt-table th { background: var(--sy-raised) !important; color: var(--sy-accent) !important; border-color: var(--sy-divider) !important; font-weight: 700 !important; }
+[data-genre-theme="mission-system"] .gt-table td { color: var(--sy-ink) !important; border-color: var(--sy-divider) !important; }
+[data-genre-theme="mission-system"] .gt-table tr:nth-child(even) td { background: var(--sy-shell) !important; }
+[data-genre-theme="mission-system"] .gt-infobox-table th { background: var(--sy-shell) !important; color: var(--sy-soft) !important; border-color: var(--sy-divider) !important; font-weight: 700 !important; }
+[data-genre-theme="mission-system"] .gt-infobox-table td { color: var(--sy-ink) !important; border-color: var(--sy-divider) !important; }
+
+/* ---------- 문서 본문·인용: 인용문은 연한 보라청(보조 강조색) ---------- */
+[data-genre-theme="mission-system"] .md-box { background: transparent !important; border-color: var(--sy-divider) !important; }
+[data-genre-theme="mission-system"] .markdown-body { color: var(--sy-ink); font-family: var(--sy-font); }
+[data-genre-theme="mission-system"] .markdown-body a { color: var(--sy-accent); }
+[data-genre-theme="mission-system"] .markdown-body h1,
+[data-genre-theme="mission-system"] .markdown-body h2 { font-family: var(--sy-font) !important; font-weight: 700 !important; color: var(--sy-ink) !important; border-color: var(--sy-divider) !important; }
+[data-genre-theme="mission-system"] .md-h1 { border-color: var(--sy-accent) !important; color: var(--sy-ink) !important; }
+[data-genre-theme="mission-system"] .galpi-ext-quote {
+  background: var(--sy-quote-bg) !important; color: var(--sy-ink) !important; border: 0 !important; border-left: 3px solid var(--sy-accent2) !important;
+  border-radius: 0 3px 3px 0 !important; box-shadow: none !important; padding: 12px 18px !important;
+}
+
+/* ---------- 매크로 위젯(스탯, 게이지, 매트릭스, 연표, 관계도) ---------- */
+[data-genre-theme="mission-system"] .gt-macro-box { background: var(--sy-surface) !important; border-color: var(--sy-border) !important; fill: var(--sy-surface) !important; }
+[data-genre-theme="mission-system"] .gt-macro-line { stroke: var(--sy-divider) !important; border-color: var(--sy-divider) !important; }
+[data-genre-theme="mission-system"] .gt-macro-ink { color: var(--sy-ink) !important; fill: var(--sy-ink) !important; font-family: var(--sy-font); }
+[data-genre-theme="mission-system"] .gt-macro-ink-soft { color: var(--sy-soft) !important; fill: var(--sy-soft) !important; stroke: var(--sy-soft) !important; }
+[data-genre-theme="mission-system"] .gt-macro-accent { color: var(--sy-accent) !important; fill: var(--sy-accent) !important; stroke: var(--sy-accent) !important; border-color: var(--sy-accent) !important; }
+[data-genre-theme="mission-system"] .gt-macro-accent-bg { background: var(--sy-accent) !important; color: var(--sy-on-accent) !important; }
+[data-genre-theme="mission-system"] .gt-macro-accent-dot { fill: var(--sy-accent) !important; }
+[data-genre-theme="mission-system"] .gt-macro-accent-stroke { stroke: var(--sy-accent) !important; }
+[data-genre-theme="mission-system"] .gt-macro-inksoft-stroke { stroke: var(--sy-soft) !important; }
+[data-genre-theme="mission-system"] .gt-macro-subheader { background: var(--sy-raised) !important; }
+[data-genre-theme="mission-system"] .gt-macro-track { background: var(--sy-divider) !important; }
+[data-genre-theme="mission-system"] .tl-dot { border-color: var(--sy-surface) !important; background: var(--sy-accent) !important; border-radius: 1px !important; }
+
+/* ---------- 푸터: 위쪽 청색 가는 선과 가운데 마름모 문양 ---------- */
+[data-footer-theme="mission-system"] .gt-footer { background: var(--sy-shell) !important; border-top: 1px solid var(--sy-border) !important; position: relative; padding-top: 26px; }
+[data-footer-theme="mission-system"] .gt-footer::before {
+  content: ""; position: absolute; left: 50%; top: 0; width: 40px; height: 40px; transform: translate(-50%, -50%); pointer-events: none;
+  background: url("../../../assets/genre/mission-system/sigil.svg") center / contain no-repeat, var(--sy-shell);
+  border-radius: 50%;
+}
+[data-footer-theme="mission-system"] .gt-footer-btn:hover { color: var(--sy-accent) !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-genre-theme="mission-system"] .gt-hero-title,
+  [data-genre-theme="mission-system"] .gt-hero-fallback,
+  [data-genre-theme="mission-system"] .gt-section-title::before { animation: none !important; }
+  [data-genre-theme="mission-system"] .gt-quicknav-btn:active,
+  [data-genre-theme="mission-system"] .gt-btn-edit:active,
+  [data-genre-theme="mission-system"] .gt-btn-del:active { transform: none; }
+}

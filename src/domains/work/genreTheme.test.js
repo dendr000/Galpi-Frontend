@@ -53,6 +53,14 @@ describe('getThemeCycle', () => {
     expect(THEME_LABELS['ninja-moon']).toBe('닌자 · 월영');
   });
 
+  it('미션 계열 키워드는 시스템창 테마 하나를 돌려주고 자동 추천된다', () => {
+    ['미션', '퀘스트', '의뢰', '업적', '시스템', '시스템물'].forEach((k) => {
+      expect(getThemeCycle(k)).toEqual(['auto', 'mission-system']);
+    });
+    expect(detectGenreTheme('퀘스트')).toBe('mission-system');
+    expect(THEME_LABELS['mission-system']).toBe('미션 · 시스템창');
+  });
+
   it('아카데미 테마는 이름 변형(부분 문자열)로는 매칭되지 않는다', () => {
     expect(getThemeCycle('현대아카데미물')).toEqual([]);
   });

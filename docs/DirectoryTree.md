@@ -9,6 +9,7 @@ src/
  │
  ├── assets/
  │   ├── image.png                              # 시스템 UI 구성용 범용 정적 이미지 파일 리소스
+ │   ├── genre/mission-system/                  # 미션 시스템창 조각 SVG 10개(모서리 4방향, 마름모 문양·표식, 사선, 랭크 프레임, 창 컨트롤, 픽셀 파편)
  │   ├── genre/ninja-moon/                      # 닌자 월영 조각 12장(채색 PNG: 마을 전경, 기와 띠, 안개 선, 수리검, 두루마리 등)
  │   ├── genre/academy-atlas/                   # 아카데미 성도서원 조각 7장(천구 관측도, 구분선, 첨탑 삽화, 분류 인장 4종)
  │   ├── genre/academy-drill/                   # 아카데미 철익 훈련록 조각 5장(교차 검, 깃발, 푸터 문장, 방패, 표지 사선 띠)
@@ -231,7 +232,7 @@ src/
      │   ├── NovelViewer.module.css             # 소설 독서 뷰어 화면 전용 모듈 CSS 스타일시트
      │   └── NovelViewerPage.jsx                # 작성된 원고 열람 및 뷰어 커스텀 제어 페이지
      └── WorkDetail/
-         ├── themes/                            # 장르 테마 CSS 30개(닌자 ninja-moon.css, 아카데미 7종 academy-*.css, 무협 먹물 wuxia-brush.css 포함)와 글자 대비 시험
+         ├── themes/                            # 장르 테마 CSS 31개(미션 mission-system.css, 닌자 ninja-moon.css, 아카데미 7종 academy-*.css, 무협 먹물 wuxia-brush.css 포함)와 글자 대비 시험
          ├── WorkDetail.module.css              # 작품 상세 정보 화면 전용 모듈 CSS 스타일시트
          ├── WorkDetailPage.jsx                 # 데이터 패치 및 도메인 UI 컴포넌트 총괄 조립 페이지
          ├── WorkDetailPage.delete.test.jsx     # 하위 문서 삭제 버튼 시험(삭제 호출, 취소, 실패)

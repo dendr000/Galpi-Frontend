@@ -20,6 +20,7 @@ export const THEME_MOODS = {
   'academy-species': ['서양', '강렬'], 'academy-ability': ['현대', '강렬'], 'academy-drill': ['서양', '차분'],
   'academy-atlas': ['서양', '차분'],
   'ninja-moon': ['동양', '차분'],
+  'mission-system': ['현대', '미래', '차분'],
 };
 
 // 계열 이름은 테마 라벨의 " · " 앞부분("무협", "아카데미" ...)을 쓴다.

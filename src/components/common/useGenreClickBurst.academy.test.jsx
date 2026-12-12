@@ -9,6 +9,7 @@ const EXPECTED = {
   starlit: { selector: '.gt-burst-star-ring', total: 6 },
   knightmark: { selector: '.gt-burst-knight-stamp', total: 3 },
   ninjamark: { selector: '.gt-burst-knight-stamp.ninja', total: 3 },
+  sysmark: { selector: '.gt-burst-knight-stamp.sys', total: 3 },
   atlasmark: { selector: '.gt-burst-knight-stamp.atlas', total: 3 },
   drillmark: { selector: '.gt-burst-knight-stamp.drill', total: 3 },
   twinring: { selector: '.gt-burst-twin-ring', total: 2 },
