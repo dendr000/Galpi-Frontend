@@ -145,7 +145,7 @@
 [data-genre-theme="mission-system"] .gt-btn-edit:disabled,
 [data-genre-theme="mission-system"] .gt-btn-del:disabled { background: var(--sy-dis-bg) !important; border-color: var(--sy-border) !important; color: var(--sy-dis-ink) !important; }
 
-/* ---------- 인물 카드·인포박스·문서 카드: 어두운 유리 카드. 위쪽 강조선, 올리면 테두리와 선이 밝아진다(180ms) ---------- */
+/* ---------- 인물 카드·인포박스·문서 카드: 어두운 유리 카드. 왼쪽 위 짧은 강조선, 올리면 테두리와 선이 밝아진다(180ms) ---------- */
 [data-genre-theme="mission-system"] .gt-card,
 [data-genre-theme="mission-system"] .gt-page-card,
 [data-genre-theme="mission-system"] .gt-infobox {
@@ -155,7 +155,7 @@
 [data-genre-theme="mission-system"] .gt-card::before,
 [data-genre-theme="mission-system"] .gt-page-card::before {
   content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; z-index: 2; pointer-events: none;
-  background: linear-gradient(90deg, var(--sy-accent), transparent 70%); opacity: 0.45; transition: opacity .18s ease;
+  background: linear-gradient(90deg, var(--sy-accent) 0 44px, transparent 44px); opacity: 0.7; transition: opacity .18s ease; /* 시안: 패널 왼쪽 위의 짧고 굵은 청색 선 */
 }
 [data-genre-theme="mission-system"] .gt-card:hover,
 [data-genre-theme="mission-system"] .gt-page-card:hover { background: var(--sy-raised) !important; border-color: var(--sy-accent) !important; }
