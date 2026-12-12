@@ -174,3 +174,15 @@ describe('WorkMetaPanel 그룹에서 숨길 값', () => {
     expect(setWorkMeta).toHaveBeenCalledWith(expect.objectContaining({ groupHideStr: '소속: 2조' }));
   });
 });
+
+describe('WorkMetaPanel avif 확장자', () => {
+  it('대문과 캐릭터 확장자 목록에 avif 가 있다', () => {
+    renderPanel(baseMeta({ coverExt: 'avif', charExt: 'avif' }));
+    const lists = [...document.querySelectorAll('select')].filter((s) => [...s.options].some((o) => o.value === 'webp'));
+    expect(lists).toHaveLength(2);
+    lists.forEach((s) => {
+      expect([...s.options].map((o) => o.value)).toContain('avif');
+      expect(s.value).toBe('avif');
+    });
+  });
+});

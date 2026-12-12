@@ -153,6 +153,7 @@ const WorkMetaPanel = ({ workMeta, setWorkMeta }) => {
             <option value="png">png</option>
             <option value="jpg">jpg</option>
             <option value="webp">webp</option>
+            <option value="avif">avif</option>
             <option value="gif">gif</option>
           </select>
         </div>
@@ -170,6 +171,7 @@ const WorkMetaPanel = ({ workMeta, setWorkMeta }) => {
             <option value="png">png</option>
             <option value="jpg">jpg</option>
             <option value="webp">webp</option>
+            <option value="avif">avif</option>
             <option value="gif">gif</option>
           </select>
         </div>

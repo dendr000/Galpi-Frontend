@@ -54,7 +54,7 @@ const NovelViewerPage = () => {
 
   let htmlContent = page.content || "내용이 없습니다.";
   htmlContent = htmlContent.replace(/\{([^_}]+)_([^\}]+)\}/g, (match, w, i) => {
-    const ext = i.trim().match(/\.(png|jpg|jpeg|gif|webp)$/i) ? '' : '.png';
+    const ext = i.trim().match(/\.(png|jpg|jpeg|gif|webp|avif)$/i) ? '' : '.png';
     return `<img src="/img/character/${encodeURIComponent(w.trim() + "_" + i.trim() + ext)}" alt="${i.trim()}" data-action="zoom" />`;
   });
   if (!htmlContent.includes('<p>') && !htmlContent.includes('<br>') && htmlContent.includes('\n')) {
