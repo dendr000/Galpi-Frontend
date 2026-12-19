@@ -58,7 +58,7 @@ describe('useWorkBacklink', () => {
     apiMock.get.mockResolvedValue({ data: [{ id: 10, title: '아르카디아 연대기' }] });
     const { props, handle } = setup();
     await handle('아르카디아 연대기');
-    expect(apiMock.get).toHaveBeenCalledWith('/api/works');
+    expect(apiMock.get).toHaveBeenCalledWith('/api/works/summary');
     expect(props.navigate).toHaveBeenCalledWith('/work/10');
     expect(props.setActiveCharId).not.toHaveBeenCalled();
   });

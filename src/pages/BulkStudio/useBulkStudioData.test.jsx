@@ -16,7 +16,7 @@ const WORK = { id: 5, title: '시험 작품', description: '개요' };
 
 const setup = async (characters) => {
   apiMock.get.mockImplementation((url) => {
-    if (url === '/api/works') return Promise.resolve({ data: [WORK] });
+    if (url === '/api/works/summary') return Promise.resolve({ data: [WORK] });
     if (url.startsWith('/api/characters')) return Promise.resolve({ data: characters });
     return Promise.resolve({ data: [] });
   });

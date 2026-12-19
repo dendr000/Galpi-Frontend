@@ -30,7 +30,7 @@ const RecentModal = () => {
     const loadList = () => {
       const ids = JSON.parse(localStorage.getItem('galpi-recent-works') || '[]');
       if (ids.length === 0) { setShownWorks([]); setHiddenWorks([]); return; }
-      api.get('/api/works').then(res => {
+      api.get('/api/works/summary').then(res => {
         const excluded = readExcluded();
         const list = ids.map(id => res.data.find(w => String(w.id) === String(id))).filter(Boolean);
         setShownWorks(list.filter(w => !excluded.includes(String(w.id))));

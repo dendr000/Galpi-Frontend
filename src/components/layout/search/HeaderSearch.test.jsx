@@ -23,7 +23,7 @@ const LocationProbe = () => <div data-testid="loc">{useLocation().pathname}</div
 
 const setup = async ({ hidden = ['NTL'] } = {}) => {
   api.get.mockImplementation((url) => {
-    if (url === '/api/works') return Promise.resolve({ data: WORKS });
+    if (url === '/api/works/summary') return Promise.resolve({ data: WORKS });
     if (url === '/api/hidden-categories') return Promise.resolve({ data: hidden });
     return Promise.reject(new Error('unexpected ' + url));
   });
@@ -217,7 +217,7 @@ describe('HeaderSearch - 숨김 분류 작품', () => {
 
   it('숨김 분류 목록을 불러오지 못해도 검색은 동작한다', async () => {
     api.get.mockImplementation((url) =>
-      url === '/api/works' ? Promise.resolve({ data: WORKS }) : Promise.reject(new Error('fail'))
+      url === '/api/works/summary' ? Promise.resolve({ data: WORKS }) : Promise.reject(new Error('fail'))
     );
     render(
       <MemoryRouter>
@@ -225,7 +225,7 @@ describe('HeaderSearch - 숨김 분류 작품', () => {
       </MemoryRouter>
     );
     const input = screen.getByRole('combobox');
-    await waitFor(() => expect(api.get).toHaveBeenCalledWith('/api/works'));
+    await waitFor(() => expect(api.get).toHaveBeenCalledWith('/api/works/summary'));
     type(input, '헌터');
     await waitFor(() => expect(screen.getByRole('listbox')).toBeTruthy());
     expect(options().join('|')).toContain('헌터 NTL 이야기');
@@ -242,5 +242,35 @@ describe('HeaderSearch - 숨김 분류 작품', () => {
     await waitFor(() => expect(api.get).toHaveBeenCalled());
     type(input, '헌터');
     expect(screen.queryByRole('listbox')).toBeNull();
+  });
+});
+
+describe('HeaderSearch - 최근 본 작품', () => {
+  it('검색어가 비어 있으면 최근에 연 작품을 최근 순으로 보여 준다', async () => {
+    localStorage.setItem('galpi-recent-works', JSON.stringify([4, 3, 99]));
+    const input = await setup();
+    fireEvent.focus(input);
+    await waitFor(() => expect(screen.getByRole('listbox')).toBeTruthy());
+    expect(options()).toHaveLength(2);
+    expect(options()[0]).toContain('로맨스 일기');
+    expect(options()[1]).toContain('무협 소설');
+    expect(screen.getByText('최근 본 작품')).toBeTruthy();
+  });
+
+  it('글자를 입력하면 최근 목록 대신 검색 결과가 나온다', async () => {
+    localStorage.setItem('galpi-recent-works', JSON.stringify([4]));
+    const input = await setup();
+    type(input, '무협');
+    await waitFor(() => expect(options().join('|')).toContain('무협 소설'));
+    expect(screen.queryByText('최근 본 작품')).toBeNull();
+  });
+
+  it('최근 목록에서 고르면 그 작품으로 이동한다', async () => {
+    localStorage.setItem('galpi-recent-works', JSON.stringify([2, 1]));
+    const input = await setup({ hidden: [] });
+    fireEvent.focus(input);
+    await waitFor(() => expect(screen.getAllByRole('option').length).toBe(2));
+    fireEvent.click(screen.getAllByRole('option')[0]);
+    expect(screen.getByTestId('loc').textContent).toBe('/work/2');
   });
 });

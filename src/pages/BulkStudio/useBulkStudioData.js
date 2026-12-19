@@ -49,7 +49,7 @@ export const useBulkStudioData = () => {
   const [activeRowIdx, setActiveRowIdx] = useState(null);
   const [tabMode, setTabMode] = useState('horizontal');
   const [sortMode, setSortMode] = useState('card');
-  const [labels, setLabels] = useState({ label1: "나이", label2: "등급, 소속, 직책, 능력" });
+  const [labels, setLabels] = useState({ label1: "나이", label2: "등급, 능력, 소속, 직책" });
 
   const [bodyModal, setBodyModal] = useState({ isOpen: false, rowIdx: null, text: '' });
   const [findReplaceModal, setFindReplaceModal] = useState({ isOpen: false });
@@ -78,7 +78,7 @@ export const useBulkStudioData = () => {
   }, []);
 
   useEffect(() => {
-    api.get('/api/works').then(res => setWorks(res.data)).catch(() => {});
+    api.get('/api/works/summary').then(res => setWorks(res.data)).catch(() => {});
   }, []);
 
   useEffect(() => {

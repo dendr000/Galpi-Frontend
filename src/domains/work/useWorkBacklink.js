@@ -19,7 +19,7 @@ export const useWorkBacklink = ({ characters, formSwaps, workId, setActiveCharId
       }
 
       try {
-        const res = await api.get('/api/works');
+        const res = await api.get('/api/works/summary');
         const work = findWorkTarget(res.data, name, workId);
         if (work) {
           navigate(`/work/${work.id}`);

@@ -81,7 +81,7 @@ describe('WorkMetaPanel - 제작자 Tab으로 확장자 자동 적용', () => {
   it('처음 보는 제작자면 아무것도 바꾸지 않는다', async () => {
     const { setWorkMeta, creatorInput } = renderPanel(baseMeta({ creator: '새작가' }));
     fireEvent.keyDown(creatorInput, { key: 'Tab' });
-    await waitFor(() => expect(api.get).toHaveBeenCalledWith('/api/works'));
+    await waitFor(() => expect(api.get).toHaveBeenCalledWith('/api/works/summary'));
     await new Promise((r) => setTimeout(r, 50));
     expect(setWorkMeta).not.toHaveBeenCalled();
   });
@@ -184,5 +184,31 @@ describe('WorkMetaPanel avif 확장자', () => {
       expect([...s.options].map((o) => o.value)).toContain('avif');
       expect(s.value).toBe('avif');
     });
+  });
+});
+
+describe('WorkMetaPanel - 제작자 입력칸을 마우스로 빠져나올 때', () => {
+  const renderRerender = (initial) => {
+    const setWorkMeta = vi.fn();
+    const view = render(<WorkMetaPanel workMeta={initial} setWorkMeta={setWorkMeta} />);
+    const input = document.querySelector('input[list="creator-suggestions"]');
+    return { setWorkMeta, input, rerender: (m) => view.rerender(<WorkMetaPanel workMeta={m} setWorkMeta={setWorkMeta} />) };
+  };
+
+  it('값을 바꾼 뒤 Tab 없이 빠져나와도 확장자를 채운다', async () => {
+    const { setWorkMeta, input, rerender } = renderRerender(baseMeta({ creator: '' }));
+    fireEvent.focus(input);
+    rerender(baseMeta({ creator: '하엣' }));
+    fireEvent.blur(input);
+    await waitFor(() => expect(setWorkMeta).toHaveBeenCalled());
+    expect(applyUpdates(setWorkMeta, baseMeta())).toMatchObject({ charExt: 'webp', coverExt: 'png' });
+  });
+
+  it('값을 바꾸지 않고 눌렀다 나오면 건드리지 않는다', async () => {
+    const { setWorkMeta, input } = renderRerender(baseMeta());
+    fireEvent.focus(input);
+    fireEvent.blur(input);
+    await new Promise((r) => setTimeout(r, 30));
+    expect(setWorkMeta).not.toHaveBeenCalled();
   });
 });

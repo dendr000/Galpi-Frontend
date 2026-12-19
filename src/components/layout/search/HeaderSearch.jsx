@@ -7,17 +7,27 @@ import { useNavigate } from 'react-router-dom';
 import { IconSearch } from '../../common/icons/DomainIcons';
 import api from '../../../api/axiosCore';
 import { extractMeta } from '../../../utils/markdownParser';
-import { buildCandidates, rankSuggestions } from './searchSuggest';
+import { buildCandidates, rankSuggestions, recentSuggestions } from './searchSuggest';
 import { getIncludeHidden, SEARCH_SETTINGS_EVENT } from './searchSettings';
 
 const STALE_MS = 60000;
 const LIST_ID = 'galpi-search-suggestions';
 
+// 최근에 연 작품 번호들(작품 페이지가 기록한다). 읽기 실패나 깨진 값은 빈 목록으로 본다.
+const readRecentIds = () => {
+  try {
+    const ids = JSON.parse(localStorage.getItem('galpi-recent-works') || '[]');
+    return Array.isArray(ids) ? ids : [];
+  } catch {
+    return [];
+  }
+};
+
 // 검색 후보 원본 데이터를 가져온다. 실패하면 null — 목록을 못 불러와도 헤더는 계속 동작해야 한다.
 const fetchSearchData = async () => {
   try {
     const [worksRes, hiddenRes] = await Promise.all([
-      api.get('/api/works'),
+      api.get('/api/works/summary'),
       api.get('/api/hidden-categories').catch(() => ({ data: [] })),
     ]);
     return {
@@ -39,6 +49,7 @@ const HeaderSearch = () => {
   const [query, setQuery] = useState('');
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(-1);
+  const [recentIds, setRecentIds] = useState([]);
 
   const applyData = useCallback((data) => {
     if (!data) return;
@@ -72,7 +83,11 @@ const HeaderSearch = () => {
   }, []);
 
   const candidates = useMemo(() => buildCandidates(works, hiddenCats, includeHidden), [works, hiddenCats, includeHidden]);
-  const suggestions = useMemo(() => rankSuggestions(candidates, query), [candidates, query]);
+  const isRecentView = query.trim() === '';
+  const suggestions = useMemo(
+    () => (isRecentView ? recentSuggestions(candidates, recentIds) : rankSuggestions(candidates, query)),
+    [candidates, query, isRecentView, recentIds]
+  );
   const showList = open && suggestions.length > 0;
 
   const go = (item) => {
@@ -104,6 +119,7 @@ const HeaderSearch = () => {
   };
 
   const handleFocus = () => {
+    setRecentIds(readRecentIds());
     setOpen(true);
     if (Date.now() - loadedAtRef.current > STALE_MS) fetchSearchData().then(applyData);
   };
@@ -137,6 +153,9 @@ const HeaderSearch = () => {
           role="listbox"
           style={{ position: 'absolute', top: 'calc(100% + 6px)', left: 0, right: 0, margin: 0, padding: '6px 0', listStyle: 'none', background: 'var(--surface-color)', border: '1px solid var(--border-color)', borderRadius: '12px', boxShadow: 'var(--shadow-md)', zIndex: 1100, maxHeight: '420px', overflowY: 'auto' }}
         >
+          {isRecentView && (
+            <li role="presentation" style={{ padding: '4px 16px 6px', fontSize: '12px', fontWeight: 700, color: 'var(--text-secondary)' }}>최근 본 작품</li>
+          )}
           {suggestions.map((item, i) => (
             <li
               key={item.id}

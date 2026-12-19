@@ -11,7 +11,7 @@ export const usePageMention = ({ editorRef, updateCharCount }) => {
     const fetchMentions = async () => {
       try {
         const [worksRes, charsRes] = await Promise.all([
-          api.get('/api/works').catch(() => ({ data: [] })),
+          api.get('/api/works/summary').catch(() => ({ data: [] })),
           api.get('/api/characters').catch(() => ({ data: [] }))
         ]);
         const wList = worksRes.data.map(w => ({ id: w.id, name: w.title, type: 'work' }));

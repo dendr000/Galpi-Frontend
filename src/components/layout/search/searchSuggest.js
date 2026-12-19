@@ -31,6 +31,18 @@ const scoreOf = (candidate, q) => {
   return -1;
 };
 
+// 검색어가 비어 있을 때 보여 줄 "최근 본 작품". ids 는 최근에 열어 본 순서(가장 최근이 앞).
+// 지워졌거나 검색에서 빠진(숨김 분류 제외 등) 작품은 건너뛴다.
+export const recentSuggestions = (candidates, ids, limit = 8) => {
+  const byId = new Map(candidates.map((c) => [String(c.id), c]));
+  const out = [];
+  (Array.isArray(ids) ? ids : []).forEach((id) => {
+    const hit = byId.get(String(id));
+    if (hit && !out.includes(hit) && out.length < limit) out.push(hit);
+  });
+  return out;
+};
+
 export const rankSuggestions = (candidates, query, limit = 8) => {
   const q = norm(query).trim();
   if (!q) return [];

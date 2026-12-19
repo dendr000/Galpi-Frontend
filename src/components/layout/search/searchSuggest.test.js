@@ -1,6 +1,6 @@
 // Copyright (c) dendr000. MIT License.
 import { describe, it, expect } from 'vitest';
-import { buildCandidates, rankSuggestions } from './searchSuggest';
+import { buildCandidates, rankSuggestions, recentSuggestions } from './searchSuggest';
 
 const work = (o = {}) => ({ id: 1, title: '작품', genre: '', metaInfo: { meta: {} }, ...o });
 const cand = (o = {}) => ({ id: 1, title: '작품', alias: '', genre: '', hidden: false, ...o });
@@ -97,5 +97,22 @@ describe('rankSuggestions', () => {
     const before = list.map((c) => c.id);
     rankSuggestions(list, '헌터');
     expect(list.map((c) => c.id)).toEqual(before);
+  });
+});
+
+describe('recentSuggestions', () => {
+  const cands = [{ id: 1, title: 'a' }, { id: 2, title: 'b' }, { id: 3, title: 'c' }];
+  it('기록된 순서대로 돌려주고, 없는 작품과 중복은 건너뛴다', () => {
+    expect(recentSuggestions(cands, [3, 99, 1, 3]).map((c) => c.id)).toEqual([3, 1]);
+  });
+  it('개수를 제한한다', () => {
+    expect(recentSuggestions(cands, [1, 2, 3], 2)).toHaveLength(2);
+  });
+  it('기록이 없거나 깨졌으면 빈 목록', () => {
+    expect(recentSuggestions(cands, [])).toEqual([]);
+    expect(recentSuggestions(cands, null)).toEqual([]);
+  });
+  it('문자열 번호도 같은 작품으로 본다', () => {
+    expect(recentSuggestions(cands, ['2']).map((c) => c.id)).toEqual([2]);
   });
 });

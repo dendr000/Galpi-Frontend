@@ -19,7 +19,7 @@ export const useHomeFetch = () => {
         // 쓰는데, 예전엔 여기서 아무도 안 쓰는 localStorage만 읽어서 숨긴 분류가 홈에 그대로 보였다.
         // 이 요청만 실패해도 홈 목록은 떠야 하니 빈 목록으로 대체한다.
         const [worksRes, charsRes, hiddenRes] = await Promise.all([
-          api.get('/api/works'),
+          api.get('/api/works/summary'),
           api.get('/api/characters'),
           api.get('/api/hidden-categories').catch(() => ({ data: [] }))
         ]);

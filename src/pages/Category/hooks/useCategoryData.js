@@ -17,7 +17,7 @@ export const useCategoryData = () => {
   useEffect(() => {
     const fetchWorks = async () => {
       try {
-        const res = await api.get('/api/works');
+        const res = await api.get('/api/works/summary');
         setWorks(res.data);
       } catch (err) {
         console.error(err);

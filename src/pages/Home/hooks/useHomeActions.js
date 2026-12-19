@@ -31,11 +31,11 @@ export const useHomeActions = ({ works, setWorks }) => {
 
     console.log(`[useHomeActions] 작품 상태 변경 통신 시작: ID ${id}, ${targetWork.status} -> ${nextStatus}`);
     
-    const payload = { ...targetWork, status: nextStatus };
-    delete payload.metaInfo; 
-
     try {
-      await api.put(`/api/works/${id}`, payload);
+      // 목록의 항목은 본문이 빠진 가벼운 복사본이라, 그대로 저장하면 본문이 지워진다.
+      // 저장 직전에 본문이 있는 전체 작품을 받아서 상태만 바꿔 보낸다.
+      const { data: fullWork } = await api.get(`/api/works/${id}`);
+      await api.put(`/api/works/${id}`, { ...fullWork, status: nextStatus });
       setWorks(works.map(w => w.id === id ? { ...w, status: nextStatus } : w));
       console.log(`[useHomeActions] 작품 상태 변경 완료`);
     } catch (error) {

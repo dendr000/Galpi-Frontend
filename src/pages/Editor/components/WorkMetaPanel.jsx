@@ -1,7 +1,7 @@
 // 절대 경로: src/pages/Editor/components/WorkMetaPanel.jsx
 // 기능 요약: 작품 문서(work) 작성 시 필요한 상세 속성(제작자, 장르, 연재 상태, 이미지 변환 등)을 설정하는 UI 컴포넌트 v1.0.0
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import styles from '../EditorPage.module.css';
 import { IconGear, IconShirt, IconX } from './EditorIcons';
 import api from '../../../api/axiosCore';
@@ -15,7 +15,7 @@ const WorkMetaPanel = ({ workMeta, setWorkMeta }) => {
   // 같은 방식(고유값 Set 추출)이다.
   const [creatorSuggestions, setCreatorSuggestions] = useState([]);
   useEffect(() => {
-    api.get('/api/works')
+    api.get('/api/works/summary')
       .then(({ data: works }) => {
         const names = new Set();
         works.forEach(w => { if (w.creator?.trim()) names.add(w.creator.trim()); });
@@ -28,13 +28,17 @@ const WorkMetaPanel = ({ workMeta, setWorkMeta }) => {
   // 가장 많이 쓴 캐릭터 확장자와 대문(커버) 확장자를 자동으로 채워준다.
   // 캐릭터 확장자는 항상 그 값으로 맞추고, 대문 확장자는 아직 "없음"일 때만 채운다
   // (이미 골라 둔 대문 확장자를 Tab 한 번으로 덮어쓰지 않도록).
-  const handleCreatorTab = async (e) => {
-    if (e.key !== 'Tab') return;
+  // 입력칸에 들어갈 때의 값. Tab 이 아니라 마우스로 다른 곳을 눌러 빠져나가도(목록에서 고른 뒤 등)
+  // 값이 바뀌었으면 자동 적용하기 위해 기억한다. 값이 그대로면(그냥 눌렀다 나옴) 건드리지 않는다.
+  const creatorAtFocus = useRef(null);
+
+  const applyCreatorExt = async () => {
     const creatorName = workMeta.creator.trim();
+    creatorAtFocus.current = workMeta.creator;
     if (!creatorName) return;
 
     try {
-      const { data: works } = await api.get('/api/works');
+      const { data: works } = await api.get('/api/works/summary');
       const bestChar = pickMostUsedExt(works, creatorName, 'charExt');
       const bestCover = pickMostUsedExt(works, creatorName, 'coverExt');
       if (!bestChar && !bestCover) return;
@@ -48,6 +52,15 @@ const WorkMetaPanel = ({ workMeta, setWorkMeta }) => {
     } catch (err) {
       console.warn('[WorkMetaPanel] 제작자 기반 확장자 조회 실패:', err);
     }
+  };
+
+  const handleCreatorTab = (e) => {
+    if (e.key === 'Tab') applyCreatorExt();
+  };
+
+  const handleCreatorBlur = () => {
+    if (creatorAtFocus.current === null || creatorAtFocus.current === workMeta.creator) return;
+    applyCreatorExt();
   };
 
   // 기능: 새로운 이미지 변환(바리에이션) 입력 칸을 추가합니다.
@@ -88,6 +101,8 @@ const WorkMetaPanel = ({ workMeta, setWorkMeta }) => {
               setWorkMeta({...workMeta, creator: e.target.value});
             }}
             onKeyDown={handleCreatorTab}
+            onFocus={() => { creatorAtFocus.current = workMeta.creator; }}
+            onBlur={handleCreatorBlur}
             placeholder="미상"
             list="creator-suggestions"
             autoComplete="off"

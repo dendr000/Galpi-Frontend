@@ -25,7 +25,7 @@ export const useBacklinkRouter = () => {
 
     // 2. 캐릭터가 없으면 다른 세계관 작품인지 스캔
     try {
-      const res = await api.get('/api/works');
+      const res = await api.get('/api/works/summary');
       const targetWork = res.data.find(w => normalize(w.title) === searchKey);
       if (targetWork) {
         window.open(`/work/${targetWork.id}`, '_blank');

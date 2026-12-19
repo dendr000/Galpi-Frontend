@@ -36,7 +36,7 @@ const SearchModal = ({ currentWorkId }) => {
   const [workQuery, setWorkQuery] = useState('');
 
   useEffect(() => {
-    Promise.all([api.get('/api/works'), api.get('/api/characters')]).then(([wRes, cRes]) => {
+    Promise.all([api.get('/api/works/summary'), api.get('/api/characters')]).then(([wRes, cRes]) => {
       setWorks(wRes.data);
       setChars(cRes.data);
       setLoading(false);
