@@ -1,5 +1,5 @@
 // 파일 위치: src/pages/Editor/hooks/useEditorData.js
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import api from '../../../api/axiosCore';
 import { useEditorState } from './useEditorState';
@@ -17,6 +17,7 @@ export const useEditorData = () => {
 
   // 1. 상태 및 Refs 관리 훅
   const editorState = useEditorState();
+  const pendingSaveRef = useRef(null); // 아직 저장되지 않은 편집을 저장하는 함수(없으면 null)
 
   // ★ 백링크용 글로벌 후보군 상태 및 API 패치 추가
   const [backlinkCandidates, setBacklinkCandidates] = useState([]);
@@ -46,14 +47,14 @@ export const useEditorData = () => {
 
   // 3. 수동 저장 및 뒤로가기 로직 훅
   const { handleGoBack, handleSave } = useEditorSave({
-    docType, docAction, targetId, targetWorkId, searchParams,
+    docType, docAction, targetId, targetWorkId, searchParams, pendingSaveRef,
     ...editorState
   });
 
   // 4. 자동 저장 감지 훅
   useEditorAutoSave({
     docAction,
-    handleSave,
+    handleSave, pendingSaveRef,
     ...editorState
   });
 

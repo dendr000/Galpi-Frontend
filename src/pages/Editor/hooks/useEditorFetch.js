@@ -1,6 +1,7 @@
 // 파일 위치: src/pages/Editor/hooks/useEditorFetch.js
 import { useEffect } from 'react';
 import api from '../../../api/axiosCore';
+import { waitForSaves } from '../../../utils/saveQueue';
 import { extractMeta } from '../../../utils/markdownParser';
 import { SYSTEM_PROPS } from '../constants/editorConstants';
 import { getMultiGroupMode } from '../../../domains/character/characterGroups';
@@ -40,6 +41,7 @@ export const useEditorFetch = ({
     const fetchData = async () => {
       setLoading(true);
       try {
+        await waitForSaves(); // 방금 나간 편집기의 저장이 끝난 뒤 불러온다
         if (docType === 'work') {
           if (docAction === 'edit' && targetId) {
             const res = await api.get(`/api/works/${targetId}`);

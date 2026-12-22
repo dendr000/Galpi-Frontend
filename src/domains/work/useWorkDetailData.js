@@ -5,6 +5,7 @@
 import { useState, useEffect } from 'react';
 import { useParams, useNavigate, useSearchParams } from 'react-router-dom';
 import api from '../../api/axiosCore';
+import { waitForSaves } from '../../utils/saveQueue';
 import { extractMeta } from '../../utils/markdownParser';
 import { queryTocHeadings } from './tocScan';
 
@@ -57,6 +58,7 @@ export const useWorkDetailData = () => {
     const fetchData = async () => {
       console.log("[useWorkDetailData] 데이터베이스 비동기 병렬 요청 쿼리 락 가동");
       try {
+        await waitForSaves(); // 편집기에서 나오며 시작한 저장이 끝난 뒤 불러와야 새 글이 보인다
         const [wRes, cRes, pRes] = await Promise.all([
           api.get(`/api/works/${workId}`),
           api.get(`/api/characters?workId=${workId}`),

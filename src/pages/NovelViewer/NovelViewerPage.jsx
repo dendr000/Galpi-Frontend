@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useParams, useNavigate, useSearchParams } from 'react-router-dom';
 import api from '../../api/axiosCore';
+import { waitForSaves } from '../../utils/saveQueue';
 import styles from './NovelViewer.module.css';
 
 const NovelViewerPage = () => {
@@ -25,7 +26,7 @@ const NovelViewerPage = () => {
   const lastScrollY = useRef(0);
 
   useEffect(() => {
-    api.get(`/api/wikipages/${pageId}`).then(res => setPage(res.data))
+    waitForSaves().then(() => api.get(`/api/wikipages/${pageId}`)).then(res => setPage(res.data))
        .catch(() => { alert('문서를 불러올 수 없습니다.'); navigate(-1); })
        .finally(() => setLoading(false));
   }, [pageId, navigate]);

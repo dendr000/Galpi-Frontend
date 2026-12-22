@@ -9,7 +9,7 @@ import useSettingStore from '../../../store/useSettingStore';
 const baseProps = () => ({
   docAction: 'edit', loading: false, title: '시험 문서', rawText: '처음', overviewText: '',
   workMeta: {}, charProps: {}, themeColor: '', cardLabels: {}, isHidden: false,
-  handleSave: vi.fn(), setSaveStatus: vi.fn(),
+  handleSave: vi.fn(), setSaveStatus: vi.fn(), pendingSaveRef: { current: null },
 });
 
 // 처음 그릴 때는 저장하지 않으므로, 한 번 그린 뒤 본문을 바꿔서 다시 그린다

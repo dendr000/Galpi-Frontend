@@ -12,6 +12,7 @@ import DictModal from '../../domains/fabTools/dict/DictModal';
 import SearchModal from '../../domains/fabTools/SearchModal';
 import RecentModal from '../../domains/fabTools/RecentModal';
 import MemoModal from '../../domains/memo/fab/FabMemoModal';
+import { replaceInputText } from '../../utils/replaceInputText';
 import { seedDictIfNeeded, resolveCycleReplacement } from '../../utils/dictLocalDb';
 
 // 상용구 모듈 인젝션
@@ -104,9 +105,7 @@ const FabMenu = () => {
           if (input.value !== text || input.selectionStart !== cursor) return; // 그 사이 변경됐으면 적용하지 않음
 
           const { matchLength, replacement } = result;
-          input.value = text.substring(0, cursor - matchLength) + replacement + text.substring(cursor);
-          input.selectionStart = input.selectionEnd = cursor - matchLength + replacement.length;
-          input.dispatchEvent(new Event('input', { bubbles: true }));
+          replaceInputText(input, cursor - matchLength, cursor, replacement);
         });
       }
     };

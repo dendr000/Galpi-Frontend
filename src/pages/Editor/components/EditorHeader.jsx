@@ -36,6 +36,7 @@ const EditorHeader = ({ badgeText, saveStatus, layoutMode, setLayoutMode, handle
               {saveStatus === 'saving' && <span style={{ color: 'var(--text-secondary)', display: 'flex', alignItems: 'center', gap: '4px' }}><IconSpinner /> 저장 중...</span>}
               {saveStatus === 'saved' && <span style={{ color: '#10b981', display: 'flex', alignItems: 'center', gap: '4px' }}><IconCheck /> 저장됨</span>}
               {saveStatus === 'error' && <span style={{ color: '#e53e3e', display: 'flex', alignItems: 'center', gap: '4px' }}><IconError /> 저장 실패</span>}
+              {saveStatus === 'leave-blocked' && <span title="저장하지 못했습니다. 돌아가기를 한 번 더 누르면 저장하지 않고 나갑니다." style={{ color: '#e53e3e', display: 'flex', alignItems: 'center', gap: '4px', whiteSpace: 'nowrap' }}><IconError /> 저장 실패, 한 번 더 누르면 그냥 나감</span>}
           </span>
         </div>
 

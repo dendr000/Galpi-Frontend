@@ -44,6 +44,9 @@ src/
  │   ├── installConsoleGate.js                  # 앱 시작 때 가장 먼저 불러와 로그 켜고 끄기를 적용하고 galpiDebug 를 만든다
  │   ├── layoutWidth.js                         # 앱 폭 규칙(전체 폭/본문 폭 제한), 작품 영역 클래스, 저장된 설정 버전 옮기기
  │   ├── layoutWidth.test.js                    # 폭 규칙과 설정 옮기기 시험
+ │   ├── replaceInputText.js                    # 입력칸 글자를 코드로 바꾸는 함수(React 상태와 실행 취소에 반영)
+ │   ├── saveQueue.js                           # 편집기 저장을 순서대로 실행하고, 저장이 끝나기를 기다리는 함수
+ │   ├── saveQueue.test.js                      # 저장 순서 시험
  │   └── markdownParser.js                      # 마크다운 구문 파싱 및 최상단 프론트매터(Meta) JSON 추출 파서 엔진
  │
  ├── hooks/                                     # [애플리케이션 전역 커스텀 훅]
