@@ -2,7 +2,7 @@
 // 기능 요약: 백엔드 API로부터 작품 및 캐릭터 원장을 호출하고, 마크다운 메타데이터 파싱 및 숨김(검열) 카테고리 필터링을 전담합니다.
 import { useState, useEffect } from 'react';
 import api from '../../../api/axiosCore';
-import { extractMeta } from '../../../utils/markdownParser';
+import { readWork } from '../../../utils/markdownParser';
 import { filterHiddenWorks } from '../utils/filterHiddenWorks';
 
 export const useHomeFetch = () => {
@@ -32,7 +32,7 @@ export const useHomeFetch = () => {
         const hiddenCats = Array.isArray(hiddenRes.data) ? hiddenRes.data : [];
 
         const withMeta = rawWorks.map(w => {
-          const parsed = extractMeta(w.description);
+          const parsed = readWork(w);
           return { ...w, metaInfo: parsed };
         });
         const processedWorks = filterHiddenWorks(withMeta, hiddenCats);

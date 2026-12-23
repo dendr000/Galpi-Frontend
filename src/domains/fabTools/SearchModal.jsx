@@ -8,7 +8,7 @@ import { useNavigate } from 'react-router-dom';
 import api from '../../api/axiosCore';
 import ModalOverlay from '../../components/common/ModalOverlay';
 import { useModalStore } from '../../store/useModalStore';
-import { extractMeta } from '../../utils/markdownParser';
+import { readWork } from '../../utils/markdownParser';
 import { IconSearch, IconBook, IconPen, IconArrowRight } from '../../components/common/icons/DomainIcons';
 
 // 캐릭터 카드의 dynamicProperties JSON 안에는 레이아웃/내부 메타 값도 섞여 있어서, 검색 및
@@ -46,7 +46,7 @@ const SearchModal = ({ currentWorkId }) => {
   const workMap = useMemo(() => {
     const m = {};
     works.forEach(w => {
-      const meta = extractMeta(w.description || '');
+      const meta = readWork(w);
       m[w.id] = { ...w, alias: meta?.meta?.alias || '' };
     });
     return m;

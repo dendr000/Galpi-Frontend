@@ -1,7 +1,7 @@
 // Copyright (c) dendr000. MIT License.
 // 공개용 내보내기에 쓸 데이터(model)를 준비한다: 화면에 보이는 캐릭터와 그룹, 기밀 처리, 이미지, 본문 HTML 변환과 정화.
 // 이미지를 불러오는 함수(loadImage)는 바깥에서 받아 시험에서 바꿔 끼울 수 있게 한다.
-import { extractMeta } from '../../../utils/markdownParser';
+import { readWork } from '../../../utils/markdownParser';
 import { sanitizeFilenameTitle } from '../../../utils/filenameSanitizer';
 import { renderMarkdownHtml } from '../../macro/utils/renderMarkdownHtml';
 import { getVisibleCharacters, buildCharacterGroups, getGroupOrderArray, getMultiGroupMode } from '../../character/characterGroups';
@@ -44,7 +44,7 @@ const getDetailMarkdown = (c) => {
 export const prepareExportModel = async ({
   work, characters, wikiPages, formSwaps, groupCriteria, sortKey, sortDir, options, loadImage, today,
 }) => {
-  const parsed = extractMeta(work.description || '');
+  const parsed = readWork(work);
   const meta = parsed.meta;
   const withImages = !!options.images;
   const imageLoader = withImages ? loadImage : async () => '';

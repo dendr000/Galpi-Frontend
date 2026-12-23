@@ -6,7 +6,7 @@ import { useState, useEffect, useRef, useMemo, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { IconSearch } from '../../common/icons/DomainIcons';
 import api from '../../../api/axiosCore';
-import { extractMeta } from '../../../utils/markdownParser';
+import { readWork } from '../../../utils/markdownParser';
 import { buildCandidates, rankSuggestions, recentSuggestions } from './searchSuggest';
 import { getIncludeHidden, SEARCH_SETTINGS_EVENT } from './searchSettings';
 
@@ -31,7 +31,7 @@ const fetchSearchData = async () => {
       api.get('/api/hidden-categories').catch(() => ({ data: [] })),
     ]);
     return {
-      works: worksRes.data.map((w) => ({ ...w, metaInfo: extractMeta(w.description || '') })),
+      works: worksRes.data.map((w) => ({ ...w, metaInfo: readWork(w) })),
       hiddenCats: Array.isArray(hiddenRes.data) ? hiddenRes.data : [],
     };
   } catch {

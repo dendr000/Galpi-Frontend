@@ -6,7 +6,6 @@ import { useCallback, useEffect, useState } from 'react';
 import api from '../../../api/axiosCore';
 import ModalOverlay from '../../common/ModalOverlay';
 import { THEME_LABELS, setWorkTheme, getCurrentThemeOverride, resolveGenreTheme } from '../../../domains/work/genreTheme';
-import { extractMeta } from '../../../utils/markdownParser';
 import {
   MOOD_TAGS, THEME_MOODS, splitThemes, filterByMoods, groupByFamily, pickRandom, getAllThemes,
 } from '../../../domains/work/themeCatalog';
@@ -61,7 +60,7 @@ const ThemeGalleryModal = () => {
     if (!work) return;
     try {
       const result = await setWorkTheme(work, theme);
-      setLoaded((prev) => prev && ({ ...prev, description: result.description }));
+      setLoaded((prev) => prev && ({ ...prev, meta: result.meta, description: result.description }));
       window.dispatchEvent(new CustomEvent('galpi-theme-cycled', { detail: { workId, ...result } }));
       setError('');
     } catch {
@@ -74,7 +73,7 @@ const ThemeGalleryModal = () => {
   const work = loaded && String(loaded.id) === String(workId) ? loaded : null;
 
   const current = work ? getCurrentThemeOverride(work) : 'auto';
-  const effective = work ? resolveGenreTheme(work.genre, extractMeta(work.description || '').meta.themeOverride) : null;
+  const effective = work ? resolveGenreTheme(work.genre, current) : null;
   const { recommended, others } = splitThemes(work?.genre);
   const shownRecommended = filterByMoods(recommended, moods);
   const shownOthers = filterByMoods(others, moods);

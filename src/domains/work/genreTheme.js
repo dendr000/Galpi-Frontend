@@ -3,7 +3,7 @@
 // 테마는 CSS에서 [data-genre-theme="..."] 속성 선택자로 소비된다.
 // 작가가 GNB 팔레트 버튼으로 직접 고른 테마(themeOverride)가 있으면 장르 자동 추천보다 우선한다.
 import api from '../../api/axiosCore';
-import { extractMeta, buildMetaStr } from '../../utils/markdownParser';
+import { readWork, workFields } from '../../utils/markdownParser';
 
 // 분류 키워드 그룹 → 그 키워드가 하나라도 있으면 순환 후보에 들어가는 테마 값 목록.
 // 새 테마를 실제로 구현하면 여기 themes 배열에 한 줄만 추가하면 팔레트 순환에 자동으로 들어간다.
@@ -85,18 +85,18 @@ export const resolveGenreTheme = (genreString, override) => {
 
 // 작품의 테마를 지정한 값으로 바꾸고 서버에 저장한다('auto' 면 수동 지정을 지운다).
 export const setWorkTheme = async (work, theme) => {
-  const parsed = extractMeta(work.description || '');
+  const parsed = readWork(work);
   const newMeta = { ...parsed.meta };
   if (!theme || theme === 'auto') delete newMeta.themeOverride;
   else newMeta.themeOverride = theme;
-  const newDescription = buildMetaStr(parsed.clean, newMeta);
+  const fields = workFields(newMeta, parsed.clean);
 
-  await api.put(`/api/works/${work.id}`, { ...work, description: newDescription });
-  return { theme: theme || 'auto', description: newDescription };
+  await api.put(`/api/works/${work.id}`, { ...work, ...fields });
+  return { theme: theme || 'auto', ...fields };
 };
 
 // 현재 작품에 수동 지정된 테마('auto' 면 지정 없음)
-export const getCurrentThemeOverride = (work) => extractMeta(work.description || '').meta.themeOverride || 'auto';
+export const getCurrentThemeOverride = (work) => readWork(work).meta.themeOverride || 'auto';
 
 // 상단 메뉴의 "작품 테마 바꾸기"가 쓰던 순환: 현재 work의 분류에서 순환 가능한 다음 테마로 넘기고 저장한다.
 // 순환 후보가 없으면 null을 반환(호출 측에서 "이 작품엔 테마가 없음" 안내용으로 사용).

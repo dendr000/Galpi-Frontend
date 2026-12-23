@@ -1,6 +1,6 @@
 // Copyright (c) dendr000. MIT License.
 // 휴지통과 수정 이력에서 쓰는 글자: 종류 이름, 시각, 보관된 행에서 읽을 본문 뽑기.
-import { extractMeta } from '../../utils/markdownParser';
+import { readWork } from '../../utils/markdownParser';
 
 export const TYPE_LABEL = { WORK: '작품', CHARACTER: '캐릭터', PAGE: '하위 문서' };
 
@@ -21,7 +21,7 @@ const parseProps = (raw) => {
 export const previewText = (type, row) => {
   if (type === 'PAGE') return row.content || '';
   if (type === 'WORK') {
-    const { meta, clean } = extractMeta(row.description || '');
+    const { meta, clean } = readWork(row);
     return [meta?.overview, clean].filter(Boolean).join('\n\n');
   }
   const props = parseProps(row.dynamic_properties);

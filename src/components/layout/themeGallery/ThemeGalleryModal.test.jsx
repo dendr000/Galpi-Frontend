@@ -43,7 +43,7 @@ describe('ThemeGalleryModal', () => {
     await open();
     fireEvent.click((await screen.findByText('무협 · 묵향')).closest('button'));
     await waitFor(() => expect(api.put).toHaveBeenCalledTimes(1));
-    expect(api.put.mock.calls[0][1].description).toContain('wuxia');
+    expect(api.put.mock.calls[0][1].meta).toContain('wuxia');
     await waitFor(() => expect(heard).toHaveBeenCalled());
     expect(screen.getByText('사용 중')).toBeTruthy();
     window.removeEventListener('galpi-theme-cycled', heard);

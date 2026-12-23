@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { extractMeta, buildMetaStr } from './metaUtils';
+import { extractMeta } from './metaUtils';
 
 describe('extractMeta', () => {
   it('비어 있으면 빈 clean/meta', () => {
@@ -44,32 +44,5 @@ describe('extractMeta', () => {
     const r = extractMeta('앞 문장 [META_DATA:{"a":2}] 뒤 문장');
     expect(r.meta).toEqual({ a: 2 });
     expect(r.clean).toBe('앞 문장  뒤 문장');
-  });
-});
-
-describe('buildMetaStr', () => {
-  it('메타가 비어 있으면 본문을 그대로 돌려준다', () => {
-    expect(buildMetaStr('본문', {})).toBe('본문');
-    expect(buildMetaStr('본문', null)).toBe('본문');
-    expect(buildMetaStr('본문', undefined)).toBe('본문');
-  });
-
-  it('메타 줄 + 줄바꿈 + 본문 형태로 만든다', () => {
-    expect(buildMetaStr('본문', { a: 1 })).toBe('[META_DATA:{"a":1}]\n본문');
-  });
-
-  it('본문이 비어 있어도 메타 줄은 만든다', () => {
-    expect(buildMetaStr('', { a: 1 })).toBe('[META_DATA:{"a":1}]\n');
-    expect(buildMetaStr(null, { a: 1 })).toBe('[META_DATA:{"a":1}]\n');
-  });
-
-  it('본문 앞뒤 공백은 정리한다', () => {
-    expect(buildMetaStr('  본문  ', { a: 1 })).toBe('[META_DATA:{"a":1}]\n본문');
-  });
-
-  it('extractMeta와 왕복해도 값이 보존된다', () => {
-    const meta = { alias: '약칭', 태그: '하렘, 헌터', _groupOrder: { 관계: ['연인', '친구'] } };
-    const built = buildMetaStr('첫 줄\n둘째 줄', meta);
-    expect(extractMeta(built)).toEqual({ clean: '첫 줄\n둘째 줄', meta });
   });
 });

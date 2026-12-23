@@ -37,7 +37,7 @@ import './themes/ninja-moon.css';
 import './themes/mission-system.css';
 import { resolveGenreTheme } from '../../domains/work/genreTheme';
 import GenreCursor from '../../components/common/GenreCursor';
-import { extractMeta } from '../../utils/markdownParser';
+import { readWork } from '../../utils/markdownParser';
 import { sanitizeFilenameTitle } from '../../utils/filenameSanitizer';
 import MarkdownRenderer from '../../domains/macro/MarkdownRenderer';
 import { IconPen } from '../../components/common/icons/DomainIcons';
@@ -95,7 +95,7 @@ const WorkDetailPage = () => {
 
   // 커스텀 드래그 인터랙션 제어 훅 바인딩
   // (그룹에 보이는 캐릭터를 화면과 같은 기준으로 고르려고 "여러 값일 때 그룹 표시" 설정도 넘긴다)
-  const workMetaForGroups = extractMeta(data.work?.description || '').meta;
+  const workMetaForGroups = readWork(data.work).meta;
   const multiGroupMode = getMultiGroupMode(workMetaForGroups);
   const hiddenGroupValues = getGroupHideValues(workMetaForGroups, data.groupCriteria);
   const { handleCharDragStart, handleCharDragOver, handleCharDragEnd } = useCharacterDrag(data.characters, data.setCharacters, data.groupCriteria, multiGroupMode, hiddenGroupValues);
@@ -152,7 +152,7 @@ const WorkDetailPage = () => {
   useEffect(() => {
     const handleThemeCycled = (e) => {
       if (String(e.detail.workId) !== String(data.workId)) return;
-      data.setWork(prev => prev && ({ ...prev, description: e.detail.description }));
+      data.setWork(prev => prev && ({ ...prev, meta: e.detail.meta, description: e.detail.description }));
     };
     window.addEventListener('galpi-theme-cycled', handleThemeCycled);
     return () => window.removeEventListener('galpi-theme-cycled', handleThemeCycled);
@@ -180,12 +180,12 @@ const WorkDetailPage = () => {
   // (Footer.module.css/각 테마 CSS의 gt-footer 규칙은 이 새 속성만 본다).
   useEffect(() => {
     if (!data.work) return;
-    const parsed = extractMeta(data.work.description || "");
+    const parsed = readWork(data.work);
     const theme = resolveGenreTheme(data.work.genre, parsed.meta.themeOverride);
     if (theme) document.body.setAttribute('data-footer-theme', theme);
     else document.body.removeAttribute('data-footer-theme');
     return () => document.body.removeAttribute('data-footer-theme');
-  }, [data.work?.genre, data.work?.description]);
+  }, [data.work?.genre, data.work?.meta, data.work?.description]);
 
   // 폭 설정(전체 폭 / 본문 폭 제한)에 따라 테마 영역과 안쪽 칼럼의 클래스를 정한다
   const layoutWidth = useSettingStore((s) => s.layoutWidth);
@@ -205,7 +205,7 @@ const WorkDetailPage = () => {
   }
 
   // 렌더링에 요구되는 메타데이터 및 이미지 경로 세팅
-  const parsedDesc = extractMeta(data.work.description || "");
+  const parsedDesc = readWork(data.work);
   const coverExt = parsedDesc.meta.coverExt;
   const charExt = parsedDesc.meta.charExt || "png";
   const imgVariants = parsedDesc.meta.imgVariants || [];

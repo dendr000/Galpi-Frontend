@@ -4,6 +4,7 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { useSearchParams, useNavigate } from 'react-router-dom';
 import api from '../../api/axiosCore';
+import { readWork } from '../../utils/markdownParser';
 import { sanitizeFilenameTitle } from '../../utils/filenameSanitizer';
 import { getNextSortOrderBase } from './sortOrder';
 
@@ -96,12 +97,7 @@ export const useBulkStudioData = () => {
     
     try {
       const targetWork = currentWorks.find(w => String(w.id) === String(workId));
-      let meta = {};
-      if (targetWork?.description) {
-        const match = targetWork.description.match(/\[META_DATA:(.*?)\]/);
-        if (match) { try { meta = JSON.parse(match[1]); } catch(e){} }
-      }
-      setWorkMeta(meta);
+      setWorkMeta(readWork(targetWork).meta);
 
       const res = await api.get(`/api/characters?workId=${workId}`);
       let chars = res.data.filter(c => !c.isTrash);

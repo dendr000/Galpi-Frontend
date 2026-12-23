@@ -6,7 +6,7 @@ import { useState, useEffect } from 'react';
 import { useParams, useNavigate, useSearchParams } from 'react-router-dom';
 import api from '../../api/axiosCore';
 import { waitForSaves } from '../../utils/saveQueue';
-import { extractMeta } from '../../utils/markdownParser';
+import { readWork } from '../../utils/markdownParser';
 import { queryTocHeadings } from './tocScan';
 
 export const useWorkDetailData = () => {
@@ -69,7 +69,7 @@ export const useWorkDetailData = () => {
         ]);
         
         setWork(wRes.data);
-        const parsed = extractMeta(wRes.data.description);
+        const parsed = readWork(wRes.data);
         if (parsed.meta.coverY !== undefined) {
           setCoverY(parsed.meta.coverY);
         }

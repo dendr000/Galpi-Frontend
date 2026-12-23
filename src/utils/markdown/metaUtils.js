@@ -1,4 +1,5 @@
 // 파일 위치: src/utils/markdown/metaUtils.js
+// 예전 방식(본문 첫 줄의 [META_DATA:{...}])을 읽는다. 작품은 workMeta.js 의 readWork 로 읽는다.
 export const extractMeta = (text) => {
     if (!text) return { clean: "", meta: {} };
     let meta = {};
@@ -18,9 +19,4 @@ export const extractMeta = (text) => {
         }
     }
     return { clean, meta };
-};
-
-export const buildMetaStr = (desc, meta) => {
-    if (!meta || Object.keys(meta).length === 0) return desc;
-    return `[META_DATA:${JSON.stringify(meta)}]\n${desc ? desc.trim() : ""}`;
 };

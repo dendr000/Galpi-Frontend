@@ -29,7 +29,7 @@ const saveWith = async (workMeta) => {
   );
   await act(async () => { await result.current.handleSave(true); });
   const body = apiMock.put.mock.calls[0][1];
-  return JSON.parse(body.description.split('\n')[0].replace(/^\[META_DATA:/, '').replace(/\]$/, ''));
+  return JSON.parse(body.meta);
 };
 
 const baseMeta = (over = {}) => ({

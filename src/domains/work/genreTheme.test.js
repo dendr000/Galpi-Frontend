@@ -4,7 +4,7 @@ vi.mock('../../api/axiosCore', () => ({ default: { put: vi.fn() } }));
 
 import api from '../../api/axiosCore';
 import { getThemeCycle, detectGenreTheme, resolveGenreTheme, cycleWorkTheme, setWorkTheme, getCurrentThemeOverride, THEME_LABELS } from './genreTheme';
-import { extractMeta } from '../../utils/markdownParser';
+import { readWork } from '../../utils/markdownParser';
 
 describe('getThemeCycle', () => {
   it('분류가 비어 있거나 매칭이 없으면 빈 배열', () => {
@@ -128,10 +128,10 @@ describe('cycleWorkTheme', () => {
   it('auto에서 다음(첫 번째 테마)으로 넘기고 서버에 저장한다', async () => {
     const result = await cycleWorkTheme(makeWork());
     expect(result.theme).toBe('cyberpunk-neon');
-    expect(extractMeta(result.description).meta.themeOverride).toBe('cyberpunk-neon');
-    expect(extractMeta(result.description).clean).toBe('본문');
+    expect(readWork(result).meta.themeOverride).toBe('cyberpunk-neon');
+    expect(readWork(result).clean).toBe('본문');
     expect(api.put).toHaveBeenCalledTimes(1);
-    expect(api.put).toHaveBeenCalledWith('/api/works/5', expect.objectContaining({ id: 5, description: result.description }));
+    expect(api.put).toHaveBeenCalledWith('/api/works/5', expect.objectContaining({ id: 5, meta: result.meta, description: '본문' }));
   });
 
   it('현재 테마의 다음 테마로 한 칸씩 이동한다', async () => {
@@ -143,14 +143,14 @@ describe('cycleWorkTheme', () => {
     const work = makeWork({ description: '[META_DATA:{"themeOverride":"cyberpunk-graffiti"}]\n본문' });
     const result = await cycleWorkTheme(work);
     expect(result.theme).toBe('auto');
-    expect(extractMeta(result.description).meta.themeOverride).toBeUndefined();
+    expect(readWork(result).meta.themeOverride).toBeUndefined();
     expect(result.description).toBe('본문');
   });
 
   it('다른 메타 값(약칭 등)은 그대로 보존한다', async () => {
     const work = makeWork({ description: '[META_DATA:{"alias":"약칭"}]\n본문' });
     const result = await cycleWorkTheme(work);
-    expect(extractMeta(result.description).meta).toEqual({ alias: '약칭', themeOverride: 'cyberpunk-neon' });
+    expect(readWork(result).meta).toEqual({ alias: '약칭', themeOverride: 'cyberpunk-neon' });
   });
 
   it("순환 후보에 없는 옛 테마가 저장돼 있으면 'auto'로 초기화한다", async () => {
@@ -165,7 +165,7 @@ describe('cycleWorkTheme', () => {
     for (let i = 0; i < cycleLength; i += 1) {
       const result = await cycleWorkTheme(work);
       seen.push(result.theme);
-      work = { ...work, description: result.description };
+      work = { ...work, meta: result.meta, description: result.description };
     }
     expect(seen).toEqual(['cyberpunk-neon', 'cyberpunk-terminal', 'cyberpunk-graffiti', 'auto']);
   });
@@ -178,14 +178,14 @@ describe('setWorkTheme', () => {
   it('다른 장르의 테마도 지정할 수 있고 서버에 저장한다', async () => {
     const r = await setWorkTheme(work, 'academy-atlas');
     expect(r.theme).toBe('academy-atlas');
-    expect(getCurrentThemeOverride({ description: r.description })).toBe('academy-atlas');
-    expect(api.put).toHaveBeenCalledWith('/api/works/7', expect.objectContaining({ description: r.description }));
+    expect(getCurrentThemeOverride(r)).toBe('academy-atlas');
+    expect(api.put).toHaveBeenCalledWith('/api/works/7', expect.objectContaining({ meta: '{"themeOverride":"academy-atlas"}', description: '본문' }));
   });
 
   it("'auto' 를 지정하면 수동 지정을 지우고 본문은 그대로 둔다", async () => {
     const withTheme = { ...work, description: '[META_DATA:{"themeOverride":"wuxia"}]\n본문' };
     const r = await setWorkTheme(withTheme, 'auto');
-    expect(getCurrentThemeOverride({ description: r.description })).toBe('auto');
-    expect(extractMeta(r.description).clean).toBe('본문');
+    expect(getCurrentThemeOverride(r)).toBe('auto');
+    expect(readWork(r).clean).toBe('본문');
   });
 });

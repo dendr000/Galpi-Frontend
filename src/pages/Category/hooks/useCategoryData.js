@@ -3,7 +3,7 @@
 import { useState, useEffect, useMemo } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import api from '../../../api/axiosCore';
-import { extractMeta } from '../../../utils/markdownParser';
+import { readWork } from '../../../utils/markdownParser';
 
 export const useCategoryData = () => {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -44,7 +44,7 @@ export const useCategoryData = () => {
       let tags = [];
       if (w.genre) tags.push(...w.genre.split(','));
       
-      const parsed = extractMeta(w.description || "");
+      const parsed = readWork(w);
       if (parsed.meta) {
         ['장르', '태그', '분류'].forEach(k => {
           if (parsed.meta[k]) tags.push(...String(parsed.meta[k]).split(','));

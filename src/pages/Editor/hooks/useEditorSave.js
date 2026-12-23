@@ -3,7 +3,7 @@ import { useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import api from '../../../api/axiosCore';
 import { enqueueSave, waitForSaves } from '../../../utils/saveQueue';
-import { extractMeta } from '../../../utils/markdownParser';
+import { readWork, workFields } from '../../../utils/markdownParser';
 import { carryOverCharacterSystemProps } from '../../../domains/character/characterOrder';
 import { applyRatingMeta } from '../../../domains/character/ratings';
 import { applyMultiGroupMeta } from '../../../domains/character/characterGroups';
@@ -80,9 +80,8 @@ export const useEditorSave = ({
         });
         if (Object.keys(goObj).length > 0) meta._groupOrder = goObj; else delete meta._groupOrder;
 
-        const finalDesc = `[META_DATA:${JSON.stringify(meta)}]\n${rawText}`;
         const payload = {
-          title, description: finalDesc, creator: workMeta.creator, genre: workMeta.genre, status: workMeta.status,
+          title, ...workFields(meta, rawText), creator: workMeta.creator, genre: workMeta.genre, status: workMeta.status,
           checkDate: new Date().toLocaleDateString('ko-KR')
         };
 
@@ -152,7 +151,7 @@ export const useEditorSave = ({
         dp["제작자"] = workContext ? (workContext.creator || "미상") : "미상";
         dp._propOrder = pOrder;
 
-        const cExt = workContext ? (extractMeta(workContext.description).meta.charExt || 'png') : 'png';
+        const cExt = readWork(workContext).meta.charExt || 'png';
         payload.imageCode = `${workContext?.title || '불명'}_${title}.${cExt}`;
         dp._isHidden = isHidden;
         payload.dynamicProperties = JSON.stringify(dp);

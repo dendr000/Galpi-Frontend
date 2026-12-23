@@ -47,7 +47,7 @@ src/
  │   ├── replaceInputText.js                    # 입력칸 글자를 코드로 바꾸는 함수(React 상태와 실행 취소에 반영)
  │   ├── saveQueue.js                           # 편집기 저장을 순서대로 실행하고, 저장이 끝나기를 기다리는 함수
  │   ├── saveQueue.test.js                      # 저장 순서 시험
- │   └── markdownParser.js                      # 마크다운 구문 파싱 및 최상단 프론트매터(Meta) JSON 추출 파서 엔진
+ │   └── markdownParser.js                      # 마크다운 도구 모음(작품 설정 읽고 쓰기는 markdown/workMeta.js)
  │
  ├── hooks/                                     # [애플리케이션 전역 커스텀 훅]
  │   ├── useBacklinkRouter.js                   # 문서 본문 내 백링크 태그 선택 시 라우터를 변환해주는 커스텀 액션 훅

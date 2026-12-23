@@ -2,7 +2,7 @@
 import { useEffect } from 'react';
 import api from '../../../api/axiosCore';
 import { waitForSaves } from '../../../utils/saveQueue';
-import { extractMeta } from '../../../utils/markdownParser';
+import { readWork } from '../../../utils/markdownParser';
 import { SYSTEM_PROPS } from '../constants/editorConstants';
 import { getMultiGroupMode } from '../../../domains/character/characterGroups';
 import { formatGroupHideStr } from '../../../domains/character/groupHide';
@@ -48,7 +48,7 @@ export const useEditorFetch = ({
             const data = res.data;
             setTitle(data.title || '');
 
-            const parsed = extractMeta(data.description);
+            const parsed = readWork(data);
             setRawText(parsed.clean);
             setOverviewText(parsed.meta.overview || '');
 

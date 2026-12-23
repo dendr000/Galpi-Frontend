@@ -3,7 +3,7 @@
 import React, { useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import api from '../../api/axiosCore';
-import { extractMeta } from '../../utils/markdownParser';
+import { readWork, workFields } from '../../utils/markdownParser';
 import styles from '../../pages/WorkDetail/WorkDetail.module.css';
 import Icon from '../../components/common/icons/Icon';
 
@@ -28,12 +28,11 @@ const WorkCover = ({ work, workId, coverExt, coverUrl, coverY, setCoverY, isCove
   const handleCoverMouseUp = () => setIsCoverDragging(false);
 
   const saveCoverPosition = async () => {
-    const parsed = extractMeta(work.description);
-    parsed.meta.coverY = coverY;
-    const finalDesc = `[META_DATA:${JSON.stringify(parsed.meta)}]\n${parsed.clean}`;
+    const parsed = readWork(work);
+    const fields = workFields({ ...parsed.meta, coverY }, parsed.clean);
     try {
-      await api.put(`/api/works/${workId}`, { ...work, description: finalDesc });
-      setWork(prev => ({ ...prev, description: finalDesc }));
+      await api.put(`/api/works/${workId}`, { ...work, ...fields });
+      setWork(prev => ({ ...prev, ...fields }));
       setIsCoverEdit(false);
     } catch(e) {
         alert("위치 저장 실패");

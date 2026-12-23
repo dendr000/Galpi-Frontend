@@ -36,7 +36,7 @@ const open = async (query) => {
 };
 const PAGE = 'type=page&action=edit&workId=5&id=7';
 const WORK = 'type=work&action=edit&id=5';
-const savedMeta = () => JSON.parse(apiMock.put.mock.calls[0][1].description.split('\n')[0].replace(/^\[META_DATA:/, '').replace(/\]$/, ''));
+const savedMeta = () => JSON.parse(apiMock.put.mock.calls[0][1].meta);
 
 describe('하위 문서의 위치', () => {
   it('자동 저장해도 부모 문서가 유지된다', async () => {

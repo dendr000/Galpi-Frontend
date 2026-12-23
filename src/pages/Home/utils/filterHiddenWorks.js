@@ -6,7 +6,7 @@
 export const normalizeCategory = (s) => String(s).replace(/[\s#*[\]]/g, '').toLowerCase();
 
 // 작품에 붙은 모든 분류 태그: genre 필드(쉼표 구분) + 설명 메타의 장르/태그/분류.
-// metaInfo는 extractMeta(description)의 결과({ clean, meta })다.
+// metaInfo는 readWork(work)의 결과({ clean, meta })다.
 export const collectWorkTags = (work) => {
   const tags = [];
   if (work.genre) tags.push(...work.genre.split(','));

@@ -3,8 +3,8 @@
 // 하위 모듈들의 기능을 명시하여 외부 컴포넌트에서 필요한 기능만 직관적으로 임포트할 수 있도록 연결합니다.
 
 // 1. 메타데이터 파서 및 조립 모듈
-// 기능: 문서 본문에 은닉된 '[META_DATA:{...}]' 형태의 JSON 설정값을 파싱하여 객체로 추출하거나, 저장 시 다시 병합
-export { extractMeta, buildMetaStr } from './markdown/metaUtils';
+// 기능: 작품의 설정(meta)과 본문을 나누어 읽고, 저장할 모양으로 만든다
+export { readWork, workFields } from './markdown/workMeta';
 
 // 2. 커스텀 마크다운 문법 1차 해독기 모듈
 // 기능: 갈피 전용 특수 마크다운 문법(폰트, 크기, 정렬, 색상, 커스텀 표 등)을 HTML 뼈대 및 예약어로 변환

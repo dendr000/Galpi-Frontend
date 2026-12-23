@@ -4,7 +4,7 @@ import { isWorkHidden } from '../../../pages/Home/utils/filterHiddenWorks';
 
 const norm = (s) => String(s || '').toLowerCase();
 
-// works: metaInfo(extractMeta 결과)가 붙은 작품 목록. includeHidden이 false면 숨김 분류에 걸린 작품은 뺀다.
+// works: metaInfo(readWork 결과)가 붙은 작품 목록. includeHidden이 false면 숨김 분류에 걸린 작품은 뺀다.
 // 포함할 때는 hidden 표시를 남겨서 화면에서 구분할 수 있게 한다.
 export const buildCandidates = (works, hiddenCats, includeHidden) => {
   const list = works.map((w) => ({
