@@ -65,6 +65,8 @@ src/
  │   │   │   ├── Icon.jsx                       # 이모티콘 대신 쓰는 SVG 아이콘 컴포넌트(글자색과 글자 크기를 따름)
  │   │   │   └── iconRegistry.js                # assets/icons/*.svg 를 이름으로 꺼내 쓰는 등록부와 문자열 HTML 용 iconHtml
  │   │   ├── ModalOverlay.jsx                   # 팝업 모달창 활성화 시 뒷배경을 어둡게 처리하는 공통 UI 레이어 컴포넌트
+ │   │   ├── BackupPanel.jsx                    # 환경 설정의 백업 탭(마지막 백업 시각, 저장 위치, 지금 백업)
+ │   │   ├── BackupPanel.test.jsx               # 백업 탭 시험
  │   │   ├── SettingModal.jsx                   # 사용자 뷰 설정 변경값을 스토어에 바인딩하는 시스템 환경설정 팝업
  │   │   ├── SettingModal.test.jsx              # 환경 설정 창의 줄 간격, 자동 저장 연결 시험
  │   │   └── TextPromptModal.jsx                # window.prompt 대신 쓰는 앱 안의 글자 입력 모달(Electron exe 는 prompt 미지원)

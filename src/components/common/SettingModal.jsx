@@ -3,6 +3,8 @@ import React, { useState } from 'react';
 import useSettingStore from '../../store/useSettingStore';
 import { IconGear, IconX, IconEye, IconKeyboard, IconLock } from './icons/SettingsIcon';
 import GateSettingsPanel from './GateSettingsPanel';
+import BackupPanel from './BackupPanel';
+import Icon from './icons/Icon';
 import { AUTO_SAVE_OPTIONS } from '../../pages/Editor/hooks/autoSaveDelay';
 
 const SettingModal = ({ isOpen, onClose }) => {
@@ -28,6 +30,7 @@ const SettingModal = ({ isOpen, onClose }) => {
     { id: 'appearance', icon: <IconEye size={16} />, label: '화면 및 텍스트' },
     { id: 'editor', icon: <IconKeyboard size={16} />, label: '에디터 및 단축키' },
     { id: 'security', icon: <IconLock size={16} />, label: '보안 및 인증' },
+    { id: 'backup', icon: <Icon name="save" size={16} />, label: '백업' },
   ];
 
   const inputStyle = { padding: '10px 12px', border: '1px solid var(--border-color)', borderRadius: '6px', background: 'var(--surface-color)', color: 'var(--text-primary)', outline: 'none', width: '100%', boxSizing: 'border-box', marginTop: '6px', fontSize: '13.5px' };
@@ -207,6 +210,7 @@ const SettingModal = ({ isOpen, onClose }) => {
             )}
 
             {activeTab === 'security' && <GateSettingsPanel />}
+            {activeTab === 'backup' && <BackupPanel />}
           </div>
         </div>
       </div>
