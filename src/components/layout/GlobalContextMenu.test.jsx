@@ -4,7 +4,7 @@ import { render, screen, fireEvent, waitFor, cleanup } from '@testing-library/re
 import { MemoryRouter, useLocation } from 'react-router-dom';
 
 vi.mock('../../api/axiosCore', () => ({
-  default: { get: vi.fn(), delete: vi.fn() },
+  default: { get: vi.fn(), delete: vi.fn(), post: vi.fn() },
 }));
 
 import api from '../../api/axiosCore';
@@ -27,6 +27,7 @@ const openMenu = () => fireEvent.contextMenu(document.body, { shiftKey: true, cl
 beforeEach(() => {
   api.get.mockReset();
   api.delete.mockReset();
+  api.post.mockReset();
   vi.spyOn(window, 'alert').mockImplementation(() => {});
 });
 
@@ -273,5 +274,30 @@ describe('GlobalContextMenu - 검색에 숨김 분류 작품 포함 설정', () 
     openMenu();
     fireEvent.click(screen.getByText(/숨김 작품 검색/));
     expect(screen.queryByText(/숨김 작품 검색/)).toBeNull();
+  });
+});
+
+describe('GlobalContextMenu - 선택 문구 새 메모로', () => {
+  const removeAllRanges = vi.fn();
+  const save = () => {
+    vi.spyOn(window, 'getSelection').mockReturnValue({ toString: () => '고른 글', removeAllRanges });
+    renderAt('/');
+    openMenu();
+    fireEvent.click(screen.getByText(/선택 문구 새 메모로/));
+  };
+
+  it('브라우저가 아니라 서버에 저장한다(버그: 메모 창을 열면 사라졌다)', async () => {
+    api.post.mockResolvedValue({});
+    save();
+    await waitFor(() => expect(window.alert).toHaveBeenCalledWith(expect.stringContaining('저장했습니다')));
+    expect(api.post).toHaveBeenCalledWith('/api/memos', expect.objectContaining({ content: '고른 글', folder: '기타' }));
+  });
+
+  it('저장하지 못하면 저장됐다고 하지 않고 선택도 풀지 않는다', async () => {
+    removeAllRanges.mockClear();
+    api.post.mockRejectedValue(new Error('끊김'));
+    save();
+    await waitFor(() => expect(window.alert).toHaveBeenCalledWith(expect.stringContaining('저장하지 못했습니다')));
+    expect(removeAllRanges).not.toHaveBeenCalled();
   });
 });

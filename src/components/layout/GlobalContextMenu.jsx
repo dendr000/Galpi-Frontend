@@ -5,6 +5,7 @@ import api from '../../api/axiosCore';
 import { IconEyeOff } from '../common/icons/DomainIcons';
 import { getIncludeHidden, setIncludeHidden } from './search/searchSettings';
 import Icon from '../common/icons/Icon';
+import { selectionMemo } from '../../domains/memo/shared/selectionMemo';
 
 const RECENT_EXCLUDED_KEY = 'galpi-recent-excluded';
 const isRecentExcluded = (id) => {
@@ -92,28 +93,19 @@ const GlobalContextMenu = () => {
     setMenu(prev => ({ ...prev, isOpen: false }));
   };
 
-  const addSelectionToMemo = () => {
+  // 메모의 원본은 DB다. 브라우저에만 적으면 메모 창을 여는 순간 서버 목록에 밀려 사라진다.
+  const addSelectionToMemo = async () => {
     const text = menu.selectedText;
     if (!text) return;
-    
-    let currentMemoData = [];
-    try { currentMemoData = JSON.parse(localStorage.getItem('galpi-memos') || '[]'); } catch(e){}
-    
-    const newMemoId = Date.now();
-    const shortTitle = text.length > 12 ? text.substring(0, 12) + "..." : text;
-    currentMemoData.unshift({ 
-      id: newMemoId, 
-      folder: "기타",
-      title: shortTitle, 
-      content: text, 
-      updatedAt: newMemoId, 
-      sortOrder: -1 
-    });
-    
-    localStorage.setItem('galpi-memos', JSON.stringify(currentMemoData));
-    try { window.getSelection().removeAllRanges(); } catch(e){}
     setMenu(prev => ({ ...prev, isOpen: false }));
-    alert("'기타' 탭에 메모가 안전하게 저장되었습니다!"); // ★ 알림 텍스트 수정
+    try {
+      await api.post('/api/memos', selectionMemo(text));
+    } catch {
+      alert('메모를 저장하지 못했습니다. 선택한 글은 그대로 있으니 다시 시도하세요.');
+      return;
+    }
+    window.getSelection()?.removeAllRanges();
+    alert("'기타' 탭에 메모를 저장했습니다.");
   };
 
   const workPathMatch = location.pathname.match(/^\/work\/(\d+)/);

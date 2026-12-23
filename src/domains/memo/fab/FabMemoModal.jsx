@@ -1,5 +1,6 @@
 // 파일 위치: src/domains/memo/fab/FabMemoModal.jsx
 import React, { useState, useEffect, useCallback } from 'react';
+import { keepUnsentMemos } from '../shared/selectionMemo';
 import api from '../../../api/axiosCore';
 import { useModalStore } from '../../../store/useModalStore';
 import FabMemoSidebar from './components/FabMemoSidebar';
@@ -38,7 +39,7 @@ const FabMemoModal = ({ bpCore, globalBpList }) => {
       api.get('/api/memos').then(res => {
         if (res.data) {
           setMemoData(prev => {
-            const localMemos = prev.filter(m => String(m.id).startsWith('local_'));
+            const localMemos = keepUnsentMemos(prev, res.data);
             const merged = [...localMemos, ...res.data];
             localStorage.setItem('galpi-memos', JSON.stringify(merged));
             return merged;

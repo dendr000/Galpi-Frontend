@@ -93,6 +93,12 @@ src/
  │           ├── searchSuggest.js               # 후보 만들기와 추천 순위 계산(순수 함수)
  │           └── searchSettings.js              # 숨김 분류 작품 포함 여부 설정(localStorage + 이벤트)
  │
+ ├── settingsSync/                              # 브라우저 설정을 DB와 맞추기
+ │   ├── startSettingsSync.js                   # 앱 시작 때 연결
+ │   ├── settingsSync.js                        # 받아 맞추고 바뀐 것 보내기
+ │   ├── mergeSetting.js                        # 처음 맞출 때 합치는 규칙
+ │   ├── syncedKeys.js                          # DB에 저장하는 설정 이름
+ │   └── settingsSync.test.js
  ├── domains/                                   # [핵심 비즈니스 로직 및 기능별 묶음]
  │   ├── history/                               # 휴지통과 수정 이력
  │   │   ├── HistoryButton.jsx                  # 이력 창을 여는 버튼
