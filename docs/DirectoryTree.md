@@ -67,6 +67,7 @@ src/
  │   │   ├── ModalOverlay.jsx                   # 팝업 모달창 활성화 시 뒷배경을 어둡게 처리하는 공통 UI 레이어 컴포넌트
  │   │   ├── BackupPanel.jsx                    # 환경 설정의 백업 탭(마지막 백업 시각, 저장 위치, 지금 백업)
  │   │   ├── BackupPanel.test.jsx               # 백업 탭 시험
+ │   │   ├── ConfirmModal.jsx                   # 예/아니요를 묻는 앱 안의 확인 창(askConfirm)
  │   │   ├── SettingModal.jsx                   # 사용자 뷰 설정 변경값을 스토어에 바인딩하는 시스템 환경설정 팝업
  │   │   ├── SettingModal.test.jsx              # 환경 설정 창의 줄 간격, 자동 저장 연결 시험
  │   │   └── TextPromptModal.jsx                # window.prompt 대신 쓰는 앱 안의 글자 입력 모달(Electron exe 는 prompt 미지원)
@@ -93,6 +94,12 @@ src/
  │           └── searchSettings.js              # 숨김 분류 작품 포함 여부 설정(localStorage + 이벤트)
  │
  ├── domains/                                   # [핵심 비즈니스 로직 및 기능별 묶음]
+ │   ├── history/                               # 휴지통과 수정 이력
+ │   │   ├── HistoryButton.jsx                  # 이력 창을 여는 버튼
+ │   │   ├── HistoryModal.jsx                   # 이력 보기와 되돌리기 창
+ │   │   ├── TrashPanel.jsx                     # 환경 설정의 휴지통 탭
+ │   │   ├── snapshotText.js                    # 보관된 행에서 읽을 글 뽑기
+ │   │   └── history.test.jsx                   # 휴지통, 이력, 확인 창 시험
  │   ├── work/
  │   │   ├── backlink.js                        # 본문 [[이름]] 링크가 가리키는 같은 작품 캐릭터/다른 작품을 찾는 순수 로직
  │   │   ├── FloatingLeftTree.jsx               # 하위 위키 문서들의 부모-자식 계층 구조를 시각화하는 플로팅 사이드 트리

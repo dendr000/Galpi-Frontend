@@ -35,25 +35,25 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-describe('GlobalContextMenu - 현재 작품 영구 삭제 모달', () => {
+describe('GlobalContextMenu - 현재 작품 삭제 모달', () => {
   const openDeleteDialog = () => {
     renderAt('/work/33');
     openMenu();
-    fireEvent.click(screen.getByText(/현재 작품 영구 삭제/));
+    fireEvent.click(screen.getByText(/현재 작품 삭제/));
     return screen.getByPlaceholderText('delete');
   };
 
   it('Shift 없이 우클릭하면 메뉴가 뜨지 않는다', () => {
     renderAt('/work/33');
     fireEvent.contextMenu(document.body, { clientX: 100, clientY: 100 });
-    expect(screen.queryByText(/현재 작품 영구 삭제/)).toBeNull();
+    expect(screen.queryByText(/현재 작품 삭제/)).toBeNull();
   });
 
   it('작품 페이지가 아니면 삭제 항목이 없다', () => {
     renderAt('/');
     openMenu();
     expect(screen.getByText(/페이지 새로고침/)).toBeTruthy();
-    expect(screen.queryByText(/현재 작품 영구 삭제/)).toBeNull();
+    expect(screen.queryByText(/현재 작품 삭제/)).toBeNull();
   });
 
   // Electron(exe)은 window.prompt()를 지원하지 않아 예전 구현에서는 항목을 눌러도 아무 일도
@@ -65,13 +65,13 @@ describe('GlobalContextMenu - 현재 작품 영구 삭제 모달', () => {
     expect(input).toBeTruthy();
     expect(document.activeElement).toBe(input);
     expect(promptSpy).not.toHaveBeenCalled();
-    expect(screen.getByText(/소속 등장인물도 함께 삭제/)).toBeTruthy();
+    expect(screen.getByText(/소속 등장인물과 하위 문서도 함께 삭제/)).toBeTruthy();
   });
 
   it('틀린 문구를 입력하면 오류를 보여주고 삭제 요청을 보내지 않는다', () => {
     const input = openDeleteDialog();
     fireEvent.change(input, { target: { value: 'wrong' } });
-    fireEvent.click(screen.getByText('영구 삭제'));
+    fireEvent.click(screen.getByText('삭제'));
     expect(screen.getByText(/입력한 문구가 정확하지 않습니다/)).toBeTruthy();
     expect(api.delete).not.toHaveBeenCalled();
     expect(screen.getByPlaceholderText('delete')).toBeTruthy();
@@ -79,21 +79,21 @@ describe('GlobalContextMenu - 현재 작품 영구 삭제 모달', () => {
 
   it('비워 둔 채 누르면 삭제하지 않는다', () => {
     openDeleteDialog();
-    fireEvent.click(screen.getByText('영구 삭제'));
+    fireEvent.click(screen.getByText('삭제'));
     expect(api.delete).not.toHaveBeenCalled();
   });
 
   it('대소문자가 다르면(Delete) 삭제하지 않는다', () => {
     const input = openDeleteDialog();
     fireEvent.change(input, { target: { value: 'Delete' } });
-    fireEvent.click(screen.getByText('영구 삭제'));
+    fireEvent.click(screen.getByText('삭제'));
     expect(api.delete).not.toHaveBeenCalled();
   });
 
   it('문구를 다시 고치면 오류 메시지가 사라진다', () => {
     const input = openDeleteDialog();
     fireEvent.change(input, { target: { value: 'wrong' } });
-    fireEvent.click(screen.getByText('영구 삭제'));
+    fireEvent.click(screen.getByText('삭제'));
     fireEvent.change(input, { target: { value: 'delet' } });
     expect(screen.queryByText(/입력한 문구가 정확하지 않습니다/)).toBeNull();
   });
@@ -117,12 +117,12 @@ describe('GlobalContextMenu - 현재 작품 영구 삭제 모달', () => {
     api.delete.mockResolvedValue({});
     const input = openDeleteDialog();
     fireEvent.change(input, { target: { value: 'delete' } });
-    fireEvent.click(screen.getByText('영구 삭제'));
+    fireEvent.click(screen.getByText('삭제'));
 
     await waitFor(() => expect(screen.getByTestId('loc').textContent).toBe('/'));
     expect(api.delete).toHaveBeenCalledTimes(1);
     expect(api.delete).toHaveBeenCalledWith('/api/works/33');
-    expect(window.alert).toHaveBeenCalledWith(expect.stringContaining('파기'));
+    expect(window.alert).toHaveBeenCalledWith(expect.stringContaining('휴지통'));
     expect(screen.queryByPlaceholderText('delete')).toBeNull();
   });
 
@@ -138,13 +138,13 @@ describe('GlobalContextMenu - 현재 작품 영구 삭제 모달', () => {
     api.delete.mockRejectedValue(new Error('500'));
     const input = openDeleteDialog();
     fireEvent.change(input, { target: { value: 'delete' } });
-    fireEvent.click(screen.getByText('영구 삭제'));
+    fireEvent.click(screen.getByText('삭제'));
 
     await waitFor(() => expect(screen.getByText(/삭제 요청이 거부되었습니다/)).toBeTruthy());
     expect(screen.getByTestId('loc').textContent).toBe('/work/33');
     expect(screen.getByPlaceholderText('delete')).toBeTruthy();
     // 실패 뒤에는 다시 시도할 수 있어야 한다(버튼이 '삭제 중...'에 갇히면 안 된다).
-    expect(screen.getByText('영구 삭제')).toBeTruthy();
+    expect(screen.getByText('삭제')).toBeTruthy();
   });
 
   it('요청이 진행 중일 때 연달아 눌러도 삭제 요청은 한 번만 간다', async () => {
@@ -152,7 +152,7 @@ describe('GlobalContextMenu - 현재 작품 영구 삭제 모달', () => {
     api.delete.mockImplementation(() => new Promise((r) => { resolve = r; }));
     const input = openDeleteDialog();
     fireEvent.change(input, { target: { value: 'delete' } });
-    fireEvent.click(screen.getByText('영구 삭제'));
+    fireEvent.click(screen.getByText('삭제'));
     fireEvent.keyDown(input, { key: 'Enter' });
     fireEvent.keyDown(input, { key: 'Enter' });
     expect(api.delete).toHaveBeenCalledTimes(1);

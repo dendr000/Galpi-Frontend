@@ -60,6 +60,8 @@ import BatchImageModal from '../../domains/character/BatchImageModal';
 
 // ★ 핵심 데이터 격리 처리용 통합 커스텀 데이터 훅 연결
 import api from '../../api/axiosCore';
+import HistoryButton from '../../domains/history/HistoryButton';
+import { askConfirm } from '../../utils/askConfirm';
 import useSettingStore from '../../store/useSettingStore';
 import { getWorkZoneLayout } from '../../utils/layoutWidth';
 import { MENU_ACTION_EVENT } from '../../components/layout/menuBar/menuActions';
@@ -309,8 +311,9 @@ const WorkDetailPage = () => {
                     <button className="wiki-btn gt-btn-edit" style={{ padding: '4px 10px', fontSize: '13px', display: 'flex', alignItems: 'center', gap: '5px' }} onClick={() => data.navigate(`/edit?type=page&action=edit&workId=${data.workId}&id=${activePage.id}`)}><IconPen size={13} /> 문서 편집</button>
                     {/* 최상위로 돌아가지 않고 이 문서와 같은 위치(같은 상위 문서 아래)에 바로 새 문서를 만든다 */}
                     <button type="button" aria-label="같은 위치에 새 문서" className="wiki-btn gt-btn-edit" style={{ padding: '4px 10px', fontSize: '13px', whiteSpace: 'nowrap' }} onClick={() => data.navigate(newPageUrl(data.workId, siblingParentId(activePage)))}>+ 같은 위치에 새 문서</button>
+                    <HistoryButton key={activePage.id} type="PAGE" targetId={activePage.id} title={activePage.title} className="wiki-btn gt-btn-edit" style={{ padding: '4px 10px', fontSize: '13px' }} />
                     <button className="wiki-btn gt-btn-del" style={{ padding: '4px 10px', fontSize: '13px', background: 'transparent', color: '#e53e3e', border: '1px dashed #e53e3e' }} onClick={async () => {
-                      if (window.confirm("⚠️ 경고: 이 하위 문서를 영구 삭제하시겠습니까?")) {
+                      if (await askConfirm(`"${activePage.title}" 문서를 삭제할까요?\n아래에 딸린 문서도 함께 지워지며, 환경 설정의 휴지통에서 되살릴 수 있습니다.`, '삭제')) {
                         try {
                           await api.delete(`/api/wikipages/${activePage.id}`);
                           data.navigate(`/work/${data.workId}`);
@@ -342,7 +345,10 @@ const WorkDetailPage = () => {
                 <section id="sec-2" className={styles.wikiSection}>
                   <div className={`${styles.sectionHeader} gt-section-header`}>
                     <h2 id="sec-worldview" className={`${styles.sectionHeaderTitle} gt-section-title auto-toc-target`}>2. 설정</h2>
-                    <button className="wiki-btn gt-btn-edit" style={{ padding: '4px 10px', fontSize: '13px', display: 'flex', alignItems: 'center', gap: '5px' }} onClick={() => data.navigate(`/edit?type=work&action=edit&id=${data.work.id}`)}><IconPen size={13} /> 편집</button>
+                    <div style={{ display: 'flex', gap: '8px' }}>
+                      <button className="wiki-btn gt-btn-edit" style={{ padding: '4px 10px', fontSize: '13px', display: 'flex', alignItems: 'center', gap: '5px' }} onClick={() => data.navigate(`/edit?type=work&action=edit&id=${data.work.id}`)}><IconPen size={13} /> 편집</button>
+                      <HistoryButton type="WORK" targetId={data.work.id} title={data.work.title} className="wiki-btn gt-btn-edit" style={{ padding: '4px 10px', fontSize: '13px' }} />
+                    </div>
                   </div>
                   <MarkdownRenderer rawText={parsedDesc.clean} startH1={3} onNodeClick={handleBacklink} workTitle={data.work.title} charExt={charExt} />
                 </section>

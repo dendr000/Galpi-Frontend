@@ -141,7 +141,7 @@ const GlobalContextMenu = () => {
       console.log(`[GlobalContextMenu] 작품 ID: ${deleteDialog.workId} 원장 파괴 통신 개시.`);
       await api.delete(`/api/works/${deleteDialog.workId}`);
       setDeleteDialog(null);
-      alert("작품 데이터가 안전하게 파기되었습니다.");
+      alert("작품을 휴지통으로 옮겼습니다.");
       navigate('/');
     } catch (err) {
       console.error("[GlobalContextMenu] 작품 파괴 중 통신 예외 발생:", err);
@@ -156,10 +156,10 @@ const GlobalContextMenu = () => {
     >
       <div style={{ background: 'var(--surface-color)', color: 'var(--text-primary)', border: '1px solid var(--border-color)', borderRadius: '10px', padding: '24px', width: 'min(460px, 90vw)', boxShadow: '0 10px 40px rgba(0,0,0,0.35)' }}>
         <div style={{ fontSize: '16px', fontWeight: 900, color: '#e53e3e', marginBottom: '10px' }}>
-          <Icon name="warning" lead /> 현재 작품 영구 삭제
+          <Icon name="warning" lead /> 현재 작품 삭제
         </div>
         <div style={{ fontSize: '13px', lineHeight: 1.6, color: 'var(--text-secondary)', marginBottom: '14px' }}>
-          이 작품을 시스템에서 완전히 삭제합니다. <b style={{ color: '#e53e3e' }}>소속 등장인물도 함께 삭제</b>되며 되돌릴 수 없습니다.<br />
+          이 작품을 지웁니다. <b style={{ color: '#e53e3e' }}>소속 등장인물과 하위 문서도 함께 삭제</b>되며, 환경 설정의 휴지통에서 되살릴 수 있습니다.<br />
           삭제하려면 아래 칸에 <b style={{ color: 'var(--text-primary)' }}>{deleteKeyword}</b> 를 입력하세요.
         </div>
         <input
@@ -174,7 +174,7 @@ const GlobalContextMenu = () => {
         <div style={{ minHeight: '20px', marginTop: '8px', fontSize: '12.5px', color: '#e53e3e', fontWeight: 700 }}>{deleteDialog.error}</div>
         <div style={{ display: 'flex', gap: '8px', justifyContent: 'flex-end', marginTop: '6px' }}>
           <button onClick={() => setDeleteDialog(null)} disabled={deleteDialog.busy} style={{ padding: '9px 18px', borderRadius: '6px', border: '1px solid var(--border-color)', background: 'transparent', color: 'var(--text-primary)', fontWeight: 700, cursor: 'pointer' }}>취소</button>
-          <button onClick={confirmDeleteWork} disabled={deleteDialog.busy} style={{ padding: '9px 18px', borderRadius: '6px', border: 'none', background: '#e53e3e', color: '#fff', fontWeight: 900, cursor: 'pointer', opacity: deleteDialog.busy ? 0.6 : 1 }}>{deleteDialog.busy ? '삭제 중...' : '영구 삭제'}</button>
+          <button onClick={confirmDeleteWork} disabled={deleteDialog.busy} style={{ padding: '9px 18px', borderRadius: '6px', border: 'none', background: '#e53e3e', color: '#fff', fontWeight: 900, cursor: 'pointer', opacity: deleteDialog.busy ? 0.6 : 1 }}>{deleteDialog.busy ? '삭제 중...' : '삭제'}</button>
         </div>
       </div>
     </div>
@@ -266,7 +266,7 @@ const GlobalContextMenu = () => {
         <>
           <div style={{ height: '1px', background: 'var(--border-color)', margin: '4px 0' }}></div>
           <div className="context-item secret-delete-item" style={{ color: '#e53e3e', fontWeight: 900 }} onClick={handleSecretDeleteWork}>
-            <Icon name="trash" lead /> 현재 작품 영구 삭제
+            <Icon name="trash" lead /> 현재 작품 삭제
           </div>
         </>
       )}

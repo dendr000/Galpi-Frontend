@@ -14,6 +14,8 @@ import ClassifiedStamp from './ClassifiedStamp';
 import { NO_CLASSIFIED } from './classified';
 import { resolveFormSwitch } from './characterGroups';
 import Icon from '../../components/common/icons/Icon';
+import HistoryButton from '../history/HistoryButton';
+import { askConfirm } from '../../utils/askConfirm';
 
 const CharacterInfobox = ({ char, workId, workTitle, charExt, imgVariants = [], setCharacters, setActiveCharId, characters, cardVariants, setCardVariants, formSwaps, setFormSwaps, wikiPages = [], onOpenPage, ratingAxes = [], ratingScale = [], classified = NO_CLASSIFIED, onClose }) => {
   const navigate = useNavigate();
@@ -69,7 +71,7 @@ const CharacterInfobox = ({ char, workId, workTitle, charExt, imgVariants = [], 
   if (!char) return null;
 
   const handleDelete = async () => {
-    if (window.confirm("이 캐릭터를 영구 삭제하시겠습니까? 삭제 후에는 복구할 수 없습니다.")) {
+    if (await askConfirm(`"${char.name}" 캐릭터를 삭제할까요?\n환경 설정의 휴지통에서 되살릴 수 있습니다.`, '삭제')) {
       try {
         await api.delete(`/api/characters/${char.id}`);
         setCharacters(prev => prev.filter(c => c.id !== char.id));
@@ -256,6 +258,7 @@ const CharacterInfobox = ({ char, workId, workTitle, charExt, imgVariants = [], 
       </div>
       <div id="btn-container" style={{ display: 'flex', flexShrink: 0, gap: '8px', padding: '15px', borderTop: '1px solid var(--border-color)' }}>
         <button className={`${styles.actionBtnEdit} gt-btn-edit`} style={{ borderColor: themeColor, color: themeColor }} onClick={() => navigate(`/edit?type=char&action=edit&workId=${workId}&id=${char.id}`)}>수정</button>
+        <HistoryButton key={char.id} type="CHARACTER" targetId={char.id} title={char.name} className={`${styles.actionBtnEdit} gt-btn-edit`} style={{ borderColor: 'var(--border-color)', color: 'var(--text-primary)' }} />
         <button className={`${styles.actionBtnDel} gt-btn-del`} onClick={handleDelete}>삭제</button>
       </div>
     </div>
