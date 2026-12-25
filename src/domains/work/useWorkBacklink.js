@@ -4,6 +4,7 @@
 import { useCallback } from 'react';
 import api from '../../api/axiosCore';
 import { findCharacterTarget, findWorkTarget } from './backlink';
+import { showAlert } from '../../utils/showAlert';
 
 export const useWorkBacklink = ({ characters, formSwaps, workId, setActiveCharId, navigate }) =>
   useCallback(
@@ -29,7 +30,7 @@ export const useWorkBacklink = ({ characters, formSwaps, workId, setActiveCharId
         console.warn('[useWorkBacklink] 작품 목록 조회 실패:', err);
       }
 
-      alert(`'${name}'에 해당하는 캐릭터나 작품을 찾을 수 없습니다.\n오타가 없는지 확인해 주세요.`);
+      showAlert(`'${name}'에 해당하는 캐릭터나 작품을 찾을 수 없습니다.\n오타가 없는지 확인해 주세요.`);
     },
     [characters, formSwaps, workId, setActiveCharId, navigate]
   );

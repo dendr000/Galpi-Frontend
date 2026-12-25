@@ -11,6 +11,7 @@ import '@xyflow/react/dist/style.css';
 
 import styles from '../../domains/macro/MacroToolbar.module.css';
 import Icon from '../../components/common/icons/Icon';
+import { showAlert } from '../../utils/showAlert';
 
 // 1. 커스텀 인물 노드 (핸들을 정중앙으로 이동시켜 바닐라 공식과 호환)
 const CustomNode = ({ data, selected }) => {
@@ -187,7 +188,7 @@ const RelationEditor = ({ selectedText, onInsert, onCancel }) => {
   }, []);
 
   const addDiagNode = (shape) => {
-    if (!diagInputName.trim()) return alert("명칭을 입력하세요.");
+    if (!diagInputName.trim()) return showAlert("명칭을 입력하세요.");
     const id = "node_" + Date.now();
     let position = { x: 300, y: 200 };
     if (rfInstance) {
@@ -208,7 +209,7 @@ const RelationEditor = ({ selectedText, onInsert, onCancel }) => {
   };
 
   const handleConfirm = () => {
-    if (nodes.length === 0) return alert("배치된 인물 오브젝트가 존재하지 않습니다.");
+    if (nodes.length === 0) return showAlert("배치된 인물 오브젝트가 존재하지 않습니다.");
     
     let minX = Math.min(...nodes.map(n => n.position.x));
     let maxX = Math.max(...nodes.map(n => n.position.x));

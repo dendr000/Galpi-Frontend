@@ -2,6 +2,7 @@
 // 상단 메뉴 바와 상단 바(Gnb)가 함께 쓰는 앱 동작. 같은 동작을 두 벌로 만들지 않으려고 한 곳에 둔다.
 import api from '../../../api/axiosCore';
 import { cycleWorkTheme, THEME_LABELS } from '../../../domains/work/genreTheme';
+import { showAlert } from '../../../utils/showAlert';
 
 // 메뉴에서 화면 안쪽 상태를 건드려야 하는 동작(예: 작품 페이지의 내보내기 창 열기)을 알리는 window 이벤트 이름.
 export const MENU_ACTION_EVENT = 'galpi-menu-action';
@@ -39,7 +40,7 @@ export const cycleThemeForWork = async (workId) => {
     const { data: work } = await api.get(`/api/works/${workId}`);
     const result = await cycleWorkTheme(work);
     if (!result) {
-      alert('이 작품 분류엔 아직 준비된 테마가 없어요.');
+      showAlert('이 작품 분류엔 아직 준비된 테마가 없어요.');
       return;
     }
     window.dispatchEvent(new CustomEvent('galpi-theme-cycled', { detail: { workId, ...result } }));

@@ -3,6 +3,7 @@
 
 import { useState, useEffect, useCallback } from 'react';
 import api from '../../../../api/axiosCore';
+import { showAlert } from '../../../../utils/showAlert';
 
 export const useFontDict = (onClose) => {
   const [dictList, setDictList] = useState([]);
@@ -60,11 +61,11 @@ export const useFontDict = (onClose) => {
 
       console.log("[useFontDict] 폰트 사전 덮어쓰기 요청:", newDict);
       await api.post('/api/fonts/dict', newDict);
-      alert("폰트 매핑 사전이 성공적으로 갱신되었습니다.\n(앱을 새로고침하면 드롭다운에 즉시 반영됩니다)");
+      showAlert("폰트 매핑 사전이 성공적으로 갱신되었습니다.\n(앱을 새로고침하면 드롭다운에 즉시 반영됩니다)");
       if (onClose) onClose();
     } catch (e) {
       console.error("[useFontDict] 사전 저장 실패:", e);
-      alert("저장 중 통신 오류가 발생했습니다. 백엔드 상태를 확인하세요.");
+      showAlert("저장 중 통신 오류가 발생했습니다. 백엔드 상태를 확인하세요.");
     } finally {
       setIsSaving(false);
     }

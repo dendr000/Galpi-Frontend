@@ -1,6 +1,7 @@
 // 파일 위치: src/domains/memo/shared/hooks/useMemoFindReplace.js
 // 기능 요약: 에디터 본문 텍스트 일괄 찾아 바꾸기 기능 전담 훅
 import { useState } from 'react';
+import { showAlert } from '../../../../utils/showAlert';
 
 export const useMemoFindReplace = ({ editorRef, updateCharCount }) => {
   const [findReplaceVisible, setFindReplaceVisible] = useState(false);
@@ -9,7 +10,7 @@ export const useMemoFindReplace = ({ editorRef, updateCharCount }) => {
 
   const executeFindReplace = () => {
     console.log(`[useMemoFindReplace] 찾아 바꾸기 실행: ${findText} -> ${replaceText}`);
-    if (!findText) return alert("찾을 내용을 입력하세요.");
+    if (!findText) return showAlert("찾을 내용을 입력하세요.");
     if (!editorRef.current) return;
 
     let repHtml = replaceText.replace(/\n/g, '<br>');
@@ -39,9 +40,9 @@ export const useMemoFindReplace = ({ editorRef, updateCharCount }) => {
     
     if (changed) {
       updateCharCount();
-      alert("일괄 변경이 완료되었습니다.");
+      showAlert("일괄 변경이 완료되었습니다.");
     } else {
-      alert("일치하는 내용을 찾을 수 없습니다.");
+      showAlert("일치하는 내용을 찾을 수 없습니다.");
     }
   };
 

@@ -6,6 +6,7 @@ import { IconEyeOff } from '../common/icons/DomainIcons';
 import { getIncludeHidden, setIncludeHidden } from './search/searchSettings';
 import Icon from '../common/icons/Icon';
 import { selectionMemo } from '../../domains/memo/shared/selectionMemo';
+import { showAlert } from '../../utils/showAlert';
 
 const RECENT_EXCLUDED_KEY = 'galpi-recent-excluded';
 const isRecentExcluded = (id) => {
@@ -101,11 +102,11 @@ const GlobalContextMenu = () => {
     try {
       await api.post('/api/memos', selectionMemo(text));
     } catch {
-      alert('메모를 저장하지 못했습니다. 선택한 글은 그대로 있으니 다시 시도하세요.');
+      showAlert('메모를 저장하지 못했습니다. 선택한 글은 그대로 있으니 다시 시도하세요.');
       return;
     }
     window.getSelection()?.removeAllRanges();
-    alert("'기타' 탭에 메모를 저장했습니다.");
+    showAlert("'기타' 탭에 메모를 저장했습니다.");
   };
 
   const workPathMatch = location.pathname.match(/^\/work\/(\d+)/);
@@ -133,7 +134,7 @@ const GlobalContextMenu = () => {
       console.log(`[GlobalContextMenu] 작품 ID: ${deleteDialog.workId} 원장 파괴 통신 개시.`);
       await api.delete(`/api/works/${deleteDialog.workId}`);
       setDeleteDialog(null);
-      alert("작품을 휴지통으로 옮겼습니다.");
+      await showAlert("작품을 휴지통으로 옮겼습니다.");
       navigate('/');
     } catch (err) {
       console.error("[GlobalContextMenu] 작품 파괴 중 통신 예외 발생:", err);
@@ -244,7 +245,7 @@ const GlobalContextMenu = () => {
               if (Array.isArray(data)) hiddenCats = data;
             } catch { /* 아래에서 금고를 그대로 연다 */ }
             if (hiddenCats && hiddenCats.length === 0) {
-              alert("현재 메인 화면에서 숨김 처리된 분류가 없습니다.");
+              showAlert("현재 메인 화면에서 숨김 처리된 분류가 없습니다.");
               return;
             }
             window.dispatchEvent(new Event('galpi-trigger-secret-mode'));

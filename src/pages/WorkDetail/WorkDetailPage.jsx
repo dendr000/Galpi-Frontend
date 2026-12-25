@@ -86,6 +86,7 @@ import { useWorkExport } from '../../domains/work/export/useWorkExport';
 import { newPageUrl, siblingParentId } from '../../domains/work/newPageUrl';
 import RatingScaleTable from '../../domains/character/RatingScaleTable';
 import { parseRatingAxes, parseRatingScale } from '../../domains/character/ratings';
+import { showAlert } from '../../utils/showAlert';
 
 const WorkDetailPage = () => {
   console.log("[WorkDetailPage] 조립형 레이아웃 뷰 가동 개시");
@@ -317,7 +318,7 @@ const WorkDetailPage = () => {
                         try {
                           await api.delete(`/api/wikipages/${activePage.id}`);
                           data.navigate(`/work/${data.workId}`);
-                        } catch(e) { alert("삭제 실패"); }
+                        } catch(e) { showAlert("삭제 실패"); }
                       }
                     }}>삭제</button>
                   </div>

@@ -72,3 +72,29 @@ describe('usePageFolder - 폴더 추가/이름 변경 (prompt 가 없는 Electro
     expect(props.setCurrentFolder).toHaveBeenCalledWith('바뀐이름');
   });
 });
+
+describe('usePageFolder - 묻는 창이 떠 있는 사이의 자동 저장', () => {
+  const memo = (content) => ({ id: 1, folder: '자료', content });
+
+  it('폴더를 지울 때 옛 글이 아니라 그 사이 저장된 최신 글을 옮긴다', async () => {
+    let answer;
+    window.openConfirmModal = vi.fn(() => new Promise((resolve) => { answer = resolve; }));
+    const props = { memos: [memo('옛 글')], setMemos: vi.fn(), folders: ['기타', '자료'], setFolders: vi.fn(), currentFolder: '자료', setCurrentFolder: vi.fn() };
+    const { result, rerender } = renderHook((p) => usePageFolder(p), { initialProps: props });
+    const done = result.current.handleDeleteFolder('자료');
+    rerender({ ...props, memos: [memo('새 글')] });
+    await act(async () => { answer(true); await done; });
+    delete window.openConfirmModal;
+    expect(props.setMemos.mock.calls[0][0]).toEqual([expect.objectContaining({ folder: '기타', content: '새 글' })]);
+  });
+
+  it('메모 삭제를 취소하면 false 를 돌려주고 지우지 않는다', async () => {
+    window.openConfirmModal = vi.fn(() => Promise.resolve(false));
+    const { props, hooks } = setup({ memos: [memo('글')] });
+    let deleted;
+    await act(async () => { deleted = await hooks.handleDeleteMemo({ stopPropagation: () => {} }, 1); });
+    delete window.openConfirmModal;
+    expect(deleted).toBe(false);
+    expect(props.setMemos).not.toHaveBeenCalled();
+  });
+});

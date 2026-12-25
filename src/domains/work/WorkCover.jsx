@@ -6,6 +6,7 @@ import api from '../../api/axiosCore';
 import { readWork, workFields } from '../../utils/markdownParser';
 import styles from '../../pages/WorkDetail/WorkDetail.module.css';
 import Icon from '../../components/common/icons/Icon';
+import { showAlert } from '../../utils/showAlert';
 
 const WorkCover = ({ work, workId, coverExt, coverUrl, coverY, setCoverY, isCoverEdit, setIsCoverEdit, isCoverDragging, setIsCoverDragging, setWork }) => {
   const navigate = useNavigate();
@@ -35,7 +36,7 @@ const WorkCover = ({ work, workId, coverExt, coverUrl, coverY, setCoverY, isCove
       setWork(prev => ({ ...prev, ...fields }));
       setIsCoverEdit(false);
     } catch(e) {
-        alert("위치 저장 실패");
+        showAlert("위치 저장 실패");
     }
   };
 

@@ -1,5 +1,6 @@
 import { useNavigate } from 'react-router-dom';
 import api from '../api/axiosCore';
+import { showAlert } from '../utils/showAlert';
 
 export const useBacklinkRouter = () => {
   const navigate = useNavigate();
@@ -15,7 +16,7 @@ export const useBacklinkRouter = () => {
         const res = await api.get(`/api/characters?workId=${currentWorkId}`);
         const targetChar = res.data.find(c => normalize(c.name) === searchKey);
         if (targetChar) {
-          alert(`캐릭터 '${targetChar.name}' 페이지 내 앵커 이동 기능 구현 예정!`);
+          showAlert(`캐릭터 '${targetChar.name}' 페이지 내 앵커 이동 기능 구현 예정!`);
           return;
         }
       } catch (err) {
@@ -35,7 +36,7 @@ export const useBacklinkRouter = () => {
       console.warn("세계관 탐색 실패:", err);
     }
 
-    alert(`'${rawKeyword}'에 해당하는 문서나 캐릭터를 찾을 수 없습니다.\n오타가 없는지 확인해 주세요.`);
+    showAlert(`'${rawKeyword}'에 해당하는 문서나 캐릭터를 찾을 수 없습니다.\n오타가 없는지 확인해 주세요.`);
   };
 
   return { triggerBacklink };

@@ -6,6 +6,7 @@ import { readWork } from '../../../utils/markdownParser';
 import { SYSTEM_PROPS } from '../constants/editorConstants';
 import { getMultiGroupMode } from '../../../domains/character/characterGroups';
 import { formatGroupHideStr } from '../../../domains/character/groupHide';
+import { showAlert } from '../../../utils/showAlert';
 
 export const useEditorFetch = ({
   docType, docAction, targetId, targetWorkId,
@@ -142,7 +143,7 @@ export const useEditorFetch = ({
         }
       } catch (err) {
         console.error(`[useEditorFetch] 원장 서버 패치 에러 발생:`, err);
-        alert("데이터 로드 중 통신 장애가 감지되었습니다.");
+        showAlert("데이터 로드 중 통신 장애가 감지되었습니다.");
       } finally {
         setLoading(false);
       }

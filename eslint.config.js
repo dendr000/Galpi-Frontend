@@ -17,5 +17,13 @@ export default defineConfig([
       globals: globals.browser,
       parserOptions: { ecmaFeatures: { jsx: true } },
     },
+    rules: {
+      // 브라우저 기본 창 대신 showAlert, askConfirm, askText 를 쓴다
+      'no-alert': 'error',
+    },
+  },
+  {
+    files: ['src/utils/showAlert.js', 'src/utils/askConfirm.js', 'src/utils/askText.js'],
+    rules: { 'no-alert': 'off' },
   },
 ])

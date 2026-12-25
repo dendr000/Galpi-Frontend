@@ -6,6 +6,8 @@ import { useState, useEffect } from 'react';
 import api from '../../../../api/axiosCore';
 import { askText } from '../../../../utils/askText';
 import { RESET_ON_CLOSE_KEY, isResetOnCloseEnabled, resetActiveFolderIfEnabled } from '../utils/activeFolder';
+import { showAlert } from '../../../../utils/showAlert';
+import { askConfirm } from '../../../../utils/askConfirm';
 
 export const useBoilerplateData = (showToast) => {
   const [bpList, setBpList] = useState([]);
@@ -79,12 +81,12 @@ export const useBoilerplateData = (showToast) => {
 
   const handleEditFolder = async () => {
     const target = activeFolder === '전체' ? '공통' : activeFolder;
-    if (target === '공통') return alert("기본 폴더는 수정할 수 없습니다.");
+    if (target === '공통') return showAlert("기본 폴더는 수정할 수 없습니다.");
     
     const newName = await askText("수정할 이름을 입력하세요:", target);
     if (newName && newName.trim() && newName.trim() !== target) {
       const finalName = newName.trim();
-      if (bpFolders.includes(finalName)) return alert("이미 존재하는 폴더명입니다.");
+      if (bpFolders.includes(finalName)) return showAlert("이미 존재하는 폴더명입니다.");
 
       const newFolders = bpFolders.map(f => f === target ? finalName : f);
       setBpFolders(newFolders);
@@ -104,9 +106,9 @@ export const useBoilerplateData = (showToast) => {
 
   const handleDeleteFolder = async () => {
     const target = activeFolder === '전체' ? '공통' : activeFolder;
-    if (target === '공통') return alert("'공통' 폴더는 삭제할 수 없습니다.");
+    if (target === '공통') return showAlert("'공통' 폴더는 삭제할 수 없습니다.");
     
-    if (window.confirm(`'${target}' 폴더를 삭제하시겠습니까?\n내부에 있던 상용구는 '공통' 폴더로 이동됩니다.`)) {
+    if (await askConfirm(`'${target}' 폴더를 삭제하시겠습니까?\n내부에 있던 상용구는 '공통' 폴더로 이동됩니다.`, '삭제')) {
       const newFolders = bpFolders.filter(f => f !== target);
       setBpFolders(newFolders);
       localStorage.setItem('galpi-bp-folders', JSON.stringify(newFolders));
@@ -128,13 +130,13 @@ export const useBoilerplateData = (showToast) => {
     const content = bpInput.content;
     const cat = activeFolder === '전체' ? '공통' : activeFolder;
 
-    if (!title || !content.trim()) return alert("발동 단축어 키워드와 원고 본문을 입력하세요.");
-    if (title.includes("\n")) return alert("단축어에는 줄바꿈을 쓸 수 없습니다.");
+    if (!title || !content.trim()) return showAlert("발동 단축어 키워드와 원고 본문을 입력하세요.");
+    if (title.includes("\n")) return showAlert("단축어에는 줄바꿈을 쓸 수 없습니다.");
 
     const isEdit = editingId !== null;
 
     if (bpList.some(b => b.title === title && b.category === cat && b.id !== editingId)) {
-      return alert("해당 폴더에 이미 존재하는 단축어입니다.");
+      return showAlert("해당 폴더에 이미 존재하는 단축어입니다.");
     }
 
     const payload = { title, content, category: cat };
@@ -168,7 +170,7 @@ export const useBoilerplateData = (showToast) => {
   };
 
   const handleBpDelete = async (id, title) => {
-    if (window.confirm(`[${title}] 상용구를 완전히 제거합니까?`)) {
+    if (await askConfirm(`[${title}] 상용구를 완전히 제거합니까?`, '삭제')) {
       try {
         await api.delete(`/api/boilerplates/${id}`);
         setBpList(prev => prev.filter(x => x.id !== id));
@@ -180,7 +182,7 @@ export const useBoilerplateData = (showToast) => {
   };
 
   const handleBpBulk = async () => {
-    if (!bpBulk.trim()) return alert("상용구 대량 등록용 텍스트가 비어있습니다.");
+    if (!bpBulk.trim()) return showAlert("상용구 대량 등록용 텍스트가 비어있습니다.");
     const targetCat = activeFolder === '전체' ? '공통' : activeFolder;
     const lines = bpBulk.split('\n');
     let count = 0;
@@ -215,7 +217,7 @@ export const useBoilerplateData = (showToast) => {
       showToast(`총 ${count}개의 문장형 상용구 인프라 배포 완료!`);
       broadcastSync(); // ★ 동기화 핑 발송
     } else {
-      alert("배포 가능한 가용 라인이 존재하지 않거나 기존 원장과 중복됩니다.");
+      showAlert("배포 가능한 가용 라인이 존재하지 않거나 기존 원장과 중복됩니다.");
     }
   };
 

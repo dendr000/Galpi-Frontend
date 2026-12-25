@@ -9,6 +9,7 @@ import api from '../../../api/axiosCore';
 import { readWork } from '../../../utils/markdownParser';
 import { buildCandidates, rankSuggestions, recentSuggestions } from './searchSuggest';
 import { getIncludeHidden, SEARCH_SETTINGS_EVENT } from './searchSettings';
+import { showAlert } from '../../../utils/showAlert';
 
 const STALE_MS = 60000;
 const LIST_ID = 'galpi-search-suggestions';
@@ -114,7 +115,7 @@ const HeaderSearch = () => {
       if (!q) return;
       const target = active >= 0 ? suggestions[active] : suggestions[0];
       if (target) go(target);
-      else alert(`"${q}"와(과) 일치하는 작품을 찾지 못했습니다.`);
+      else showAlert(`"${q}"와(과) 일치하는 작품을 찾지 못했습니다.`);
     }
   };
 

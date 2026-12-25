@@ -6,6 +6,7 @@
 // (메인 표의 현재 열을 전부 들고 오면 쓰지도 않을 속성 때문에 표가 쓸데없이 늘어나서).
 import React, { useState, useRef, useImperativeHandle, forwardRef } from 'react';
 import { IconPlus } from '../../components/common/icons/DomainIcons';
+import { showAlert } from '../../utils/showAlert';
 
 const blankRow = (cols) => cols.reduce((acc, c) => ({ ...acc, [c]: '' }), {});
 const cellBorder = '1px solid var(--border-color)';
@@ -148,7 +149,7 @@ const BulkPasteGrid = forwardRef(({ columns, onSubmit }, ref) => {
   const handleAddColumn = () => {
     const name = newColName.trim();
     if (!name) return;
-    if (allCols.includes(name)) return alert('이미 있는 속성입니다.');
+    if (allCols.includes(name)) return showAlert('이미 있는 속성입니다.');
     addColumnByName(name);
     setNewColName('');
   };

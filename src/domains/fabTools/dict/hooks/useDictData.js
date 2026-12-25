@@ -3,6 +3,8 @@ import { useState, useEffect } from 'react';
 import api from '../../../../api/axiosCore';
 import { parseBulkDict } from '../utils/dictParser';
 import { upsertEntryLocal, removeEntryLocal, forceReseedDict } from '../../../../utils/dictLocalDb';
+import { showAlert } from '../../../../utils/showAlert';
+import { askConfirm } from '../../../../utils/askConfirm';
 
 // onDataChanged: 저장/수정/삭제/일괄등록이 성공한 뒤 호출되는 콜백. 검색 결과를 서버에서 다시 불러와 갱신하는 용도.
 // ★ 사전은 이제 작품 구분 없는 전역 단일 사전이라 workId를 안 받는다. 대신 등록/수정/삭제가
@@ -28,7 +30,7 @@ export const useDictData = ({ showToast, onDataChanged }) => {
   const handleDictSave = async () => {
     const word = dictInput.word.trim();
     const trans = dictInput.trans.trim();
-    if (!word || !trans) return alert("원문 단어와 치환 데이터를 채워넣어 주십시오.");
+    if (!word || !trans) return showAlert("원문 단어와 치환 데이터를 채워넣어 주십시오.");
 
     try {
       if (editingTarget) {
@@ -49,7 +51,7 @@ export const useDictData = ({ showToast, onDataChanged }) => {
   };
 
   const handleDictBulk = async () => {
-    if (!dictBulk.trim()) return alert("텍스트 파일 블록이 공백 상태입니다.");
+    if (!dictBulk.trim()) return showAlert("텍스트 파일 블록이 공백 상태입니다.");
 
     const parsedData = parseBulkDict(dictBulk);
     // 중복 여부는 서버(saveBulkDicts)가 word+translation 기준으로 이미 걸러줌
@@ -69,12 +71,12 @@ export const useDictData = ({ showToast, onDataChanged }) => {
         console.error(e);
       }
     } else {
-      alert("추출 가능한 문법 구문 패턴이 없습니다.");
+      showAlert("추출 가능한 문법 구문 패턴이 없습니다.");
     }
   };
 
   const handleDelete = async (d) => {
-    if (window.confirm(`[${d.word}(${d.translation})] 고유 어휘 쌍을 사전에서 소각하시겠습니까?`)) {
+    if (await askConfirm(`[${d.word}(${d.translation})] 고유 어휘 쌍을 사전에서 소각하시겠습니까?`, '삭제')) {
       try {
         await api.delete(`/api/dicts?word=${encodeURIComponent(d.word)}&translation=${encodeURIComponent(d.translation)}`);
         await removeEntryLocal(d.word, d.translation);

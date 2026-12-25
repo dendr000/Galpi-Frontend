@@ -1,6 +1,7 @@
 // 파일 위치: src/domains/memo/fab/hooks/useFabMemoMenu.js
 import { useState, useRef, useEffect } from 'react';
 import api from '../../../../api/axiosCore';
+import { showAlert } from '../../../../utils/showAlert';
 
 export const useFabMemoMenu = ({ memoData, setMemoData, activeMemoId, setActiveMemoId }) => {
   const [menuData, setMenuData] = useState({ isOpen: false, x: 0, y: 0, memoId: null });
@@ -64,7 +65,7 @@ export const useFabMemoMenu = ({ memoData, setMemoData, activeMemoId, setActiveM
     const pass = await window.openSafeDeleteModal(`이 메모를 영구 삭제하시겠습니까?`);
     
     if (pass !== deleteKeyword) {
-      if (pass !== null) alert("입력값이 일치하지 않아 삭제가 취소되었습니다.");
+      if (pass !== null) showAlert("입력값이 일치하지 않아 삭제가 취소되었습니다.");
       setMenuData({ isOpen: false, x: 0, y: 0, memoId: null });
       return;
     }

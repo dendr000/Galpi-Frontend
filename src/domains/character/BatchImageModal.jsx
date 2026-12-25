@@ -5,6 +5,7 @@ import React, { useState, useEffect } from 'react';
 import api from '../../api/axiosCore';
 import { useDrag } from '@use-gesture/react';
 import Icon from '../../components/common/icons/Icon';
+import { showAlert } from '../../utils/showAlert';
 
 const BatchImageModal = ({ isOpen, onClose, characters, work, charExt, batchImgY, setBatchImgY, batchImgX, setBatchImgX, setCharacters }) => {
   const [zoomScale, setZoomScale] = useState(1.0);
@@ -82,9 +83,9 @@ const BatchImageModal = ({ isOpen, onClose, characters, work, charExt, batchImgY
       }));
       
       onClose();
-      alert("일괄 변경이 완료되었습니다.");
+      showAlert("일괄 변경이 완료되었습니다.");
     } catch(e) {
-      alert("변경 중 오류가 발생했습니다.");
+      showAlert("변경 중 오류가 발생했습니다.");
     }
   };
 

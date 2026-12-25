@@ -6,6 +6,7 @@ import React, { useState } from 'react';
 import styles from '../MacroToolbar.module.css';
 import { parseRankValue } from './rankUtils';
 import Icon from '../../../components/common/icons/Icon';
+import { showAlert } from '../../../utils/showAlert';
 
 export const BarEditor = ({ selectedText, onInsert, onCancel }) => {
   console.log("[BarEditor] 라이프사이클 이식 스캔 정상");
@@ -30,7 +31,7 @@ export const BarEditor = ({ selectedText, onInsert, onCancel }) => {
   const handleConfirm = () => {
     console.log("[BarEditor] 게이지 바 마크다운 코드 출력");
     const valid = formList.filter(f => f.label.trim() !== "");
-    if (valid.length === 0) return alert("게이지 항목을 입력해주세요.");
+    if (valid.length === 0) return showAlert("게이지 항목을 입력해주세요.");
     onInsert(`\n[게이지: ${valid.map(f => `${f.label}=${f.val}${f.max ? '/' + f.max : ''}`).join(', ')}]\n`);
   };
 

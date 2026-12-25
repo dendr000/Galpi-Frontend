@@ -1,5 +1,6 @@
 // 파일 위치: src/domains/memo/shared/hooks/useMemoLink.js
 import { useState, useEffect, useRef } from 'react';
+import { showAlert } from '../../../../utils/showAlert';
 
 export const useMemoLink = ({ updateCharCount, saveMemo }) => {
   const [linkPopover, setLinkPopover] = useState({ isOpen: false, mode: 'view', x: 0, y: 0, url: '', text: '', range: null, targetNode: null });
@@ -8,14 +9,14 @@ export const useMemoLink = ({ updateCharCount, saveMemo }) => {
   const triggerLinkEdit = () => {
     const selection = window.getSelection();
     if (!selection.rangeCount) {
-        alert("링크를 걸 단어를 먼저 드래그(선택)해 주십시오.");
+        showAlert("링크를 걸 단어를 먼저 드래그(선택)해 주십시오.");
         return;
     }
 
     const range = selection.getRangeAt(0);
     const text = selection.toString().trim();
     if (!text) {
-         alert("링크를 걸 단어를 먼저 드래그(선택)해 주십시오.");
+         showAlert("링크를 걸 단어를 먼저 드래그(선택)해 주십시오.");
          return;
     }
 

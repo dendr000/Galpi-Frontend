@@ -36,6 +36,8 @@ src/
  │   ├── appChrome.js                           # 화면(주소)별 앱 틀 표시 규칙(메뉴 바, 상단 바, 떠 있는 메뉴, 푸터)
  │   ├── appChrome.test.js                      # 앱 틀 표시 규칙 시험
  │   ├── askText.js                             # 글자 한 줄을 묻는 공용 함수(앱 안 입력 모달 사용, window.prompt 대체)
+ │   ├── showAlert.js                           # 알리기만 하는 공용 함수(앱 안 알림 창 사용, window.alert 대체)
+ │   ├── rememberFocus.js                       # 창을 열기 전 커서 자리를 기억했다가 되돌림
  │   ├── backlinkRouter.js                      # 설정 텍스트 간 동적 참조 관계 구문 분석 기반 경로 역추적 라우팅 유틸
  │   ├── consoleGate.js                         # 콘솔 로그(log, debug, info)를 켜고 끄는 로직(개발 서버 켬, 배포 끔, 저장값 우선)
  │   ├── markdown/
@@ -67,7 +69,7 @@ src/
  │   │   ├── ModalOverlay.jsx                   # 팝업 모달창 활성화 시 뒷배경을 어둡게 처리하는 공통 UI 레이어 컴포넌트
  │   │   ├── BackupPanel.jsx                    # 환경 설정의 백업 탭(마지막 백업 시각, 저장 위치, 지금 백업)
  │   │   ├── BackupPanel.test.jsx               # 백업 탭 시험
- │   │   ├── ConfirmModal.jsx                   # 예/아니요를 묻는 앱 안의 확인 창(askConfirm)
+ │   │   ├── ConfirmModal.jsx                   # 앱 안의 확인 창(askConfirm)과 알림 창(showAlert)
  │   │   ├── SettingModal.jsx                   # 사용자 뷰 설정 변경값을 스토어에 바인딩하는 시스템 환경설정 팝업
  │   │   ├── SettingModal.test.jsx              # 환경 설정 창의 줄 간격, 자동 저장 연결 시험
  │   │   └── TextPromptModal.jsx                # window.prompt 대신 쓰는 앱 안의 글자 입력 모달(Electron exe 는 prompt 미지원)

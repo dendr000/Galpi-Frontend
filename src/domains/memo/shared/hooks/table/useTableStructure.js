@@ -1,6 +1,8 @@
 // 파일 위치: src/domains/memo/shared/hooks/table/useTableStructure.js
 // 기능 요약: 표의 행과 열을 추가하거나, 행/열/표 전체를 삭제(Ctrl+Z 히스토리 보존)하는 구조 변형 물리 엔진
 
+import { showAlert } from '../../../../../utils/showAlert';
+
 export const useTableStructure = ({ editorRef, activeCellRef, setTableCtrlVisible, updateCharCount }) => {
   const addTableRowBelow = () => {
     if (!activeCellRef.current) return;
@@ -47,7 +49,7 @@ export const useTableStructure = ({ editorRef, activeCellRef, setTableCtrlVisibl
     if (!activeCellRef.current) return;
     editorRef.current?.focus();
     const tr = activeCellRef.current.closest('tr');
-    if (tr.parentNode.children.length <= 1) return alert("표에는 최소 1개의 행이 남아있어야 합니다.");
+    if (tr.parentNode.children.length <= 1) return showAlert("표에는 최소 1개의 행이 남아있어야 합니다.");
 
     tr.remove();
     setTableCtrlVisible(false);
@@ -62,7 +64,7 @@ export const useTableStructure = ({ editorRef, activeCellRef, setTableCtrlVisibl
     const table = activeCellRef.current.closest('table');
     const cellIdx = Array.from(tr.children).indexOf(activeCellRef.current);
 
-    if (tr.children.length <= 1) return alert("표에는 최소 1개의 열이 남아있어야 합니다.");
+    if (tr.children.length <= 1) return showAlert("표에는 최소 1개의 열이 남아있어야 합니다.");
 
     table.querySelectorAll('tr').forEach(row => {
       const cell = row.children[cellIdx];

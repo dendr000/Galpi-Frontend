@@ -16,6 +16,7 @@ import { resolveFormSwitch } from './characterGroups';
 import Icon from '../../components/common/icons/Icon';
 import HistoryButton from '../history/HistoryButton';
 import { askConfirm } from '../../utils/askConfirm';
+import { showAlert } from '../../utils/showAlert';
 
 const CharacterInfobox = ({ char, workId, workTitle, charExt, imgVariants = [], setCharacters, setActiveCharId, characters, cardVariants, setCardVariants, formSwaps, setFormSwaps, wikiPages = [], onOpenPage, ratingAxes = [], ratingScale = [], classified = NO_CLASSIFIED, onClose }) => {
   const navigate = useNavigate();
@@ -77,7 +78,7 @@ const CharacterInfobox = ({ char, workId, workTitle, charExt, imgVariants = [], 
         setCharacters(prev => prev.filter(c => c.id !== char.id));
         setActiveCharId(null);
       } catch (e) {
-        alert("삭제 중 오류가 발생했습니다.");
+        showAlert("삭제 중 오류가 발생했습니다.");
       }
     }
   };

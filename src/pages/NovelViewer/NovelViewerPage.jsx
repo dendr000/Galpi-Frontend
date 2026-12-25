@@ -3,6 +3,7 @@ import { useParams, useNavigate, useSearchParams } from 'react-router-dom';
 import api from '../../api/axiosCore';
 import { waitForSaves } from '../../utils/saveQueue';
 import styles from './NovelViewer.module.css';
+import { showAlert } from '../../utils/showAlert';
 
 const NovelViewerPage = () => {
   const { pageId } = useParams();
@@ -27,7 +28,7 @@ const NovelViewerPage = () => {
 
   useEffect(() => {
     waitForSaves().then(() => api.get(`/api/wikipages/${pageId}`)).then(res => setPage(res.data))
-       .catch(() => { alert('문서를 불러올 수 없습니다.'); navigate(-1); })
+       .catch(async () => { await showAlert('문서를 불러올 수 없습니다.'); navigate(-1); })
        .finally(() => setLoading(false));
   }, [pageId, navigate]);
 

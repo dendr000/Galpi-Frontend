@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import api from '../../api/axiosCore';
+import { showAlert } from '../../utils/showAlert';
 
 const InlineCategoryForm = ({ work, workId, setWork }) => {
   const [isInputVisible, setIsInputVisible] = useState(false);
@@ -27,7 +28,7 @@ const InlineCategoryForm = ({ work, workId, setWork }) => {
           setInputValue('');
         }
       } catch (err) {
-        alert("분류 추가 실패");
+        showAlert("분류 추가 실패");
       }
     } else {
       if (keepOpen) setInputValue('');

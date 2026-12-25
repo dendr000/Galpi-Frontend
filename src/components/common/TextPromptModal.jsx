@@ -4,15 +4,18 @@
 // 사용: askText(utils/askText.js) -> window.openTextPromptModal(메시지, 기본값) -> Promise<글자|null>
 
 import React, { useState, useEffect, useRef } from 'react';
+import { rememberFocus } from '../../utils/rememberFocus';
 
 export const TextPromptModal = () => {
   const [state, setState] = useState(null); // { message, value } | null
   const resolverRef = useRef(null);
+  const restoreFocusRef = useRef(null);
 
   useEffect(() => {
     window.openTextPromptModal = (message, defaultValue = '') => {
       // 이미 열린 입력창이 있으면 취소로 닫고 새로 연다.
       if (resolverRef.current) resolverRef.current(null);
+      else restoreFocusRef.current = rememberFocus();
       setState({ message, value: defaultValue });
       return new Promise((resolve) => {
         resolverRef.current = resolve;
@@ -26,6 +29,7 @@ export const TextPromptModal = () => {
   const finish = (result) => {
     const resolve = resolverRef.current;
     resolverRef.current = null;
+    restoreFocusRef.current?.();
     setState(null);
     if (resolve) resolve(result);
   };
@@ -33,8 +37,11 @@ export const TextPromptModal = () => {
   if (!state) return null;
 
   const handleKeyDown = (e) => {
-    if (e.key === 'Enter' && !e.nativeEvent.isComposing) finish(state.value);
-    if (e.key === 'Escape') finish(null);
+    const enter = e.key === 'Enter' && !e.nativeEvent.isComposing;
+    if (!enter && e.key !== 'Escape') return;
+    e.preventDefault(); // 커서가 돌아간 자리에서 같은 Enter 가 한 번 더 눌리지 않게
+    e.stopPropagation();
+    finish(enter ? state.value : null);
   };
 
   return (

@@ -4,6 +4,7 @@
 import React from 'react';
 import styles from '../EditorPage.module.css';
 import { BoldIcon, ItalicIcon, StrikethroughIcon, AlignCenterIcon, AlignRightIcon, IndentIcon, SortIcon } from './EditorIcons';
+import { showAlert } from '../../../utils/showAlert';
 
 const EditorToolbar = ({ editorRef, setRawText, fontList }) => {
   console.log("[EditorToolbar] 컴포넌트 렌더링 됨");
@@ -58,7 +59,7 @@ const EditorToolbar = ({ editorRef, setRawText, fontList }) => {
     const start = textarea.selectionStart;
     const end = textarea.selectionEnd;
     if (start === end) {
-      alert("정렬할 텍스트 라인들을 드래그로 선택해 주세요.");
+      showAlert("정렬할 텍스트 라인들을 드래그로 선택해 주세요.");
       return;
     }
 

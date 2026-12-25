@@ -7,6 +7,7 @@ import { Radar, RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, Responsi
 import styles from '../MacroToolbar.module.css';
 import { parseRankValue } from './rankUtils';
 import Icon from '../../../components/common/icons/Icon';
+import { showAlert } from '../../../utils/showAlert';
 
 export const RadarEditor = ({ selectedText, onInsert, onCancel }) => {
   console.log("[RadarEditor] 라이프사이클 마운트 트래킹");
@@ -28,7 +29,7 @@ export const RadarEditor = ({ selectedText, onInsert, onCancel }) => {
   const handleConfirm = () => {
     console.log("[RadarEditor] 스니펫 본문 주입 함수 가동");
     const valid = formList.filter(f => f.label.trim() !== "");
-    if (valid.length < 3) return alert("스탯 항목은 최소 3개 이상이어야 합니다.");
+    if (valid.length < 3) return showAlert("스탯 항목은 최소 3개 이상이어야 합니다.");
     onInsert(`\n[스탯: ${valid.map(f => `${f.label}=${f.val}`).join(', ')}]\n`);
   };
 

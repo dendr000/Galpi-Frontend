@@ -5,6 +5,7 @@
 import React from 'react';
 import api from '../../api/axiosCore';
 import InlineCategoryForm from './InlineCategoryForm';
+import { showAlert } from '../../utils/showAlert';
 
 const WorkCategoryBar = ({ work, workId, setWork, styles }) => {
   if (!work) return null;
@@ -23,7 +24,7 @@ const WorkCategoryBar = ({ work, workId, setWork, styles }) => {
       console.log("[WorkCategoryBar] 카테고리 삭제 완료 및 상태 갱신");
     } catch(err) {
       console.error("[WorkCategoryBar] 카테고리 삭제 통신 실패", err);
-      alert("분류 삭제 실패");
+      showAlert("분류 삭제 실패");
     }
   };
 

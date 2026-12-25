@@ -7,6 +7,8 @@ import api from '../../api/axiosCore';
 import { readWork } from '../../utils/markdownParser';
 import { sanitizeFilenameTitle } from '../../utils/filenameSanitizer';
 import { getNextSortOrderBase } from './sortOrder';
+import { showAlert } from '../../utils/showAlert';
+import { askConfirm } from '../../utils/askConfirm';
 
 const DEFAULT_COLS = ["부제목", "나이", "성별", "종족", "관계"];
 
@@ -154,7 +156,7 @@ export const useBulkStudioData = () => {
       // 순서로 보였다. 같은 기준(sortOrder)으로 정렬해서 작품 페이지와 항상 일치하게 만든다.
       formattedRows.sort((a, b) => (a._sortOrderNum ?? 999) - (b._sortOrderNum ?? 999));
       setRows(formattedRows);
-    } catch (e) { alert("데이터 로드 실패"); } finally { setLoading(false); }
+    } catch (e) { showAlert("데이터 로드 실패"); } finally { setLoading(false); }
   };
 
   // rows를 클로저로 참고하지 않고 함수형 setState만 쓴다 — 그래야 이 핸들러가 매 렌더마다
@@ -434,22 +436,22 @@ export const useBulkStudioData = () => {
     return { count: addedCount, updatedCount, error: null };
   };
 
-  const removeRow = useCallback((rIdx) => {
-    if (window.confirm("이 행을 삭제하시겠습니까?")) setRows(prev => prev.filter((_, i) => i !== rIdx));
+  const removeRow = useCallback(async (rIdx) => {
+    if (await askConfirm("이 행을 삭제하시겠습니까?", '삭제')) setRows(prev => prev.filter((_, i) => i !== rIdx));
   }, []);
 
   // 체크한 행을 한 번에 지운다. removeRow 와 같이 화면에서만 지우고, 서버에서는 "일괄 저장"을 눌렀을 때
   // (불러올 때 있었는데 지금 표에 없는 인물로) 지워진다. 지운 인원 수를 돌려준다(취소하거나 체크가 없으면 0).
-  const removeCheckedRows = () => {
+  const removeCheckedRows = async () => {
     const count = rows.filter(r => r._checked).length;
     if (count === 0) {
-      alert("삭제할 캐릭터를 1명 이상 선택해 주세요.");
+      showAlert("삭제할 캐릭터를 1명 이상 선택해 주세요.");
       return 0;
     }
-    if (!window.confirm(`선택한 ${count}명을 표에서 삭제할까요?\n"일괄 저장"을 눌러야 실제로 삭제되며, 작품을 다시 불러오면 되돌려집니다.`)) return 0;
+    if (!(await askConfirm(`선택한 ${count}명을 표에서 삭제할까요?\n"일괄 저장"을 눌러야 실제로 삭제되며, 작품을 다시 불러오면 되돌려집니다.`, '삭제'))) return 0;
     // 지운 뒤에는 행 번호가 달라지므로 shift+클릭 범위 선택의 기준점을 비운다
     lastCheckedRowIdx.current = null;
-    setRows(rows.filter(r => !r._checked));
+    setRows(prev => prev.filter(r => !r._checked));
     return count;
   };
 
@@ -457,16 +459,16 @@ export const useBulkStudioData = () => {
     if(!colName || colName.trim() === "") return;
     const cleanName = colName.trim();
     if([...SYSTEM_PROPS, "id", "name", "imageCode", "workId", "부제목", "pageBodyRaw", "_checked"].includes(cleanName) || cleanName.startsWith('_')) {
-      return alert("시스템 예약어는 속성 이름으로 사용할 수 없습니다.");
+      return showAlert("시스템 예약어는 속성 이름으로 사용할 수 없습니다.");
     }
-    if(columns.includes(cleanName)) return alert("이미 존재하는 속성입니다.");
+    if(columns.includes(cleanName)) return showAlert("이미 존재하는 속성입니다.");
     setColumns([...columns, cleanName]);
     setRows(rows.map(r => ({ ...r, [cleanName]: '' })));
   };
 
-  const removeColumn = (colName) => {
-    if(colName === "부제목") return alert("부제목 칸은 삭제할 수 없습니다.");
-    if(window.confirm(`'${colName}' 속성을 지울까요?`)) setColumns(columns.filter(c => c !== colName));
+  const removeColumn = async (colName) => {
+    if(colName === "부제목") return showAlert("부제목 칸은 삭제할 수 없습니다.");
+    if(await askConfirm(`'${colName}' 속성을 지울까요?`, '삭제')) setColumns(prev => prev.filter(c => c !== colName));
   };
 
   const changeColOrder = (oldIdx, newVal) => {
@@ -506,16 +508,16 @@ export const useBulkStudioData = () => {
   };
 
   const applyBatchValue = (col, val) => {
-    if (!col) return alert("덮어쓸 대상을 선택하세요.");
+    if (!col) return showAlert("덮어쓸 대상을 선택하세요.");
     let count = 0;
     const newRows = rows.map(r => { if (r._checked) { count++; return { ...r, [col]: val }; } return r; });
-    if (count === 0) return alert("대상을 1명 이상 선택해 주세요.");
+    if (count === 0) return showAlert("대상을 1명 이상 선택해 주세요.");
     setRows(newRows);
-    alert(`총 ${count}명의 [${col}] 값이 변경되었습니다.`);
+    showAlert(`총 ${count}명의 [${col}] 값이 변경되었습니다.`);
   };
 
   const executeFindReplace = (targetCol, findVal, replaceVal) => {
-    if (!findVal) return alert("찾을 내용을 입력하세요.");
+    if (!findVal) return showAlert("찾을 내용을 입력하세요.");
     let count = 0;
     const newRows = rows.map(c => {
       let newC = { ...c };
@@ -530,7 +532,7 @@ export const useBulkStudioData = () => {
     });
     setRows(newRows);
     setFindReplaceModal({ isOpen: false });
-    alert(`총 ${count}개의 항목이 치환되었습니다.`);
+    showAlert(`총 ${count}개의 항목이 치환되었습니다.`);
   };
 
   const formatPropValue = (k, v) => {
@@ -546,7 +548,7 @@ export const useBulkStudioData = () => {
   };
 
   const handleSaveAll = async () => {
-    if (!selectedWorkId) return alert("작품이 선택되지 않았습니다.");
+    if (!selectedWorkId) return showAlert("작품이 선택되지 않았습니다.");
     const targetWork = works.find(w => String(w.id) === String(selectedWorkId));
     let cExt = workMeta.charExt || "png";
     const workTitle = targetWork?.title || "작품";
@@ -603,7 +605,7 @@ export const useBulkStudioData = () => {
     const failedIdx = results.map((r, i) => r.status === 'rejected' ? i : -1).filter(i => i !== -1);
     if (failedIdx.length > 0) {
       const failedNames = failedIdx.map(i => targets[i].name.trim()).join(', ');
-      alert(`일괄 저장 중 일부가 실패했습니다.\n성공: ${results.length - failedIdx.length}명 · 실패: ${failedIdx.length}명\n실패한 캐릭터: ${failedNames}`);
+      showAlert(`일괄 저장 중 일부가 실패했습니다.\n성공: ${results.length - failedIdx.length}명 · 실패: ${failedIdx.length}명\n실패한 캐릭터: ${failedNames}`);
       return;
     }
 
@@ -617,12 +619,12 @@ export const useBulkStudioData = () => {
       const deleteResults = await Promise.allSettled(removedIds.map(id => api.delete(`/api/characters/${id}`)));
       const deleteFailedCount = deleteResults.filter(r => r.status === 'rejected').length;
       if (deleteFailedCount > 0) {
-        alert(`저장은 됐지만, 스튜디오에서 삭제한 인물 중 ${deleteFailedCount}명은 서버에서 지우지 못했습니다.`);
+        showAlert(`저장은 됐지만, 스튜디오에서 삭제한 인물 중 ${deleteFailedCount}명은 서버에서 지우지 못했습니다.`);
         return;
       }
     }
 
-    alert("성공적으로 일괄 저장되었습니다.");
+    await showAlert("성공적으로 일괄 저장되었습니다.");
     navigate(`/work/${selectedWorkId}`);
   };
 

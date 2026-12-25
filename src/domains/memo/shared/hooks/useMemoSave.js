@@ -1,6 +1,7 @@
 // 파일 위치: src/domains/memo/shared/hooks/useMemoSave.js
 import { useState } from 'react';
 import api from '../../../../api/axiosCore';
+import { showAlert } from '../../../../utils/showAlert';
 
 export const useMemoSave = ({
   activeMemo, memoData, setMemoData, currentFolder, setActiveMemoId,
@@ -13,7 +14,7 @@ export const useMemoSave = ({
     const title = titleRef.current.value.trim();
     const content = editorRef.current.innerHTML;
 
-    if (!title) return alert("메모 제목을 입력해주세요.");
+    if (!title) return showAlert("메모 제목을 입력해주세요.");
 
     const folder = activeMemo.folder || (currentFolder === "전체 메모" ? "기타" : currentFolder);
 

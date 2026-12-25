@@ -6,6 +6,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { DragDropContext, Droppable, Draggable } from '@hello-pangea/dnd';
 import styles from '../MacroToolbar.module.css';
 import Icon from '../../../components/common/icons/Icon';
+import { showAlert } from '../../../utils/showAlert';
 
 export const TimelineEditor = ({ selectedText, onInsert, onCancel }) => {
   console.log("[TimelineEditor] 라이프사이클 인프라 체크");
@@ -76,7 +77,7 @@ export const TimelineEditor = ({ selectedText, onInsert, onCancel }) => {
       }
     });
     snippet += `[/TIMELINE]\n`;
-    if (count === 0) return alert("내용을 하나 이상 입력해야 합니다.");
+    if (count === 0) return showAlert("내용을 하나 이상 입력해야 합니다.");
     onInsert(snippet);
   };
 

@@ -1,6 +1,7 @@
 // 파일 위치: src/domains/memo/fab/hooks/useFabMemoFolder.js
 import api from '../../../../api/axiosCore';
 import { askText } from '../../../../utils/askText';
+import { showAlert } from '../../../../utils/showAlert';
 
 export const useFabMemoFolder = ({ memoData, setMemoData, memoFolders, setMemoFolders, currentFolder, setCurrentFolder }) => {
   
@@ -56,7 +57,7 @@ export const useFabMemoFolder = ({ memoData, setMemoData, memoFolders, setMemoFo
       const newPath = parentPath ? `${parentPath}/${name.trim()}` : name.trim();
 
       if (memoFolders.includes(newPath)) {
-        return alert("이미 존재하는 경로입니다.");
+        return showAlert("이미 존재하는 경로입니다.");
       }
 
       if (parentPath === '웹툰' || parentPath === '소설') {
@@ -73,7 +74,7 @@ export const useFabMemoFolder = ({ memoData, setMemoData, memoFolders, setMemoFo
   const handleEditFolder = async (targetPath) => {
     const path = targetPath || currentFolder;
     if (["기타"].includes(path)) {
-      return alert("기본 시스템 폴더는 이름을 수정할 수 없습니다.");
+      return showAlert("기본 시스템 폴더는 이름을 수정할 수 없습니다.");
     }
 
     const oldName = path.split('/').pop();
@@ -84,7 +85,7 @@ export const useFabMemoFolder = ({ memoData, setMemoData, memoFolders, setMemoFo
     if (newName && newName.trim() && newName.trim() !== oldName) {
       const finalPath = parentPath ? `${parentPath}/${newName.trim()}` : newName.trim();
       
-      if (memoFolders.includes(finalPath)) return alert("이미 존재하는 폴더명입니다.");
+      if (memoFolders.includes(finalPath)) return showAlert("이미 존재하는 폴더명입니다.");
       
       const newFolders = memoFolders.map(f => {
         if (f === path) return finalPath;
@@ -110,7 +111,7 @@ export const useFabMemoFolder = ({ memoData, setMemoData, memoFolders, setMemoFo
   const handleDeleteFolder = async (targetPath) => {
     const path = targetPath || currentFolder;
     if (["기타"].includes(path)) {
-      return alert("기본 시스템 폴더는 삭제할 수 없습니다.");
+      return showAlert("기본 시스템 폴더는 삭제할 수 없습니다.");
     }
     
     const deleteKeyword = import.meta.env.VITE_DELETE_KEYWORD || 'delete';
@@ -132,7 +133,7 @@ export const useFabMemoFolder = ({ memoData, setMemoData, memoFolders, setMemoFo
       localStorage.setItem('galpi-memos', JSON.stringify(newData));
       setCurrentFolder("기타");
     } else if (pass !== null) {
-      alert("입력값이 일치하지 않아 삭제가 취소되었습니다.");
+      showAlert("입력값이 일치하지 않아 삭제가 취소되었습니다.");
     }
   };
 

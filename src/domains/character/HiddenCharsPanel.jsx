@@ -2,6 +2,7 @@
 // 작품 페이지의 "숨김 캐릭터" 띠. 목록에 보이지 않는 캐릭터를 모아 보여 주고 하나씩 또는 한꺼번에 복구한다.
 import React, { useState } from 'react';
 import Icon from '../../components/common/icons/Icon';
+import { showAlert } from '../../utils/showAlert';
 
 const ELLIPSIS = { overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' };
 
@@ -15,7 +16,7 @@ const HiddenCharsPanel = ({ hidden = [], onRestore }) => {
     setBusy(true);
     try {
       const res = await onRestore(chars);
-      if (res && res.failed > 0) alert(`${res.failed}명은 복구하지 못했습니다. 잠시 뒤 다시 시도해 주세요.`);
+      if (res && res.failed > 0) showAlert(`${res.failed}명은 복구하지 못했습니다. 잠시 뒤 다시 시도해 주세요.`);
     } finally { setBusy(false); }
   };
 

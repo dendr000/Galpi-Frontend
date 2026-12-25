@@ -6,6 +6,7 @@ import { useNavigate } from 'react-router-dom';
 import { IconArchive, IconCheck, IconClipboard } from '../../components/common/icons/DomainIcons';
 import Icon from '../../components/common/icons/Icon';
 import { askText } from '../../utils/askText';
+import { showAlert } from '../../utils/showAlert';
 
 const BulkToolbar = ({
   works, selectedWorkId, loadCharacters, addRow, addColumn, columns,
@@ -29,7 +30,7 @@ const BulkToolbar = ({
 
   const handleChain = () => {
     const res = chainCheckedRows();
-    if (res.error) alert(res.error);
+    if (res.error) showAlert(res.error);
   };
 
   const handleAddCol = async () => {

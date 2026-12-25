@@ -4,6 +4,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { IconPen, IconSearch, IconClipboard, IconTable } from '../../components/common/icons/DomainIcons';
 import BulkPasteGrid from './BulkPasteGrid';
+import { showAlert } from '../../utils/showAlert';
 
 export const BulkModals = ({
   bodyModal, setBodyModal, handleCellChange,
@@ -68,11 +69,11 @@ export const BulkModals = ({
 
   const handleExecutePaste = () => {
     const result = pasteMode === 'grid' ? pasteGridRef.current?.submit() : importRowsFromText(pasteText);
-    if (!result || result.error) return alert(result?.error || '반영할 내용이 없습니다.');
+    if (!result || result.error) return showAlert(result?.error || '반영할 내용이 없습니다.');
     const parts = [];
     if (result.count > 0) parts.push(`신규 ${result.count}명`);
     if (result.updatedCount > 0) parts.push(`기존 수정 ${result.updatedCount}명`);
-    alert(`${parts.join(' · ')} 반영되었습니다. (아직 저장 전입니다 — 확인 후 전체 저장을 눌러주세요)`);
+    showAlert(`${parts.join(' · ')} 반영되었습니다. (아직 저장 전입니다 — 확인 후 전체 저장을 눌러주세요)`);
     setPasteModal({ isOpen: false });
   };
 

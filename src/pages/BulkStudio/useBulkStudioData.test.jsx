@@ -78,7 +78,7 @@ describe('useBulkStudioData 선택 삭제(removeCheckedRows)', () => {
     const hook = await load();
     click(hook, 1); click(hook, 3);
     let count;
-    act(() => { count = hook.result.current.removeCheckedRows(); });
+    await act(async () => { count = await hook.result.current.removeCheckedRows(); });
     expect(count).toBe(2);
     expect(names(hook)).toEqual(['인물1', '인물3', '인물5']);
   });
@@ -87,7 +87,7 @@ describe('useBulkStudioData 선택 삭제(removeCheckedRows)', () => {
     const confirmSpy = vi.spyOn(window, 'confirm').mockReturnValue(true);
     const hook = await load();
     click(hook, 0); click(hook, 2);
-    act(() => { hook.result.current.removeCheckedRows(); });
+    await act(async () => { await hook.result.current.removeCheckedRows(); });
     expect(confirmSpy).toHaveBeenCalledTimes(1);
     expect(confirmSpy.mock.calls[0][0]).toContain('2명');
   });
@@ -97,7 +97,7 @@ describe('useBulkStudioData 선택 삭제(removeCheckedRows)', () => {
     const hook = await load();
     click(hook, 0); click(hook, 1);
     let count;
-    act(() => { count = hook.result.current.removeCheckedRows(); });
+    await act(async () => { count = await hook.result.current.removeCheckedRows(); });
     expect(count).toBe(0);
     expect(hook.result.current.rows).toHaveLength(5);
     expect(hook.result.current.rows.filter((r) => r._checked)).toHaveLength(2);
@@ -108,7 +108,7 @@ describe('useBulkStudioData 선택 삭제(removeCheckedRows)', () => {
     const alertSpy = vi.spyOn(window, 'alert').mockImplementation(() => {});
     const hook = await load();
     let count;
-    act(() => { count = hook.result.current.removeCheckedRows(); });
+    await act(async () => { count = await hook.result.current.removeCheckedRows(); });
     expect(count).toBe(0);
     expect(confirmSpy).not.toHaveBeenCalled();
     expect(alertSpy).toHaveBeenCalledTimes(1);
@@ -119,7 +119,7 @@ describe('useBulkStudioData 선택 삭제(removeCheckedRows)', () => {
     vi.spyOn(window, 'confirm').mockReturnValue(true);
     const hook = await load();
     act(() => { hook.result.current.toggleAllChecks(true); });
-    act(() => { hook.result.current.removeCheckedRows(); });
+    await act(async () => { await hook.result.current.removeCheckedRows(); });
     expect(hook.result.current.rows).toEqual([]);
   });
 
@@ -127,7 +127,7 @@ describe('useBulkStudioData 선택 삭제(removeCheckedRows)', () => {
     vi.spyOn(window, 'confirm').mockReturnValue(true);
     const hook = await load();
     click(hook, 4);                                   // 마지막 행을 체크해 기준점으로 삼고
-    act(() => { hook.result.current.removeCheckedRows(); }); // 그 행을 지운다(이제 행은 4개)
+    await act(async () => { await hook.result.current.removeCheckedRows(); }); // 그 행을 지운다(이제 행은 4개)
     click(hook, 0, true);                             // 처음 행을 shift+클릭
     expect(hook.result.current.rows).toHaveLength(4);
     expect(hook.result.current.rows.every((r) => r && r.id !== undefined && r.name)).toBe(true);
@@ -143,7 +143,7 @@ describe('useBulkStudioData 선택 삭제(removeCheckedRows)', () => {
     act(() => { hook.result.current.addRow(1); });
     act(() => { hook.result.current.handleCellChange(5, 'name', '새인물'); });
     click(hook, 0); click(hook, 5);                  // 기존 1번 인물과 새 행을 같이 체크
-    act(() => { hook.result.current.removeCheckedRows(); });
+    await act(async () => { await hook.result.current.removeCheckedRows(); });
     await act(async () => { await hook.result.current.handleSaveAll(); });
     const deleted = apiMock.delete.mock.calls.map((c) => c[0]);
     expect(deleted).toEqual(['/api/characters/1']);

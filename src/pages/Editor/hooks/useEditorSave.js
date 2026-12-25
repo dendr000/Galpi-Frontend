@@ -8,6 +8,7 @@ import { carryOverCharacterSystemProps } from '../../../domains/character/charac
 import { applyRatingMeta } from '../../../domains/character/ratings';
 import { applyMultiGroupMeta } from '../../../domains/character/characterGroups';
 import { applyGroupHideMeta } from '../../../domains/character/groupHide';
+import { showAlert } from '../../../utils/showAlert';
 
 export const useEditorSave = ({
   docType, docAction, targetId, targetWorkId, searchParams,
@@ -47,7 +48,7 @@ export const useEditorSave = ({
   // 저장에 성공하면 true
   const handleSave = async (isAutoSave = false) => {
     if (!title.trim()) {
-        if (!isAutoSave) alert("제목을 입력해주세요.");
+        if (!isAutoSave) showAlert("제목을 입력해주세요.");
         return false;
     }
 
@@ -174,7 +175,7 @@ export const useEditorSave = ({
 
     } catch (err) {
       setSaveStatus('error');
-      if (!isAutoSave) alert("저장 처리에 실패했습니다.");
+      if (!isAutoSave) showAlert("저장 처리에 실패했습니다.");
       return false;
     }
   };
